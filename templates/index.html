@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NutriSmart — Eat Smarter, Live Better</title>
+  <meta name="description" content="NutriSmart helps you discover healthy meal options, build daily habits, and connect with certified nutritionists for a healthier lifestyle." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+<!-- ── NAV ─────────────────────────────────────────────────────────────────── -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <span class="logo-icon">🥦</span>
+      <span class="logo-text">Nutri<span class="accent">Smart</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#dashboard" class="nav-link">Dashboard</a></li>
+      <li><a href="#meals" class="nav-link">Meals</a></li>
+      <li><a href="#schedule" class="nav-link">Schedule</a></li>
+      <li><a href="#experts" class="nav-link">Experts</a></li>
+    </ul>
+    <div class="nav-clock" id="nav-clock">
+      <span class="clock-icon">🕐</span>
+      <span id="live-time">{{ now.strftime('%H:%M') }}</span>
+      <span class="clock-sep">·</span>
+      <span id="live-date">{{ now.strftime('%b %d, %Y') }}</span>
+    </div>
+    <button class="nav-menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+  </div>
+</nav>
+
+<!-- ── HERO / DASHBOARD ──────────────────────────────────────────────────────── -->
+<section class="hero" id="dashboard">
+  <div class="hero-bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+  <div class="container hero-content">
+    <div class="hero-badge"><span>🌿</span> Your Intelligent Nutrition Companion</div>
+    <h1 class="hero-title">Eat Smarter,<br><span class="gradient-text">Live Better</span></h1>
+    <p class="hero-sub">Discover science-backed meals, build mindful habits, and get personalized nutrition guidance — all in one place.</p>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <span class="stat-num">8</span>
+        <span class="stat-label">Curated Meals</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">5</span>
+        <span class="stat-label">Expert Nutritionists</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">6</span>
+        <span class="stat-label">Health Goals</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">11</span>
+        <span class="stat-label">Daily Habits</span>
+      </div>
+    </div>
+    <div class="hero-date-pill">
+      <span>📅</span>
+      <span id="hero-date">{{ now.strftime('%A, %B %d, %Y') }}</span>
+      <span class="pill-sep">·</span>
+      <span>🕐</span>
+      <span id="hero-time">{{ now.strftime('%H:%M:%S') }}</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#meals" class="btn btn-primary">Explore Meals →</a>
+      <a href="#schedule" class="btn btn-ghost">View Daily Plan</a>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">
+    <span>Scroll to explore</span>
+    <div class="scroll-arrow">↓</div>
+  </div>
+</section>
+
+<!-- ── MEAL SEARCH & FILTER ──────────────────────────────────────────────────── -->
+<section class="section" id="meals">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge">🍽️ Meal Explorer</div>
+      <h2 class="section-title">Find Your Perfect Meal</h2>
+      <p class="section-sub">Filter by category or health goal, or search by keyword to discover meals crafted for your body.</p>
+    </div>
+
+    <!-- Search & Filter Bar -->
+    <div class="filter-bar" id="filterBar">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search meals, tags, ingredients…"
+          autocomplete="off"
+        />
+        <button class="clear-btn" id="clearSearch" aria-label="Clear search">✕</button>
+      </div>
+      <div class="filter-groups">
+        <div class="filter-group">
+          <label class="filter-label">Category</label>
+          <div class="pill-group" id="categoryFilter">
+            <button class="pill active" data-value="all" id="cat-all">All</button>
+            {% for cat in categories %}
+            <button class="pill" data-value="{{ cat }}" id="cat-{{ cat | lower | replace(' ', '-') }}">{{ cat }}</button>
+            {% endfor %}
+          </div>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label">Health Goal</label>
+          <div class="pill-group" id="goalFilter">
+            <button class="pill active" data-value="all" id="goal-all">All Goals</button>
+            {% for key, label in health_goals.items() %}
+            <button class="pill" data-value="{{ key }}" id="goal-{{ key }}">{{ label }}</button>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results count -->
+    <div class="results-meta" id="resultsMeta">
+      <span id="resultsCount">Showing <strong>8</strong> meals</span>
+      <button class="reset-btn" id="resetFilters">Reset filters</button>
+    </div>
+
+    <!-- Meal Cards Grid -->
+    <div class="meals-grid" id="mealsGrid">
+      {% for meal in meals %}
+      <article class="meal-card" id="meal-{{ meal.id }}"
+        data-category="{{ meal.category }}"
+        data-goals="{{ meal.health_goals | join(',') }}"
+        data-title="{{ meal.title | lower }}"
+        data-desc="{{ meal.description | lower }}"
+        data-tags="{{ meal.tags | join(',') | lower }}">
+
+        <div class="meal-card-header">
+          <div class="meal-emoji">{{ meal.image_emoji }}</div>
+          <div class="meal-meta-top">
+            <span class="meal-category-badge cat-{{ meal.category | lower | replace(' ', '-') }}">{{ meal.category }}</span>
+            <span class="meal-difficulty diff-{{ meal.difficulty | lower }}">{{ meal.difficulty }}</span>
+          </div>
+        </div>
+
+        <div class="meal-card-body">
+          <h3 class="meal-title">{{ meal.title }}</h3>
+          <p class="meal-desc">{{ meal.description }}</p>
+
+          <!-- Macros -->
+          <div class="macros-grid">
+            <div class="macro-item">
+              <span class="macro-val">{{ meal.macros.calories }}</span>
+              <span class="macro-key">kcal</span>
+            </div>
+            <div class="macro-item">
+              <span class="macro-val">{{ meal.macros.protein }}g</span>
+              <span class="macro-key">Protein</span>
+            </div>
+            <div class="macro-item">
+              <span class="macro-val">{{ meal.macros.carbs }}g</span>
+              <span class="macro-key">Carbs</span>
+            </div>
+            <div class="macro-item">
+              <span class="macro-val">{{ meal.macros.fat }}g</span>
+              <span class="macro-key">Fat</span>
+            </div>
+            <div class="macro-item">
+              <span class="macro-val">{{ meal.macros.fiber }}g</span>
+              <span class="macro-key">Fiber</span>
+            </div>
+          </div>
+
+          <!-- Macro Progress Bars -->
+          <div class="macro-bars">
+            <div class="macro-bar-row">
+              <span>Protein</span>
+              <div class="bar-track"><div class="bar-fill bar-protein" style="width: {{ [(meal.macros.protein / 60 * 100), 100] | min }}%"></div></div>
+            </div>
+            <div class="macro-bar-row">
+              <span>Carbs</span>
+              <div class="bar-track"><div class="bar-fill bar-carbs" style="width: {{ [(meal.macros.carbs / 100 * 100), 100] | min }}%"></div></div>
+            </div>
+            <div class="macro-bar-row">
+              <span>Fat</span>
+              <div class="bar-track"><div class="bar-fill bar-fat" style="width: {{ [(meal.macros.fat / 40 * 100), 100] | min }}%"></div></div>
+            </div>
+          </div>
+
+          <!-- Tags -->
+          <div class="meal-tags">
+            {% for tag in meal.tags %}
+            <span class="tag">{{ tag }}</span>
+            {% endfor %}
+          </div>
+
+          <!-- Health Goals -->
+          <div class="meal-goals">
+            {% for goal in meal.health_goals %}
+            <span class="goal-chip">
+              {% if goal == 'weight_loss' %}⚖️{% elif goal == 'muscle_gain' %}💪{% elif goal == 'energy_boost' %}⚡{% elif goal == 'gut_health' %}🦠{% elif goal == 'heart_health' %}❤️{% else %}🌿{% endif %}
+              {{ health_goals[goal] }}
+            </span>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="meal-card-footer">
+          <span class="prep-time">⏱ {{ meal.prep_time }}</span>
+          <button class="btn-save" id="save-meal-{{ meal.id }}" onclick="toggleSave(this, {{ meal.id }})">
+            <span class="save-icon">🤍</span> Save
+          </button>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <!-- No results -->
+    <div class="no-results" id="noResults" style="display:none;">
+      <div class="no-results-icon">🥦</div>
+      <h3>No meals found</h3>
+      <p>Try adjusting your search or filters.</p>
+      <button class="btn btn-primary" onclick="resetAll()">Clear All Filters</button>
+    </div>
+  </div>
+</section>
+
+<!-- ── DAILY SCHEDULE ─────────────────────────────────────────────────────────── -->
+<section class="section section-alt" id="schedule">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge">📅 Daily Routine</div>
+      <h2 class="section-title">Your Mindful Day Plan</h2>
+      <p class="section-sub">A science-backed daily schedule built around nutrient timing, hydration, and the all-important 60-minute mindful lunch.</p>
+    </div>
+
+    <div class="schedule-timeline">
+      {% for item in schedule %}
+      <div class="timeline-item {% if item.get('highlight') %}timeline-highlight{% endif %} type-{{ item.type }}" id="schedule-{{ loop.index }}">
+        <div class="timeline-time">
+          <span class="time-text">{{ item.time }}</span>
+        </div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="tl-icon">{{ item.icon }}</div>
+          <div class="tl-content">
+            <h4 class="tl-title">{{ item.activity }}</h4>
+            <p class="tl-desc">{{ item.description }}</p>
+          </div>
+          {% if item.get('highlight') %}
+          <div class="tl-badge">⭐ Featured</div>
+          {% endif %}
+          <div class="tl-type-tag">{{ item.type }}</div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ── NUTRITIONISTS ──────────────────────────────────────────────────────────── -->
+<section class="section" id="experts">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge">👩‍⚕️ Knowledge Base</div>
+      <h2 class="section-title">Meet Our Expert Nutritionists</h2>
+      <p class="section-sub">Connect with certified nutrition professionals who can help you achieve your health goals through personalized guidance.</p>
+    </div>
+
+    <div class="experts-grid">
+      {% for n in nutritionists %}
+      <article class="expert-card" id="expert-{{ n.id }}">
+        <div class="expert-avatar" style="background: linear-gradient(135deg, {{ n.color }}33, {{ n.color }}66); border-color: {{ n.color }};">
+          <span class="avatar-initials" style="color: {{ n.color }};">{{ n.avatar_initials }}</span>
+        </div>
+        <div class="expert-info">
+          <h3 class="expert-name">{{ n.name }}</h3>
+          <p class="expert-title">{{ n.title }}</p>
+          <div class="expert-spec">
+            <span class="spec-icon">🎯</span>
+            <span>{{ n.specialization }}</span>
+          </div>
+          <p class="expert-bio">{{ n.bio }}</p>
+          <div class="expert-meta">
+            <span class="exp-badge">📆 {{ n.experience }}</span>
+            <div class="expert-rating">
+              <span class="stars">★★★★★</span>
+              <span class="rating-num">{{ n.rating }}</span>
+            </div>
+          </div>
+        </div>
+        <a href="{{ n.linkedin }}" target="_blank" rel="noopener" class="linkedin-btn" id="linkedin-{{ n.id }}">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          View on LinkedIn
+        </a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────────────────────────────── -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="logo-icon">🥦</span>
+      <span class="logo-text">Nutri<span class="accent">Smart</span></span>
+      <p>Science-backed nutrition for a healthier you.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#dashboard">Dashboard</a>
+      <a href="#meals">Meals</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#experts">Experts</a>
+    </div>
+    <p class="footer-copy">© 2026 NutriSmart. Built with Flask &amp; ❤️</p>
+  </div>
+</footer>
+
+<!-- ── TOAST ──────────────────────────────────────────────────────────────────── -->
+<div class="toast" id="toast"></div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
