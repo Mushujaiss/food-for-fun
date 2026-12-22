@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food for Fun — Explore Meals</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('meals.static', filename='meals.css') }}">
+</head>
+<body class="light-mode">
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="/dashboard" class="nav-logo" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
+        <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Food for Fun Logo" style="width:32px;height:32px;border-radius:8px;object-fit:cover;" />
+        <span style="font-family:'Pacifico',cursive;font-size:1.1rem;color:var(--text);letter-spacing:-0.01em;">Food for <span style="color:var(--green);">Fun</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="/dashboard" class="nav-link">Dashboard</a></li>
+        <li><a href="/meals" class="nav-link active">Explore Meals</a></li>
+        <li><a href="/dashboard#schedule" class="nav-link">Schedule</a></li>
+        <li><a href="/dashboard#profile" class="nav-link">Profile</a></li>
+      </ul>
+      <div class="nav-actions">
+        <span class="user-greeting">Hi, <span class="accent">{{ user.first_name }}</span></span>
+        <a href="/logout" class="btn btn-outline btn-sm">Log Out</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="meals-hero">
+    <div class="container">
+      <div class="meals-hero-tag">NUTRITION DATABASE</div>
+      <h1>Explore Indian Meals</h1>
+      <p>Discover healthy, macro-friendly dishes from every corner of India. Filter by your dietary preferences and goals.</p>
+    </div>
+  </section>
+
+  <!-- Filters -->
+  <div class="filter-bar">
+    <div class="filter-inner">
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" id="searchInput" placeholder="Search for paneer, chicken, dosa..." />
+      </div>
+      
+      <div class="type-filters">
+        <button class="type-btn all active" onclick="filterType('')">All</button>
+        <button class="type-btn veg" onclick="filterType('veg')">🥬 Veg</button>
+        <button class="type-btn nonveg" onclick="filterType('non-veg')">🍗 Non-Veg</button>
+      </div>
+
+      <select id="regionSelect" class="region-select" onchange="filterRegion()">
+        <option value="">🌍 All Regions</option>
+        {% for region in regions %}
+        <option value="{{ region }}">{{ region }}</option>
+        {% endfor %}
+      </select>
+    </div>
+  </div>
+
+  <!-- Meals Grid -->
+  <section class="meals-section">
+    <div class="section-header">
+      <h2 class="section-title">All Dishes</h2>
+      <span class="count-badge" id="resultsCount">{{ meals|length }} Results</span>
+    </div>
+    
+    <div class="meals-grid" id="mealsGrid">
+      <!-- Meals will be injected here via JS -->
+    </div>
+  </section>
+
+  <!-- Meal Modal -->
+  <div class="meal-modal-overlay" id="mealModal" onclick="closeModal(event)">
+    <div class="meal-modal">
+      <div class="modal-emoji-header" id="modalEmojiHeader">
+        <button class="modal-close" onclick="document.getElementById('mealModal').classList.remove('open')">✕</button>
+        <span id="modalEmoji">🍽️</span>
+      </div>
+      <div class="modal-body">
+        <div class="modal-region" id="modalRegion">Region</div>
+        <h3 class="modal-title" id="modalTitle">Meal Name</h3>
+        <p class="modal-desc" id="modalDesc">Description</p>
+        
+        <div class="modal-macro-row">
+          <div class="modal-macro"><span class="val" id="modCal">0</span><span class="lbl">KCAL</span></div>
+          <div class="modal-macro"><span class="val" id="modPro">0g</span><span class="lbl">PROTEIN</span></div>
+          <div class="modal-macro"><span class="val" id="modCarb">0g</span><span class="lbl">CARBS</span></div>
+          <div class="modal-macro"><span class="val" id="modFat">0g</span><span class="lbl">FATS</span></div>
+        </div>
+
+        <h4 class="modal-section-title">Main Ingredients</h4>
+        <div class="modal-ingredients" id="modalIngredients"></div>
+
+        <h4 class="modal-section-title">Tags</h4>
+        <div class="modal-tags" id="modalTags"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentType = '';
+    let currentRegion = '';
+    let currentQuery = '';
+
+    // Debounce for search
+    let searchTimeout;
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      clearTimeout(searchTimeout);
+      currentQuery = e.target.value;
+      searchTimeout = setTimeout(fetchMeals, 300);
+    });
+
+    function filterType(type) {
+      currentType = type;
+      document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+      if (type === '') document.querySelector('.type-btn.all').classList.add('active');
+      if (type === 'veg') document.querySelector('.type-btn.veg').classList.add('active');
+      if (type === 'non-veg') document.querySelector('.type-btn.nonveg').classList.add('active');
+      fetchMeals();
+    }
+
+    function filterRegion() {
+      currentRegion = document.getElementById('regionSelect').value;
+      fetchMeals();
+    }
+
+    async function fetchMeals() {
+      try {
+        const res = await fetch(`/api/indian-meals?type=${currentType}&region=${currentRegion}&q=${currentQuery}`);
+        const data = await res.json();
+        renderMeals(data.meals, data.count);
+      } catch (err) {
+        console.error("Error fetching meals:", err);
+      }
+    }
+
+    function renderMeals(meals, count) {
+      document.getElementById('resultsCount').innerText = `${count} Results`;
+      const grid = document.getElementById('mealsGrid');
+      
+      if (meals.length === 0) {
+        grid.innerHTML = `
+          <div class="no-results">
+            <div class="emoji">🔍</div>
+            <h3>No meals found</h3>
+            <p>Try adjusting your search or filters.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = meals.map(meal => `
+        <div class="meal-card" onclick='openModal(${JSON.stringify(meal).replace(/'/g, "&#39;")})'>
+          <div class="meal-emoji-wrap ${meal.type}">
+            <div class="meal-type-dot ${meal.type}"></div>
+            ${meal.emoji}
+          </div>
+          <div class="meal-body">
+            <div class="meal-region">${meal.region}</div>
+            <h3 class="meal-name">${meal.title}</h3>
+            <p class="meal-desc">${meal.description}</p>
+            <div class="meal-macros">
+              <span class="macro-pill cal">🔥 ${meal.macros.calories} kcal</span>
+              <span class="macro-pill prot">💪 ${meal.macros.protein}g pro</span>
+            </div>
+            <div class="meal-footer">
+              <div class="meal-meta">
+                <span>⏱️ ${meal.prep_time}</span>
+                <span>⭐ ${meal.difficulty}</span>
+              </div>
+              <button class="view-btn">View Details</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openModal(meal) {
+      const modal = document.getElementById('mealModal');
+      
+      const header = document.getElementById('modalEmojiHeader');
+      header.className = `modal-emoji-header ${meal.type}`;
+      document.getElementById('modalEmoji').innerText = meal.emoji;
+      
+      document.getElementById('modalRegion').innerText = meal.region;
+      document.getElementById('modalTitle').innerText = meal.title;
+      document.getElementById('modalDesc').innerText = meal.description;
+      
+      document.getElementById('modCal').innerText = meal.macros.calories;
+      document.getElementById('modPro').innerText = meal.macros.protein + 'g';
+      document.getElementById('modCarb').innerText = meal.macros.carbs + 'g';
+      document.getElementById('modFat').innerText = meal.macros.fat + 'g';
+      
+      document.getElementById('modalIngredients').innerHTML = meal.ingredients.map(i => `<span class="ingr-chip">${i}</span>`).join('');
+      
+      const typeTag = meal.type === 'veg' 
+        ? `<span class="modal-tag veg-tag">🟩 Vegetarian</span>` 
+        : `<span class="modal-tag non-veg-tag">🟥 Non-Vegetarian</span>`;
+      
+      document.getElementById('modalTags').innerHTML = typeTag + meal.tags.map(t => `<span class="modal-tag">#${t}</span>`).join('');
+      
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(e) {
+      if (e.target.id === 'mealModal') {
+        document.getElementById('mealModal').classList.remove('open');
+        document.body.style.overflow = 'auto';
+      }
+    }
+
+    // Initial load
+    fetchMeals();
+  </script>
+</body>
+</html>

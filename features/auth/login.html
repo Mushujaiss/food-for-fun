@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food for Fun — Sign In</title>
+  <meta name="description"
+    content="Sign in to Food for Fun — your intelligent nutrition companion for smart eating and healthy living." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <style>
+    /* ── Login Page Specific Styles ────────────────────────────────────────── */
+    .login-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 24px;
+    }
+
+    .login-bg {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 20%, rgba(108, 99, 255, 0.12) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 80%, rgba(0, 200, 150, 0.1) 0%, transparent 55%),
+        radial-gradient(ellipse at 60% 10%, rgba(247, 169, 53, 0.06) 0%, transparent 45%),
+        var(--bg);
+      z-index: 0;
+    }
+
+    .login-bg-blobs {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .lob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.45;
+    }
+
+    .lob-1 {
+      width: 700px;
+      height: 700px;
+      background: var(--purple);
+      top: -10%;
+      left: -10%;
+      animation: float1 18s ease-in-out infinite alternate;
+    }
+
+    .lob-2 {
+      width: 600px;
+      height: 600px;
+      background: var(--green);
+      bottom: -10%;
+      right: -10%;
+      animation: float2 22s ease-in-out infinite alternate;
+    }
+
+    .lob-3 {
+      width: 450px;
+      height: 450px;
+      background: var(--orange);
+      top: 40%;
+      left: 45%;
+      animation: float3 15s ease-in-out infinite alternate;
+    }
+
+    @keyframes float1 {
+      0% {
+        transform: translate(0, 0) scale(1);
+      }
+
+      50% {
+        transform: translate(25vw, 15vh) scale(1.1);
+      }
+
+      100% {
+        transform: translate(10vw, 30vh) scale(0.9);
+      }
+    }
+
+    @keyframes float2 {
+      0% {
+        transform: translate(0, 0) scale(1);
+      }
+
+      50% {
+        transform: translate(-30vw, -20vh) scale(1.15);
+      }
+
+      100% {
+        transform: translate(-15vw, -40vh) scale(0.95);
+      }
+    }
+
+    @keyframes float3 {
+      0% {
+        transform: translate(0, 0) scale(1);
+      }
+
+      50% {
+        transform: translate(-20vw, 30vh) scale(1.2);
+      }
+
+      100% {
+        transform: translate(20vw, -15vh) scale(0.85);
+      }
+    }
+
+    /* Floating food particles */
+    .particle {
+      position: fixed;
+      font-size: 1.4rem;
+      animation: particleFloat linear infinite;
+      opacity: 0.07;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes particleFloat {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 0.07;
+      }
+
+      90% {
+        opacity: 0.07;
+      }
+
+      100% {
+        transform: translateY(-120px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* ── Login Card ─────────────────────────────────────────────────────────── */
+    .login-card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 460px;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 28px;
+      padding: 44px 40px 40px;
+      box-shadow:
+        0 24px 64px rgba(0, 0, 0, 0.08),
+        0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+      animation: cardIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    @keyframes cardIn {
+      from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.96);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* ── Logo ──────────────────────────────────────────────────────────────── */
+    .login-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 28px;
+      text-decoration: none;
+    }
+
+    .login-logo-img {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      object-fit: cover;
+      box-shadow: 0 4px 20px rgba(0, 200, 150, 0.35);
+    }
+
+    .login-logo-text {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.6rem;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .login-logo-text .accent {
+      color: var(--green);
+    }
+
+    /* ── Welcome text ──────────────────────────────────────────────────────── */
+    .login-welcome {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .login-welcome h1 {
+      font-family: var(--font2);
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      line-height: 1.2;
+    }
+
+    .login-welcome p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* ── User Type Tabs ────────────────────────────────────────────────────── */
+    .user-tabs {
+      display: flex;
+      background: rgba(0, 0, 0, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 4px;
+      margin-bottom: 28px;
+      gap: 4px;
+    }
+
+    .user-tab {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 10px 6px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .user-tab .tab-icon {
+      font-size: 1.3rem;
+      transition: transform 0.25s;
+    }
+
+    .user-tab:hover {
+      color: var(--text);
+      background: rgba(0, 0, 0, 0.05);
+    }
+
+    .user-tab:hover .tab-icon {
+      transform: scale(1.15);
+    }
+
+    .user-tab.active {
+      background: linear-gradient(135deg, var(--green), var(--purple));
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(108, 99, 255, 0.35);
+    }
+
+    .user-tab.active .tab-icon {
+      transform: scale(1.1);
+    }
+
+    /* ── Form ──────────────────────────────────────────────────────────────── */
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 14px;
+      font-size: 1rem;
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 13px 14px 13px 42px;
+      background: rgba(0, 0, 0, 0.02);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      border-radius: 12px;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-family: var(--font);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .form-input::placeholder {
+      color: rgba(136, 146, 164, 0.6);
+    }
+
+    .form-input:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(0, 200, 150, 0.12);
+      background: rgba(0, 200, 150, 0.04);
+    }
+
+    .password-toggle {
+      position: absolute;
+      right: 14px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 4px;
+      transition: color 0.2s;
+    }
+
+    .password-toggle:hover {
+      color: var(--green);
+    }
+
+    /* New User extra fields */
+    .new-user-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      overflow: hidden;
+      max-height: 0;
+      opacity: 0;
+      transition: max-height 0.4s ease, opacity 0.3s ease;
+    }
+
+    .new-user-fields.visible {
+      max-height: 300px;
+      opacity: 1;
+    }
+
+    /* Forgot password */
+    .form-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .remember-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.83rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .remember-wrap input[type="checkbox"] {
+      accent-color: var(--green);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .forgot-link {
+      font-size: 0.83rem;
+      color: var(--green);
+      text-decoration: none;
+      font-weight: 600;
+      transition: opacity 0.2s;
+    }
+
+    .forgot-link:hover {
+      opacity: 0.75;
+    }
+
+    /* ── Submit Button ─────────────────────────────────────────────────────── */
+    .login-btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, var(--green), var(--purple));
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: var(--font);
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 4px 20px rgba(108, 99, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      position: relative;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .login-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), transparent);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .login-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(108, 99, 255, 0.5);
+    }
+
+    .login-btn:hover::before {
+      opacity: 1;
+    }
+
+    .login-btn:active {
+      transform: translateY(0);
+    }
+
+    .login-btn-icon {
+      font-size: 1.1rem;
+    }
+
+    /* ── Divider ───────────────────────────────────────────────────────────── */
+    .login-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 6px 0;
+    }
+
+    .login-divider::before,
+    .login-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(0, 0, 0, 0.1);
+    }
+
+    .login-divider span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* ── Social Login ──────────────────────────────────────────────────────── */
+    .social-btns {
+      display: flex;
+      gap: 10px;
+    }
+
+    .social-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px;
+      border-radius: 12px;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      background: rgba(0, 0, 0, 0.02);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      font-family: var(--font);
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+
+    .social-btn:hover {
+      background: rgba(0, 0, 0, 0.06);
+      border-color: rgba(0, 0, 0, 0.2);
+      transform: translateY(-1px);
+    }
+
+    .social-icon {
+      font-size: 1.1rem;
+    }
+
+    /* ── Footer note ───────────────────────────────────────────────────────── */
+    .login-footer-note {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .login-footer-note a {
+      color: var(--green);
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .login-footer-note a:hover {
+      opacity: 0.75;
+    }
+
+    /* ── Tab-specific badge ────────────────────────────────────────────────── */
+    .role-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+      transition: all 0.3s;
+    }
+
+    .badge-admin {
+      background: rgba(255, 107, 107, 0.15);
+      color: #FF6B6B;
+      border: 1px solid rgba(255, 107, 107, 0.3);
+    }
+
+    .badge-trainee {
+      background: rgba(0, 200, 150, 0.15);
+      color: var(--green);
+      border: 1px solid rgba(0, 200, 150, 0.3);
+    }
+
+    .badge-new {
+      background: rgba(108, 99, 255, 0.15);
+      color: var(--purple);
+      border: 1px solid rgba(108, 99, 255, 0.3);
+    }
+
+    /* ── Responsive ────────────────────────────────────────────────────────── */
+    @media (max-width: 480px) {
+      .login-card {
+        padding: 32px 24px 28px;
+        border-radius: 20px;
+      }
+
+      .login-welcome h1 {
+        font-size: 1.4rem;
+      }
+
+      .user-tab {
+        font-size: 0.7rem;
+        padding: 8px 4px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Animated background -->
+  <div class="login-bg"></div>
+  <div class="login-bg-blobs">
+    <div class="lob lob-1"></div>
+    <div class="lob lob-2"></div>
+    <div class="lob lob-3"></div>
+  </div>
+
+  <!-- Floating food particles -->
+  <div class="particle" style="left:8%;  animation-duration:18s; animation-delay:0s;  font-size:1.8rem;">🥦</div>
+  <div class="particle" style="left:22%; animation-duration:22s; animation-delay:4s;  font-size:1.2rem;">🍎</div>
+  <div class="particle" style="left:38%; animation-duration:16s; animation-delay:7s;  font-size:1.5rem;">🥑</div>
+  <div class="particle" style="left:55%; animation-duration:20s; animation-delay:2s;  font-size:1.3rem;">🌿</div>
+  <div class="particle" style="left:70%; animation-duration:24s; animation-delay:9s;  font-size:1.7rem;">🍓</div>
+  <div class="particle" style="left:85%; animation-duration:19s; animation-delay:5s;  font-size:1.2rem;">🫑</div>
+  <div class="particle" style="left:92%; animation-duration:21s; animation-delay:12s; font-size:1.4rem;">🥕</div>
+
+  <!-- ── LOGIN CARD ─────────────────────────────────────────────────────────── -->
+  <main class="login-page" id="loginPage">
+    <div class="login-card" role="main">
+
+      <!-- Logo -->
+      <div class="login-logo">
+        <img src="{{ url_for('static', filename='images/logo.jpg') }}" class="login-logo-img" alt="Food for Fun Logo" />
+        <span class="login-logo-text">Food for <span class="accent">Fun</span></span>
+      </div>
+
+      <!-- Welcome heading -->
+      <div class="login-welcome">
+        <h1>Welcome back <span id="roleGreeting"></span></h1>
+        <p id="roleSubtext">Sign in to continue your nutrition journey</p>
+      </div>
+
+      <!-- User Type Tabs -->
+      <div class="user-tabs" role="tablist" aria-label="User type selection">
+        <button class="user-tab" id="tab-admin" role="tab" aria-selected="false" onclick="setRole('admin')"
+          data-greeting="Admin" data-sub="Access the admin control panel">
+          <span class="tab-icon">🛡️</span> Admin
+        </button>
+        <button class="user-tab active" id="tab-trainee" role="tab" aria-selected="true" onclick="setRole('trainee')"
+          data-greeting="Trainee" data-sub="Continue your fitness &amp; nutrition plan">
+          <span class="tab-icon">💪</span> Trainee
+        </button>
+        <button class="user-tab" id="tab-new" role="tab" aria-selected="false" onclick="window.location.href='/register'">
+          <span class="tab-icon">✨</span> New User
+        </button>
+      </div>
+
+      <!-- Role badge -->
+      <div style="text-align:center; margin-bottom:16px;">
+        <span class="role-badge badge-trainee" id="roleBadge">💪 Trainee Login</span>
+      </div>
+
+      <!-- Login Form -->
+      <form class="login-form" id="loginForm" onsubmit="handleLogin(event)" novalidate>
+
+        <!-- New user name field (shown only for New User tab) -->
+        <div class="new-user-fields" id="newUserFields">
+          <div class="form-group">
+            <label class="form-label" for="fullName">Full Name</label>
+            <div class="input-wrap">
+              <span class="input-icon">👤</span>
+              <input type="text" id="fullName" class="form-input" placeholder="Your full name" autocomplete="name" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Email / Phone -->
+        <div class="form-group">
+          <label class="form-label" for="emailPhone">Email or Phone Number</label>
+          <div class="input-wrap">
+            <span class="input-icon" id="emailIcon">📧</span>
+            <input type="text" id="emailPhone" class="form-input" placeholder="Enter email or phone number"
+              autocomplete="username" required />
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <div class="input-wrap">
+            <span class="input-icon">🔒</span>
+            <input type="password" id="password" class="form-input" placeholder="Enter your password"
+              autocomplete="current-password" required />
+            <button type="button" class="password-toggle" id="passwordToggle" aria-label="Toggle password visibility"
+              onclick="togglePassword()">
+              👁️
+            </button>
+          </div>
+        </div>
+
+        <!-- New user confirm password -->
+        <div class="new-user-fields" id="newUserConfirm">
+          <div class="form-group">
+            <label class="form-label" for="confirmPassword">Confirm Password</label>
+            <div class="input-wrap">
+              <span class="input-icon">🔑</span>
+              <input type="password" id="confirmPassword" class="form-input" placeholder="Confirm your password"
+                autocomplete="new-password" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Remember me & Forgot password -->
+        <div class="form-row" id="rememberRow">
+          <label class="remember-wrap" for="rememberMe">
+            <input type="checkbox" id="rememberMe" />
+            Remember me
+          </label>
+          <a href="#" class="forgot-link" id="forgotLink">Forgot password?</a>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="login-btn" id="loginBtn">
+          <span class="login-btn-icon" id="btnIcon">🚀</span>
+          <span id="btnText">Sign In</span>
+        </button>
+      </form>
+
+      <!-- Divider -->
+      <div class="login-divider"><span>or continue with</span></div>
+
+      <!-- Social buttons -->
+      <div class="social-btns">
+        <button class="social-btn" id="googleBtn" onclick="socialLogin('Google')">
+          <span class="social-icon">🌐</span> Google
+        </button>
+        <button class="social-btn" id="appleBtn" onclick="socialLogin('Apple')">
+          <span class="social-icon">🍎</span> Apple
+        </button>
+      </div>
+
+      <!-- Footer note -->
+      <p class="login-footer-note" id="footerNote">
+        Don't have an account? <a href="#" onclick="setRole('new'); return false;">Sign up free →</a>
+      </p>
+    </div>
+  </main>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* ── State ─────────────────────────────────────────────────────────────── */
+    let currentRole = 'trainee';
+
+    const roleConfig = {
+      admin: {
+        badge: '🛡️ Admin Portal',
+        badgeClass: 'badge-admin',
+        greeting: '— Admin',
+        subtext: 'Access the admin control panel',
+        btnIcon: '🛡️',
+        btnText: 'Access Portal',
+        footer: 'Not an admin? <a href="#" onclick="setRole(\'trainee\'); return false;">Sign in as Trainee</a>',
+        emailPlaceholder: 'Admin email address',
+      },
+      trainee: {
+        badge: '💪 Trainee Login',
+        badgeClass: 'badge-trainee',
+        greeting: '👋',
+        subtext: 'Continue your fitness & nutrition plan',
+        btnIcon: '🚀',
+        btnText: 'Sign In',
+        footer: 'Don\'t have an account? <a href="#" onclick="setRole(\'new\'); return false;">Sign up free →</a>',
+        emailPlaceholder: 'Enter email or phone number',
+      },
+      new: {
+        badge: '✨ Create Account',
+        badgeClass: 'badge-new',
+        greeting: '— Let\'s Get Started',
+        subtext: 'Join thousands on their nutrition journey',
+        btnIcon: '🌟',
+        btnText: 'Create Account',
+        footer: 'Already have an account? <a href="#" onclick="setRole(\'trainee\'); return false;">Sign in →</a>',
+        emailPlaceholder: 'Your email or phone number',
+      }
+    };
+
+    function setRole(role) {
+      currentRole = role;
+      const cfg = roleConfig[role];
+
+      /* Update tabs */
+      document.querySelectorAll('.user-tab').forEach(t => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      const activeTab = document.getElementById('tab-' + role);
+      activeTab.classList.add('active');
+      activeTab.setAttribute('aria-selected', 'true');
+
+      /* Update badge */
+      const badge = document.getElementById('roleBadge');
+      badge.textContent = cfg.badge;
+      badge.className = 'role-badge ' + cfg.badgeClass;
+
+      /* Update greeting */
+      document.getElementById('roleGreeting').textContent = cfg.greeting;
+      document.getElementById('roleSubtext').textContent = cfg.subtext;
+
+      /* Update button */
+      document.getElementById('btnIcon').textContent = cfg.btnIcon;
+      document.getElementById('btnText').textContent = cfg.btnText;
+
+      /* Update footer */
+      document.getElementById('footerNote').innerHTML = cfg.footer;
+
+      /* Update placeholder */
+      document.getElementById('emailPhone').placeholder = cfg.emailPlaceholder;
+
+      /* Show/hide new user fields */
+      const isNew = role === 'new';
+      document.getElementById('newUserFields').classList.toggle('visible', isNew);
+      document.getElementById('newUserConfirm').classList.toggle('visible', isNew);
+      document.getElementById('rememberRow').style.display = isNew ? 'none' : 'flex';
+    }
+
+    /* ── Init with trainee selected ─────────────────────────────────────────── */
+    setRole('trainee');
+
+    /* ── Password toggle ────────────────────────────────────────────────────── */
+    function togglePassword() {
+      const input = document.getElementById('password');
+      const btn = document.getElementById('passwordToggle');
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = '🙈';
+      } else {
+        input.type = 'password';
+        btn.textContent = '👁️';
+      }
+    }
+
+    /* ── Form submit ────────────────────────────────────────────────────────── */
+    function handleLogin(e) {
+      e.preventDefault();
+      const emailPhone = document.getElementById('emailPhone').value.trim();
+      const password = document.getElementById('password').value.trim();
+
+      if (!emailPhone || !password) {
+        showToast('⚠️ Please fill in all required fields.', '#F7A935');
+        return;
+      }
+
+      /* Animate button */
+      const btn = document.getElementById('loginBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<span style="animation: spin 0.7s linear infinite; display:inline-block;">⏳</span> Signing in…';
+
+      fetch('/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contact: emailPhone, password: password })
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.status === 'success') {
+          showToast('✅ Welcome to Food for Fun!', '#00C896');
+          setTimeout(() => {
+            if (data.is_admin) {
+              window.location.href = '/admin';
+            } else {
+              window.location.href = '/dashboard';
+            }
+          }, 900);
+        } else {
+          showToast('⚠️ ' + data.message, '#FF6B6B');
+          btn.disabled = false;
+          btn.innerHTML = 'Sign In →';
+        }
+      })
+      .catch(err => {
+        showToast('⚠️ Network error.', '#FF6B6B');
+        btn.disabled = false;
+        btn.innerHTML = 'Sign In →';
+      });
+    }
+
+    /* ── Social login ───────────────────────────────────────────────────────── */
+    function socialLogin(provider) {
+      showToast('🔗 Connecting with ' + provider + '…', '#6C63FF');
+      setTimeout(() => { window.location.href = '/dashboard'; }, 1400);
+    }
+
+    /* ── Toast ──────────────────────────────────────────────────────────────── */
+    let toastTimer;
+    function showToast(msg, color) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.style.borderColor = color || '#00C896';
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    /* ── Input auto-detect phone/email icon ────────────────────────────────── */
+    document.getElementById('emailPhone').addEventListener('input', function () {
+      const icon = document.getElementById('emailIcon');
+      icon.textContent = /^\+?[\d\s\-()]{4,}/.test(this.value) ? '📱' : '📧';
+    });
+
+    /* Spin animation for loading state */
+    const style = document.createElement('style');
+    style.textContent = '@keyframes spin { to { transform: rotate(360deg); } }';
+    document.head.appendChild(style);
+  </script>
+</body>
+
+</html>

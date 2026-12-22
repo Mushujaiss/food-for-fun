@@ -1,277 +1,34 @@
-from flask import Flask, render_template, request, jsonify
-from datetime import datetime
-import pytz
+from flask import Flask, redirect, url_for
+from models import db
+from features.auth.routes import auth_bp
+from features.admin.routes import admin_bp
+from features.dashboard.routes import dashboard_bp
+from features.meals.routes import meals_bp
+import os
+
+from flask_cors import CORS
 
 app = Flask(__name__)
+CORS(app) # Allow cross-origin requests from Next.js
 
-# ─── Database: 8 Meal Options ────────────────────────────────────────────────
-MEALS = [
-    {
-        "id": 1,
-        "title": "Grilled Salmon Power Bowl",
-        "category": "High Protein",
-        "health_goals": ["muscle_gain", "weight_loss", "heart_health"],
-        "macros": {"calories": 520, "protein": 42, "carbs": 38, "fat": 18, "fiber": 8},
-        "description": (
-            "Atlantic salmon fillet over a bed of quinoa and roasted sweet potato, "
-            "topped with steamed broccoli, edamame, and a sesame-ginger dressing. "
-            "Rich in omega-3s and complete amino acids."
-        ),
-        "image_emoji": "🐟",
-        "prep_time": "25 min",
-        "difficulty": "Medium",
-        "tags": ["gluten-free", "dairy-free", "omega-3"],
-    },
-    {
-        "id": 2,
-        "title": "Mediterranean Chickpea Salad",
-        "category": "Plant-Based",
-        "health_goals": ["weight_loss", "gut_health", "anti_inflammatory"],
-        "macros": {"calories": 380, "protein": 16, "carbs": 52, "fat": 12, "fiber": 14},
-        "description": (
-            "Crispy roasted chickpeas with cucumber, cherry tomatoes, kalamata olives, "
-            "red onion, and feta cheese drizzled with extra-virgin olive oil and lemon. "
-            "Packed with plant protein and antioxidants."
-        ),
-        "image_emoji": "🥗",
-        "prep_time": "15 min",
-        "difficulty": "Easy",
-        "tags": ["vegetarian", "high-fiber", "antioxidants"],
-    },
-    {
-        "id": 3,
-        "title": "Turkey & Avocado Lettuce Wraps",
-        "category": "Low Carb",
-        "health_goals": ["weight_loss", "muscle_gain", "energy_boost"],
-        "macros": {"calories": 310, "protein": 34, "carbs": 9, "fat": 16, "fiber": 5},
-        "description": (
-            "Lean ground turkey seasoned with cumin and chili, served in crisp romaine "
-            "cups with sliced avocado, diced mango salsa, and a drizzle of sriracha lime sauce. "
-            "Low-calorie, high-satiety meal."
-        ),
-        "image_emoji": "🌯",
-        "prep_time": "20 min",
-        "difficulty": "Easy",
-        "tags": ["low-carb", "gluten-free", "keto-friendly"],
-    },
-    {
-        "id": 4,
-        "title": "Overnight Oat Parfait",
-        "category": "Balanced",
-        "health_goals": ["energy_boost", "gut_health", "heart_health"],
-        "macros": {"calories": 430, "protein": 18, "carbs": 62, "fat": 11, "fiber": 9},
-        "description": (
-            "Rolled oats soaked overnight in almond milk, layered with Greek yogurt, "
-            "mixed berries, chia seeds, honey, and a sprinkle of granola. "
-            "Sustained energy release and probiotic-rich for gut health."
-        ),
-        "image_emoji": "🥣",
-        "prep_time": "5 min (+8h soak)",
-        "difficulty": "Easy",
-        "tags": ["vegetarian", "probiotic", "slow-release"],
-    },
-    {
-        "id": 5,
-        "title": "Spicy Black Bean Tacos",
-        "category": "Plant-Based",
-        "health_goals": ["gut_health", "weight_loss", "anti_inflammatory"],
-        "macros": {"calories": 420, "protein": 18, "carbs": 58, "fat": 13, "fiber": 16},
-        "description": (
-            "Corn tortillas filled with smoky spiced black beans, shredded purple cabbage, "
-            "pickled jalapeño, corn salsa, fresh cilantro, and a chipotle cashew cream. "
-            "High fiber, vegan, and incredibly satisfying."
-        ),
-        "image_emoji": "🌮",
-        "prep_time": "20 min",
-        "difficulty": "Easy",
-        "tags": ["vegan", "high-fiber", "dairy-free"],
-    },
-    {
-        "id": 6,
-        "title": "Zucchini Noodles with Pesto & Shrimp",
-        "category": "Low Carb",
-        "health_goals": ["weight_loss", "anti_inflammatory", "heart_health"],
-        "macros": {"calories": 340, "protein": 28, "carbs": 14, "fat": 19, "fiber": 4},
-        "description": (
-            "Spiralized zucchini tossed in housemade basil-walnut pesto with pan-seared garlic "
-            "shrimp, sun-dried tomatoes, and a squeeze of lemon. Light, low-calorie, and nutrient-dense."
-        ),
-        "image_emoji": "🍝",
-        "prep_time": "20 min",
-        "difficulty": "Medium",
-        "tags": ["low-carb", "keto-friendly", "gluten-free"],
-    },
-    {
-        "id": 7,
-        "title": "Teriyaki Chicken Rice Bowl",
-        "category": "High Protein",
-        "health_goals": ["muscle_gain", "energy_boost"],
-        "macros": {"calories": 590, "protein": 48, "carbs": 58, "fat": 14, "fiber": 5},
-        "description": (
-            "Lean chicken breast glazed in a homemade low-sugar teriyaki sauce served over "
-            "brown rice with steamed snap peas, shredded carrots, sesame seeds, and scallions. "
-            "A meal-prep staple for muscle recovery."
-        ),
-        "image_emoji": "🍱",
-        "prep_time": "30 min",
-        "difficulty": "Medium",
-        "tags": ["high-protein", "meal-prep", "dairy-free"],
-    },
-    {
-        "id": 8,
-        "title": "Golden Turmeric Lentil Soup",
-        "category": "Balanced",
-        "health_goals": ["anti_inflammatory", "gut_health", "heart_health"],
-        "macros": {"calories": 360, "protein": 20, "carbs": 54, "fat": 7, "fiber": 18},
-        "description": (
-            "Red lentils simmered with coconut milk, turmeric, ginger, cumin, and leafy spinach. "
-            "Topped with a tadka of mustard seeds and curry leaves. "
-            "An anti-inflammatory powerhouse loaded with plant protein and prebiotics."
-        ),
-        "image_emoji": "🍲",
-        "prep_time": "35 min",
-        "difficulty": "Easy",
-        "tags": ["vegan", "anti-inflammatory", "high-fiber"],
-    },
-]
+# In a real app, use a strong secret key from env variables
+app.config['SECRET_KEY'] = 'super-secret-key-for-foodforfun'
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///database.db'
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
-# ─── Knowledge Base: 5 Mock Nutritionists ────────────────────────────────────
-NUTRITIONISTS = [
-    {
-        "id": 1,
-        "name": "Dr. Priya Sharma",
-        "title": "Clinical Nutritionist & Dietitian",
-        "specialization": "Sports Nutrition & Weight Management",
-        "experience": "12 years",
-        "linkedin": "https://linkedin.com/in/priya-sharma-nutritionist",
-        "avatar_initials": "PS",
-        "bio": "PhD in Nutritional Sciences from Stanford. Works with elite athletes and helps clients achieve sustainable weight goals through evidence-based protocols.",
-        "rating": 4.9,
-        "color": "#6C63FF",
-    },
-    {
-        "id": 2,
-        "name": "Marcus Thompson, RD",
-        "title": "Registered Dietitian",
-        "specialization": "Gut Health & Microbiome",
-        "experience": "8 years",
-        "linkedin": "https://linkedin.com/in/marcus-thompson-rd",
-        "avatar_initials": "MT",
-        "bio": "Specializes in the gut-brain axis and therapeutic nutrition. Author of 'Feed Your Flora' — a practical guide to microbiome health.",
-        "rating": 4.8,
-        "color": "#00C896",
-    },
-    {
-        "id": 3,
-        "name": "Dr. Aisha Okonkwo",
-        "title": "Functional Medicine Nutritionist",
-        "specialization": "Anti-Inflammatory Diets",
-        "experience": "15 years",
-        "linkedin": "https://linkedin.com/in/aisha-okonkwo-functional-nutrition",
-        "avatar_initials": "AO",
-        "bio": "Pioneer in plant-forward therapeutic diets. Advises Fortune 500 wellness programs and has been featured in TIME Health and Healthline.",
-        "rating": 5.0,
-        "color": "#FF6B6B",
-    },
-    {
-        "id": 4,
-        "name": "James Kowalski, MS, CNS",
-        "title": "Certified Nutrition Specialist",
-        "specialization": "Metabolic Health & Keto Protocols",
-        "experience": "10 years",
-        "linkedin": "https://linkedin.com/in/james-kowalski-cns",
-        "avatar_initials": "JK",
-        "bio": "Expert in low-carb and ketogenic therapy for metabolic syndrome and Type 2 diabetes reversal. Partner at MetaboLab Nutrition Clinic.",
-        "rating": 4.7,
-        "color": "#F7A935",
-    },
-    {
-        "id": 5,
-        "name": "Sofia Martinez, RD, CSSD",
-        "title": "Board-Certified Sports Dietitian",
-        "specialization": "Performance Nutrition & Recovery",
-        "experience": "9 years",
-        "linkedin": "https://linkedin.com/in/sofia-martinez-sports-dietitian",
-        "avatar_initials": "SM",
-        "bio": "Works with Olympic and professional athletes on periodized nutrition plans. Passionate about making high-performance eating accessible to everyday people.",
-        "rating": 4.9,
-        "color": "#3B82F6",
-    },
-]
+db.init_app(app)
 
-# ─── Daily Habit Schedule ────────────────────────────────────────────────────
-DAILY_SCHEDULE = [
-    {"time": "06:30", "activity": "Hydration Start", "description": "16oz warm water with lemon & a pinch of Himalayan salt", "icon": "💧", "type": "hydration"},
-    {"time": "07:00", "activity": "Morning Nourishment", "description": "Balanced breakfast — prioritize protein + complex carbs", "icon": "🌅", "type": "meal"},
-    {"time": "09:00", "activity": "Mindful Snack Window", "description": "Optional: handful of nuts or a piece of fruit if hungry", "icon": "🥜", "type": "snack"},
-    {"time": "10:00", "activity": "Mid-Morning Hydration", "description": "8oz water or herbal tea — stay hydrated between meals", "icon": "🍵", "type": "hydration"},
-    {"time": "12:00", "activity": "Mindful Lunch Break ⭐", "description": "60-min dedicated lunch — eat slowly, no screens, chew thoroughly", "icon": "🥗", "type": "meal", "highlight": True},
-    {"time": "13:30", "activity": "Post-Lunch Walk", "description": "10–15 min light walk to aid digestion and boost energy", "icon": "🚶", "type": "movement"},
-    {"time": "15:30", "activity": "Afternoon Fuel", "description": "Protein-rich snack to prevent energy crash — yogurt or boiled eggs", "icon": "⚡", "type": "snack"},
-    {"time": "16:30", "activity": "Hydration Check", "description": "Track your daily water intake goal (aim for 2–3L total)", "icon": "💧", "type": "hydration"},
-    {"time": "18:30", "activity": "Evening Meal", "description": "Light to moderate dinner — prioritize vegetables and lean protein", "icon": "🌙", "type": "meal"},
-    {"time": "20:00", "activity": "Digestive Wind-Down", "description": "Chamomile tea or ginger infusion to aid digestion", "icon": "🫖", "type": "hydration"},
-    {"time": "21:00", "activity": "No-Eat Window Begins", "description": "Allow 10–12hr overnight fast for cellular repair (autophagy)", "icon": "🌛", "type": "rest"},
-]
+app.register_blueprint(auth_bp)
+app.register_blueprint(admin_bp)
+app.register_blueprint(dashboard_bp)
+app.register_blueprint(meals_bp)
 
-# ─── Health Goal Labels ───────────────────────────────────────────────────────
-HEALTH_GOALS = {
-    "weight_loss": "Weight Loss",
-    "muscle_gain": "Muscle Gain",
-    "energy_boost": "Energy Boost",
-    "gut_health": "Gut Health",
-    "heart_health": "Heart Health",
-    "anti_inflammatory": "Anti-Inflammatory",
-}
-
-CATEGORIES = ["High Protein", "Plant-Based", "Low Carb", "Balanced"]
-
-
-# ─── Routes ──────────────────────────────────────────────────────────────────
+# Redirect root to auth login if not handled
 @app.route("/")
 def index():
-    ist = pytz.timezone("Asia/Kolkata")
-    now = datetime.now(ist)
-    return render_template(
-        "index.html",
-        meals=MEALS,
-        nutritionists=NUTRITIONISTS,
-        schedule=DAILY_SCHEDULE,
-        categories=CATEGORIES,
-        health_goals=HEALTH_GOALS,
-        now=now,
-    )
-
-
-@app.route("/api/meals")
-def api_meals():
-    category = request.args.get("category", "").strip()
-    goal = request.args.get("goal", "").strip()
-    query = request.args.get("q", "").strip().lower()
-
-    results = MEALS
-
-    if category and category != "all":
-        results = [m for m in results if m["category"] == category]
-
-    if goal and goal != "all":
-        results = [m for m in results if goal in m["health_goals"]]
-
-    if query:
-        results = [
-            m for m in results
-            if query in m["title"].lower()
-            or query in m["description"].lower()
-            or any(query in tag.lower() for tag in m["tags"])
-        ]
-
-    return jsonify({"meals": results, "count": len(results)})
-
-
-@app.route("/api/nutritionists")
-def api_nutritionists():
-    return jsonify({"nutritionists": NUTRITIONISTS})
-
+    return redirect(url_for('auth.login'))
 
 if __name__ == "__main__":
+    with app.app_context():
+        db.create_all()
     app.run(debug=True, host="0.0.0.0", port=8080)

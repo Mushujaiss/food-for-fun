@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NutriSmart — Eat Smarter, Live Better</title>
-  <meta name="description" content="NutriSmart helps you discover healthy meal options, build daily habits, and connect with certified nutritionists for a healthier lifestyle." />
+  <title>Food for Fun — Eat Smarter, Live Better</title>
+  <meta name="description" content="Food for Fun helps you discover healthy meal options, build daily habits, and connect with certified nutritionists for a healthier lifestyle." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
 </head>
 <body>
@@ -15,13 +15,16 @@
 <!-- ── NAV ─────────────────────────────────────────────────────────────────── -->
 <nav class="navbar" id="navbar">
   <div class="nav-inner">
-    <a href="#" class="nav-logo">
-      <span class="logo-icon">🥦</span>
-      <span class="logo-text">Nutri<span class="accent">Smart</span></span>
+    <a href="/" class="nav-logo" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
+      <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Food for Fun Logo" style="width:32px;height:32px;border-radius:8px;object-fit:cover;" />
+      <span style="font-family:'Pacifico',cursive;font-size:1.1rem;color:var(--text);letter-spacing:-0.01em;">Food for <span style="color:var(--green);">Fun</span></span>
     </a>
     <ul class="nav-links">
       <li><a href="#dashboard" class="nav-link">Dashboard</a></li>
+      <li><a href="#tracker" class="nav-link">Tracker</a></li>
       <li><a href="#meals" class="nav-link">Meals</a></li>
+      <li><a href="/dashboard/timetable" class="nav-link">Timetable</a></li>
+      <li><a href="/dashboard/profile" class="nav-link">Profile</a></li>
       <li><a href="#schedule" class="nav-link">Schedule</a></li>
       <li><a href="#experts" class="nav-link">Experts</a></li>
     </ul>
@@ -35,6 +38,29 @@
   </div>
 </nav>
 
+<!-- ── MOBILE DRAWER ────────────────────────────────────────────────────────── -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+<nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation">
+  <div class="drawer-header">
+    <a href="/" class="nav-logo" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
+      <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Food for Fun Logo" style="width:36px;height:36px;border-radius:10px;object-fit:cover;" />
+      <span style="font-family:'Pacifico',cursive;font-size:1.1rem;color:var(--text);">Food for <span style="color:var(--green);">Fun</span></span>
+    </a>
+    <button class="drawer-close" onclick="closeDrawer()" aria-label="Close menu">✕</button>
+  </div>
+  <ul class="drawer-links">
+    <li><a href="#dashboard" class="drawer-link" onclick="closeDrawer()">🏠 Dashboard</a></li>
+    <li><a href="#tracker" class="drawer-link" onclick="closeDrawer()">🔥 Calorie Tracker</a></li>
+    <li><a href="#meals" class="drawer-link" onclick="closeDrawer()">🍽️ Meals</a></li>
+    <li><a href="/dashboard/timetable" class="drawer-link" onclick="closeDrawer()">📅 Timetable</a></li>
+    <li><a href="/dashboard/profile" class="drawer-link" onclick="closeDrawer()">👤 Profile</a></li>
+    <li><a href="#experts" class="drawer-link" onclick="closeDrawer()">👩‍⚕️ Experts</a></li>
+  </ul>
+  <div class="drawer-footer">
+    <a href="/logout" class="drawer-signout-btn">🚪 Sign Out</a>
+  </div>
+</nav>
+
 <!-- ── HERO / DASHBOARD ──────────────────────────────────────────────────────── -->
 <section class="hero" id="dashboard">
   <div class="hero-bg-blobs">
@@ -43,27 +69,9 @@
     <div class="blob blob-3"></div>
   </div>
   <div class="container hero-content">
-    <div class="hero-badge"><span>🌿</span> Your Intelligent Nutrition Companion</div>
-    <h1 class="hero-title">Eat Smarter,<br><span class="gradient-text">Live Better</span></h1>
-    <p class="hero-sub">Discover science-backed meals, build mindful habits, and get personalized nutrition guidance — all in one place.</p>
-    <div class="hero-stats">
-      <div class="stat-card">
-        <span class="stat-num">8</span>
-        <span class="stat-label">Curated Meals</span>
-      </div>
-      <div class="stat-card">
-        <span class="stat-num">5</span>
-        <span class="stat-label">Expert Nutritionists</span>
-      </div>
-      <div class="stat-card">
-        <span class="stat-num">6</span>
-        <span class="stat-label">Health Goals</span>
-      </div>
-      <div class="stat-card">
-        <span class="stat-num">11</span>
-        <span class="stat-label">Daily Habits</span>
-      </div>
-    </div>
+    <div class="hero-role-badge" id="heroRoleBadge">💪 Signed in as Trainee</div>
+    <p class="hero-greeting" id="heroGreeting" style="font-size:2.5rem; font-weight:800; font-family:var(--font2); color:var(--text); margin-bottom: 24px;">Good morning, {{ user.first_name }}!</p>
+    
     <div class="hero-date-pill">
       <span>📅</span>
       <span id="hero-date">{{ now.strftime('%A, %B %d, %Y') }}</span>
@@ -71,14 +79,88 @@
       <span>🕐</span>
       <span id="hero-time">{{ now.strftime('%H:%M:%S') }}</span>
     </div>
-    <div class="hero-cta">
-      <a href="#meals" class="btn btn-primary">Explore Meals →</a>
-      <a href="#schedule" class="btn btn-ghost">View Daily Plan</a>
-    </div>
   </div>
-  <div class="hero-scroll-hint">
+    <div class="hero-scroll-hint">
     <span>Scroll to explore</span>
     <div class="scroll-arrow">↓</div>
+  </div>
+  <!-- ── FOOD DISH REEL ── -->
+  <div class="food-reel-wrap">
+    <div class="food-reel">
+      <div class="dish-card"><span class="dish-emoji">🍣</span><span class="dish-name">Sushi</span></div>
+      <div class="dish-card"><span class="dish-emoji">🥗</span><span class="dish-name">Salad</span></div>
+      <div class="dish-card"><span class="dish-emoji">🍜</span><span class="dish-name">Ramen</span></div>
+      <div class="dish-card"><span class="dish-emoji">🥩</span><span class="dish-name">Steak</span></div>
+      <div class="dish-card"><span class="dish-emoji">🍱</span><span class="dish-name">Bento</span></div>
+      <div class="dish-card"><span class="dish-emoji">🥑</span><span class="dish-name">Avocado</span></div>
+      <div class="dish-card"><span class="dish-emoji">🍲</span><span class="dish-name">Stew</span></div>
+      <div class="dish-card"><span class="dish-emoji">🫙</span><span class="dish-name">Yogurt</span></div>
+      <div class="dish-card"><span class="dish-emoji">🥐</span><span class="dish-name">Croissant</span></div>
+      <div class="dish-card"><span class="dish-emoji">🍵</span><span class="dish-name">Matcha</span></div>
+      <div class="dish-card"><span class="dish-emoji">🫐</span><span class="dish-name">Blueberry</span></div>
+      <div class="dish-card"><span class="dish-emoji">🍋</span><span class="dish-name">Lemon</span></div>
+      <!-- Duplicate for seamless loop -->
+      <div class="dish-card"><span class="dish-emoji">🍣</span><span class="dish-name">Sushi</span></div>
+      <div class="dish-card"><span class="dish-emoji">🥗</span><span class="dish-name">Salad</span></div>
+      <div class="dish-card"><span class="dish-emoji">🍜</span><span class="dish-name">Ramen</span></div>
+      <div class="dish-card"><span class="dish-emoji">🥩</span><span class="dish-name">Steak</span></div>
+      <div class="dish-card"><span class="dish-emoji">🍱</span><span class="dish-name">Bento</span></div>
+      <div class="dish-card"><span class="dish-emoji">🥑</span><span class="dish-name">Avocado</span></div>
+      <div class="dish-card"><span class="dish-emoji">🍲</span><span class="dish-name">Stew</span></div>
+      <div class="dish-card"><span class="dish-emoji">🫙</span><span class="dish-name">Yogurt</span></div>
+      <div class="dish-card"><span class="dish-emoji">🥐</span><span class="dish-name">Croissant</span></div>
+      <div class="dish-card"><span class="dish-emoji">🍵</span><span class="dish-name">Matcha</span></div>
+      <div class="dish-card"><span class="dish-emoji">🫐</span><span class="dish-name">Blueberry</span></div>
+      <div class="dish-card"><span class="dish-emoji">🍋</span><span class="dish-name">Lemon</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CALORIE TRACKER ───────────────────────────────────────────────────────── -->
+<section class="tracker-section" id="tracker">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge">🔥 Daily Tracker</div>
+      <h2 class="section-title">Track Your Calories</h2>
+      <p class="section-sub">Set your daily calorie goal and log meals from the explorer below to track your intake in real time.</p>
+    </div>
+    <div class="tracker-card">
+      <!-- Radial ring -->
+      <div class="tracker-ring-wrap">
+        <svg class="tracker-ring" viewBox="0 0 160 160" width="160" height="160" aria-hidden="true">
+          <circle class="ring-track" cx="80" cy="80" r="70" />
+          <circle class="ring-fill" id="ringFill" cx="80" cy="80" r="70" />
+        </svg>
+        <div class="tracker-ring-label">
+          <span class="tracker-consumed" id="trackerConsumed">0</span>
+          <span class="tracker-unit">kcal</span>
+          <span class="tracker-goal-label">of <span id="trackerGoalDisplay">2000</span></span>
+        </div>
+      </div>
+      <!-- Details panel -->
+      <div class="tracker-details">
+        <div class="tracker-top-row">
+          <span class="tracker-title">Today's Intake</span>
+          <span class="tracker-remaining" id="trackerRemaining">2000 kcal remaining</span>
+        </div>
+        <div class="tracker-goal-row">
+          <label class="tracker-label" for="trackerGoal">Daily Goal</label>
+          <div class="tracker-goal-input-wrap">
+            <input type="number" id="trackerGoal" class="tracker-goal-input" value="2000" min="500" max="5000" step="100" aria-label="Daily calorie goal" />
+            <span class="tracker-kcal-badge">kcal</span>
+          </div>
+        </div>
+        <div class="tracker-macros-row">
+          <div class="tracker-macro"><span id="tProtein">0g</span><small>Protein</small></div>
+          <div class="tracker-macro"><span id="tCarbs">0g</span><small>Carbs</small></div>
+          <div class="tracker-macro"><span id="tFat">0g</span><small>Fat</small></div>
+        </div>
+        <div class="tracker-logged" id="trackerLogged">
+          <p class="tracker-empty">No meals logged yet — add from the Meal Explorer below ↓</p>
+        </div>
+        <button class="tracker-reset-btn" id="trackerResetBtn" onclick="resetTracker()">🗑️ Reset Day</button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -105,6 +187,12 @@
         <button class="clear-btn" id="clearSearch" aria-label="Clear search">✕</button>
       </div>
       <div class="filter-groups">
+        <div class="filter-group">
+          <label class="filter-label">Quick Filters</label>
+          <div class="pill-group">
+            <button class="pill" id="filterSaved"><span style="color:var(--red);">❤️</span> Saved</button>
+          </div>
+        </div>
         <div class="filter-group">
           <label class="filter-label">Category</label>
           <div class="pill-group" id="categoryFilter">
@@ -140,7 +228,13 @@
         data-goals="{{ meal.health_goals | join(',') }}"
         data-title="{{ meal.title | lower }}"
         data-desc="{{ meal.description | lower }}"
-        data-tags="{{ meal.tags | join(',') | lower }}">
+        data-tags="{{ meal.tags | join(',') | lower }}"
+        data-ingredients="{{ meal.ingredients | join('|') }}"
+        data-instructions="{{ meal.instructions | join('|') }}"
+        data-calories="{{ meal.macros.calories }}"
+        data-protein="{{ meal.macros.protein }}"
+        data-carbs="{{ meal.macros.carbs }}"
+        data-fat="{{ meal.macros.fat }}">
 
         <div class="meal-card-header">
           <div class="meal-emoji">{{ meal.image_emoji }}</div>
@@ -214,9 +308,16 @@
 
         <div class="meal-card-footer">
           <span class="prep-time">⏱ {{ meal.prep_time }}</span>
-          <button class="btn-save" id="save-meal-{{ meal.id }}" onclick="toggleSave(this, {{ meal.id }})">
-            <span class="save-icon">🤍</span> Save
-          </button>
+          <div style="display:flex;gap:6px;">
+            <button class="btn-add" id="add-meal-{{ meal.id }}" data-meal-id="{{ meal.id }}"
+              onclick="addToTracker({{ meal.id }}, '{{ meal.title | replace("'", "\\'") }}', {{ meal.macros.calories }}, {{ meal.macros.protein }}, {{ meal.macros.carbs }}, {{ meal.macros.fat }}, '{{ meal.image_emoji }}')"
+              aria-label="Add {{ meal.title }} to calorie tracker">
+              <span>➕</span> Add
+            </button>
+            <button class="btn-save" id="save-meal-{{ meal.id }}" onclick="toggleSave(this, {{ meal.id }})">
+              <span class="save-icon">🤍</span> Save
+            </button>
+          </div>
         </div>
       </article>
       {% endfor %}
@@ -310,9 +411,8 @@
 <footer class="footer">
   <div class="container footer-inner">
     <div class="footer-brand">
-      <span class="logo-icon">🥦</span>
-      <span class="logo-text">Nutri<span class="accent">Smart</span></span>
-      <p>Science-backed nutrition for a healthier you.</p>
+      <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Food for Fun Logo" style="width:40px;height:40px;border-radius:10px;object-fit:cover;" />
+      <p>Fun, science-backed nutrition for a healthier you.</p>
     </div>
     <div class="footer-links">
       <a href="#dashboard">Dashboard</a>
@@ -320,12 +420,49 @@
       <a href="#schedule">Schedule</a>
       <a href="#experts">Experts</a>
     </div>
-    <p class="footer-copy">© 2026 NutriSmart. Built with Flask &amp; ❤️</p>
+    <p class="footer-copy">© 2026 Food for Fun. Built with Flask &amp; ❤️</p>
   </div>
 </footer>
 
 <!-- ── TOAST ──────────────────────────────────────────────────────────────────── -->
 <div class="toast" id="toast"></div>
+
+<!-- ── MEAL DETAILS MODAL ─────────────────────────────────────────────────────── -->
+<div class="modal-overlay" id="mealModalOverlay" onclick="closeMealModal()"></div>
+<div class="meal-modal" id="mealModal" aria-modal="true" role="dialog">
+  <button class="modal-close" onclick="closeMealModal()" aria-label="Close modal">✕</button>
+  <div class="modal-header">
+    <div class="modal-emoji" id="modalEmoji">🥦</div>
+    <div class="modal-header-text">
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:4px;">
+        <span class="meal-category-badge" id="modalCategory">Category</span>
+        <span class="meal-difficulty" id="modalDifficulty">Difficulty</span>
+      </div>
+      <h2 class="modal-title" id="modalTitle">Meal Title</h2>
+    </div>
+  </div>
+  <div class="modal-body">
+    <p class="modal-desc" id="modalDesc">Meal description goes here.</p>
+    
+    <div class="macros-grid modal-macros" style="margin:20px 0;">
+      <div class="macro-item"><span class="macro-val" id="modalCal">0</span><span class="macro-key">kcal</span></div>
+      <div class="macro-item"><span class="macro-val" id="modalProt">0g</span><span class="macro-key">Protein</span></div>
+      <div class="macro-item"><span class="macro-val" id="modalCarbs">0g</span><span class="macro-key">Carbs</span></div>
+      <div class="macro-item"><span class="macro-val" id="modalFat">0g</span><span class="macro-key">Fat</span></div>
+    </div>
+
+    <div class="modal-split">
+      <div class="modal-section">
+        <h3 class="modal-section-title">🛒 Ingredients</h3>
+        <ul class="modal-list" id="modalIngredients"></ul>
+      </div>
+      <div class="modal-section">
+        <h3 class="modal-section-title">👩‍🍳 Instructions</h3>
+        <ol class="modal-list" id="modalInstructions"></ol>
+      </div>
+    </div>
+  </div>
+</div>
 
 <script src="{{ url_for('static', filename='js/main.js') }}"></script>
 </body>

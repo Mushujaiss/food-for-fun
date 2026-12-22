@@ -1,0 +1,8 @@
+/* Admin specific styles */
+.admin-header {
+  border-bottom: 2px solid var(--purple);
+  padding-bottom: 16px;
+}
+.admin-card {
+  border-top: 4px solid var(--green);
+}

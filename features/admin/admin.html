@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food for Fun — Admin Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('admin.static', filename='admin.css') }}">
+  <style>
+    body { background: var(--bg2); }
+    .admin-container {
+      max-width: 1200px;
+      margin: 100px auto 40px;
+      padding: 0 24px;
+    }
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+    .admin-title {
+      font-family: var(--font2);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .admin-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      overflow-x: auto;
+    }
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    .admin-table th {
+      padding: 16px;
+      font-weight: 600;
+      color: var(--muted);
+      border-bottom: 2px solid var(--border);
+      white-space: nowrap;
+    }
+    .admin-table td {
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .admin-table tbody tr:hover {
+      background: var(--bg3);
+    }
+    .goal-badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(108,99,255,0.1);
+      color: var(--purple);
+    }
+    .empty-state {
+      text-align: center;
+      padding: 40px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
+        <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Food for Fun Logo" style="width:36px;height:36px;border-radius:10px;object-fit:cover;" />
+        <span style="font-family:'Pacifico',cursive;font-size:1.1rem;color:var(--text);">Food for <span style="color:var(--green);">Fun</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="/" class="nav-link">Home</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="admin-container">
+    <div class="admin-header">
+      <h1 class="admin-title">Registered Users</h1>
+      <span class="btn btn-ghost">Total Users: {{ users|length }}</span>
+    </div>
+
+    <div class="admin-card">
+      {% if users %}
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Contact</th>
+              <th>Gender & DOB</th>
+              <th>Body Stats</th>
+              <th>Primary Goal</th>
+              <th>Joined Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for user in users %}
+              <tr>
+                <td>#{{ user.id }}</td>
+                <td><strong>{{ user.first_name }} {{ user.last_name }}</strong></td>
+                <td>{{ user.contact }}</td>
+                <td>{{ user.gender }}<br><small style="color:var(--muted)">{{ user.dob }}</small></td>
+                <td>
+                  {{ user.weight }} / {{ user.height }}<br>
+                  <small style="color:var(--muted)">{{ user.blood_group }}</small>
+                </td>
+                <td><span class="goal-badge">{{ user.primary_goal|replace('_', ' ')|title }}</span></td>
+                <td>{{ user.created_at.strftime('%Y-%m-%d %H:%M') if user.created_at else 'N/A' }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <div class="empty-state">
+          <h2>No users registered yet.</h2>
+          <p>When someone creates an account, they will appear here.</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+</body>
+</html>

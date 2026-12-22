@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food for Fun — Create Account</title>
+  <meta name="description" content="Join Food for Fun — your intelligent nutrition companion. Set up your profile in minutes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <style>
+    .reg-page {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden; padding: 24px;
+    }
+    .reg-bg {
+      position: fixed; inset: 0; z-index: 0;
+      background: radial-gradient(ellipse at 15% 25%, rgba(0,200,150,0.12) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 75%, rgba(108,99,255,0.12) 0%, transparent 55%),
+        radial-gradient(ellipse at 50% 10%, rgba(247,169,53,0.07) 0%, transparent 45%), #fff;
+    }
+    .reg-blobs { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .rlob { position: absolute; border-radius: 50%; filter: blur(110px); opacity: 0.38; }
+    .rlob-1 { width: 650px; height: 650px; background: var(--green);  top: -15%; left: -15%; animation: rfloat1 20s ease-in-out infinite alternate; }
+    .rlob-2 { width: 550px; height: 550px; background: var(--purple); bottom: -12%; right: -12%; animation: rfloat2 24s ease-in-out infinite alternate; }
+    .rlob-3 { width: 400px; height: 400px; background: var(--orange); top: 45%; left: 50%; animation: rfloat3 17s ease-in-out infinite alternate; }
+    @keyframes rfloat1 { 0%{transform:translate(0,0) scale(1)} 50%{transform:translate(22vw,12vh) scale(1.1)} 100%{transform:translate(8vw,28vh) scale(0.9)} }
+    @keyframes rfloat2 { 0%{transform:translate(0,0) scale(1)} 50%{transform:translate(-25vw,-18vh) scale(1.12)} 100%{transform:translate(-12vw,-35vh) scale(0.93)} }
+    @keyframes rfloat3 { 0%{transform:translate(0,0) scale(1)} 50%{transform:translate(-18vw,25vh) scale(1.18)} 100%{transform:translate(18vw,-12vh) scale(0.88)} }
+    .rparticle { position: fixed; font-size: 1.4rem; animation: rpartFloat linear infinite; opacity: 0.07; pointer-events: none; z-index: 0; }
+    @keyframes rpartFloat { 0%{transform:translateY(100vh) rotate(0deg);opacity:0} 10%{opacity:0.07} 90%{opacity:0.07} 100%{transform:translateY(-120px) rotate(360deg);opacity:0} }
+    .reg-card {
+      position: relative; z-index: 1; width: 100%; max-width: 600px;
+      background: rgba(255,255,255,0.82); backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px);
+      border: 1px solid rgba(0,0,0,0.07); border-radius: 28px; padding: 40px 44px 36px;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.09), 0 0 0 1px rgba(255,255,255,0.7) inset;
+      animation: regCardIn 0.6s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+    @keyframes regCardIn { from{opacity:0;transform:translateY(40px) scale(0.96)} to{opacity:1;transform:translateY(0) scale(1)} }
+    .reg-logo { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 20px; text-decoration: none; }
+    .reg-logo img { width: 44px; height: 44px; border-radius: 13px; object-fit: cover; box-shadow: 0 4px 16px rgba(0,200,150,0.25); }
+    .reg-logo-text { font-family: 'Pacifico', cursive; font-size: 1.5rem; color: var(--text); }
+    .reg-logo-text .accent { color: var(--green); }
+    .progress-wrap { margin-bottom: 24px; }
+    .progress-labels { display: flex; justify-content: space-between; margin-bottom: 8px; }
+    .prog-label { font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); transition: color .3s; }
+    .prog-label.active { color: var(--green); }
+    .prog-label.done   { color: var(--purple); }
+    .progress-track { height: 6px; background: rgba(0,0,0,0.07); border-radius: 50px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--green), var(--purple)); border-radius: 50px; transition: width .5s cubic-bezier(0.34,1.56,0.64,1); }
+    .step-count { text-align: right; font-size: .75rem; color: var(--muted); margin-top: 5px; }
+    .step-panel { display: none; flex-direction: column; gap: 16px; animation: stepSlideIn .4s cubic-bezier(0.34,1.56,0.64,1) both; }
+    .step-panel.active { display: flex; }
+    @keyframes stepSlideIn { from{opacity:0;transform:translateX(28px)} to{opacity:1;transform:translateX(0)} }
+    .step-title { font-family: var(--font2); font-size: 1.35rem; font-weight: 800; margin-bottom: 2px; }
+    .step-sub { font-size: .88rem; color: var(--muted); margin-bottom: 2px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-label { font-size: .75rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+    .input-wrap { position: relative; display: flex; align-items: center; }
+    .input-icon { position: absolute; left: 14px; font-size: .9rem; opacity: .5; pointer-events: none; }
+    .form-input { width: 100%; padding: 12px 14px 12px 42px; background: rgba(0,0,0,0.03); border: 1.5px solid rgba(0,0,0,0.1); border-radius: 12px; color: var(--text); font-size: .92rem; font-family: var(--font); outline: none; transition: border-color .2s, box-shadow .2s; }
+    .form-input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(0,200,150,.1); }
+    .form-input::placeholder { color: rgba(107,114,128,.5); }
+    select.form-input { padding-left: 14px; cursor: pointer; }
+    .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-opt { flex: 1; min-width: 80px; padding: 10px 8px; border-radius: 12px; border: 1.5px solid rgba(0,0,0,.1); background: rgba(0,0,0,.02); color: var(--muted); font-size: .82rem; font-weight: 600; cursor: pointer; transition: all .2s; text-align: center; }
+    .btn-opt:hover { border-color: var(--green); color: var(--green); }
+    .btn-opt.selected { background: linear-gradient(135deg,var(--green),var(--purple)); border-color: transparent; color: #fff; box-shadow: 0 4px 14px rgba(108,99,255,.25); }
+    .unit-toggle-wrap { display: flex; gap: 6px; align-items: center; }
+    .unit-toggle { display: flex; background: rgba(0,0,0,.05); border-radius: 8px; padding: 2px; }
+    .unit-btn { padding: 4px 12px; border-radius: 6px; border: none; background: transparent; color: var(--muted); font-size: .76rem; font-weight: 600; cursor: pointer; transition: all .15s; }
+    .unit-btn.active { background: #fff; color: var(--text); box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+    .chip-grid { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip-opt { padding: 6px 14px; border-radius: 50px; border: 1.5px solid rgba(0,0,0,.1); background: rgba(0,0,0,.02); color: var(--muted); font-size: .8rem; font-weight: 600; cursor: pointer; transition: all .2s; }
+    .chip-opt:hover { border-color: var(--green); color: var(--green); }
+    .chip-opt.selected { background: rgba(0,200,150,.12); border-color: var(--green); color: var(--green); }
+    .goal-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .goal-card { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 16px 10px; border-radius: 16px; border: 1.5px solid rgba(0,0,0,.1); background: rgba(0,0,0,.02); cursor: pointer; transition: all .25s; text-align: center; }
+    .goal-card:hover { border-color: var(--green); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,.07); }
+    .goal-card.selected { border-color: var(--green); background: rgba(0,200,150,.08); box-shadow: 0 8px 24px rgba(0,200,150,.15); }
+    .goal-icon { font-size: 2rem; }
+    .goal-label { font-size: .85rem; font-weight: 700; color: var(--text); }
+    .goal-desc { font-size: .7rem; color: var(--muted); }
+    .avatar-tabs { display: flex; gap: 4px; background: rgba(0,0,0,.05); border-radius: 12px; padding: 4px; margin-bottom: 14px; }
+    .avatar-tab { flex: 1; padding: 8px 6px; border-radius: 8px; border: none; background: transparent; font-size: .78rem; font-weight: 700; color: var(--muted); cursor: pointer; transition: all .2s; }
+    .avatar-tab.active { background: #fff; color: var(--text); box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+    .avatar-panel { display: none; }
+    .avatar-panel.active { display: block; }
+    .photo-upload-area { border: 2px dashed rgba(0,200,150,.4); border-radius: 16px; padding: 28px; text-align: center; cursor: pointer; transition: all .2s; background: rgba(0,200,150,.03); }
+    .photo-upload-area:hover { border-color: var(--green); background: rgba(0,200,150,.06); }
+    .photo-upload-area input { display: none; }
+    .upload-icon { font-size: 2.2rem; margin-bottom: 8px; }
+    .upload-hint { font-size: .83rem; color: var(--muted); }
+    .upload-hint span { color: var(--green); font-weight: 700; }
+    #photoPreview { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; display: none; margin: 0 auto 8px; border: 3px solid var(--green); }
+    .emoji-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px; }
+    .emoji-opt { font-size: 1.7rem; text-align: center; padding: 9px 5px; border-radius: 11px; border: 1.5px solid transparent; cursor: pointer; transition: all .15s; background: rgba(0,0,0,.02); }
+    .emoji-opt:hover { background: rgba(0,200,150,.1); border-color: var(--green); }
+    .emoji-opt.selected { background: rgba(0,200,150,.15); border-color: var(--green); box-shadow: 0 4px 12px rgba(0,200,150,.2); }
+    .initials-avatar-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .initials-preview { width: 96px; height: 96px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Pacifico', cursive; font-size: 2rem; color: #fff; background: linear-gradient(135deg,var(--green),var(--purple)); box-shadow: 0 8px 24px rgba(108,99,255,.3); transition: background .3s; }
+    .color-swatches { display: flex; gap: 10px; }
+    .swatch { width: 28px; height: 28px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; transition: transform .15s, border-color .15s; }
+    .swatch:hover, .swatch.selected { transform: scale(1.25); border-color: #111; }
+    .otp-section { display: none; flex-direction: column; gap: 12px; }
+    .otp-section.visible { display: flex; animation: stepSlideIn .4s ease both; }
+    .otp-boxes { display: flex; gap: 10px; justify-content: center; }
+    .otp-box { width: 50px; height: 54px; border-radius: 12px; border: 1.5px solid rgba(0,0,0,.15); text-align: center; font-size: 1.4rem; font-weight: 700; font-family: var(--font2); outline: none; background: rgba(0,0,0,.02); color: var(--text); transition: border-color .2s, box-shadow .2s; }
+    .otp-box:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(0,200,150,.12); }
+    .otp-status { text-align: center; font-size: .85rem; font-weight: 600; }
+    .otp-status.success { color: var(--green); }
+    .otp-status.error { color: var(--red); }
+    .password-toggle { position: absolute; right: 14px; background: none; border: none; color: var(--muted); cursor: pointer; font-size: .95rem; padding: 4px; }
+    .password-toggle:hover { color: var(--green); }
+    .step-nav { display: flex; gap: 12px; margin-top: 8px; }
+    .btn-back { flex: 1; padding: 13px; border-radius: 12px; border: 1.5px solid rgba(0,0,0,.12); background: transparent; color: var(--muted); font-size: .92rem; font-weight: 700; cursor: pointer; transition: all .2s; }
+    .btn-back:hover { border-color: var(--text); color: var(--text); }
+    .btn-next { flex: 2; padding: 13px; border-radius: 12px; border: none; background: linear-gradient(135deg, var(--green), var(--purple)); color: #fff; font-size: .92rem; font-weight: 700; cursor: pointer; transition: all .3s cubic-bezier(0.34,1.56,0.64,1); box-shadow: 0 4px 20px rgba(108,99,255,.3); }
+    .btn-next:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(108,99,255,.45); }
+    .btn-next:disabled { opacity: .6; cursor: default; transform: none; }
+    .back-to-login { text-align: center; margin-top: 14px; font-size: .82rem; color: var(--muted); }
+    .back-to-login a { color: var(--green); font-weight: 600; text-decoration: none; }
+    .reg-toast { position: fixed; bottom: 28px; right: 28px; z-index: 9999; background: #fff; border: 1px solid var(--green); border-left: 4px solid var(--green); color: var(--text); padding: 13px 22px; border-radius: 10px; font-size: .9rem; box-shadow: 0 8px 24px rgba(0,0,0,.1); transform: translateY(80px); opacity: 0; transition: all .35s cubic-bezier(.34,1.56,.64,1); pointer-events: none; }
+    .reg-toast.show { transform: translateY(0); opacity: 1; }
+    @media (max-width:640px) { .reg-card{padding:26px 18px 22px;border-radius:20px;} .form-row-2{grid-template-columns:1fr;} .emoji-grid{grid-template-columns:repeat(5,1fr);} }
+  </style>
+</head>
+<body>
+<div class="reg-bg"></div>
+<div class="reg-blobs">
+  <div class="rlob rlob-1"></div><div class="rlob rlob-2"></div><div class="rlob rlob-3"></div>
+</div>
+<div class="rparticle" style="left:7%;animation-duration:17s;animation-delay:0s">🥦</div>
+<div class="rparticle" style="left:20%;animation-duration:22s;animation-delay:5s;font-size:1.1rem">🍎</div>
+<div class="rparticle" style="left:37%;animation-duration:15s;animation-delay:8s">🥑</div>
+<div class="rparticle" style="left:54%;animation-duration:20s;animation-delay:3s;font-size:1.1rem">🌿</div>
+<div class="rparticle" style="left:68%;animation-duration:25s;animation-delay:10s">🍓</div>
+<div class="rparticle" style="left:83%;animation-duration:18s;animation-delay:6s;font-size:1.1rem">🫑</div>
+<div class="rparticle" style="left:93%;animation-duration:21s;animation-delay:13s">🥕</div>
+
+<main class="reg-page">
+<div class="reg-card">
+  <a href="/" class="reg-logo">
+    <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Logo" />
+  </a>
+
+  <div class="progress-wrap">
+    <div class="progress-labels">
+      <span class="prog-label" id="pl-1">Personal</span>
+      <span class="prog-label" id="pl-2">Body</span>
+      <span class="prog-label" id="pl-3">Journey</span>
+      <span class="prog-label" id="pl-4">Avatar</span>
+      <span class="prog-label" id="pl-5">Security</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:20%"></div></div>
+    <div class="step-count" id="stepCount">Step 1 of 5</div>
+  </div>
+
+  <!-- STEP 1 -->
+  <div class="step-panel active" id="step-1">
+    <div><h2 class="step-title">👋 Tell us about you</h2><p class="step-sub">Let's get the basics sorted first.</p></div>
+    <div class="form-row-2">
+      <div class="form-group"><label class="form-label">First Name</label><div class="input-wrap"><span class="input-icon">👤</span><input type="text" id="firstName" class="form-input" placeholder="First name" /></div></div>
+      <div class="form-group"><label class="form-label">Last Name</label><div class="input-wrap"><span class="input-icon">👤</span><input type="text" id="lastName" class="form-input" placeholder="Last name" /></div></div>
+    </div>
+    <div class="form-group"><label class="form-label">Email or Phone</label><div class="input-wrap"><span class="input-icon" id="regContactIcon">📧</span><input type="text" id="contactInfo" class="form-input" placeholder="Enter email or phone number" /></div></div>
+    <div class="form-group"><label class="form-label">Date of Birth</label><div class="input-wrap"><span class="input-icon">🎂</span><input type="date" id="dob" class="form-input" style="padding-left:42px" /></div></div>
+    <div class="form-group"><label class="form-label">Gender</label>
+      <div class="btn-group" id="genderGroup">
+        <button class="btn-opt" onclick="selectOpt('genderGroup',this)">♂️ Male</button>
+        <button class="btn-opt" onclick="selectOpt('genderGroup',this)">♀️ Female</button>
+        <button class="btn-opt" onclick="selectOpt('genderGroup',this)">🌈 Other</button>
+        <button class="btn-opt" onclick="selectOpt('genderGroup',this)">🤐 Prefer not</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="step-panel" id="step-2">
+    <div><h2 class="step-title">💪 Your Body &amp; Health</h2><p class="step-sub">This helps us personalise your nutrition plan.</p></div>
+    <div class="form-row-2">
+      <div class="form-group"><label class="form-label">Weight</label>
+        <div class="unit-toggle-wrap">
+          <div class="input-wrap" style="flex:1"><span class="input-icon">⚖️</span><input type="number" id="weightVal" class="form-input" placeholder="70" /></div>
+          <div class="unit-toggle"><button class="unit-btn active" onclick="selUnit('weight','kg',this)">kg</button><button class="unit-btn" onclick="selUnit('weight','lbs',this)">lbs</button></div>
+        </div>
+      </div>
+      <div class="form-group"><label class="form-label">Height</label>
+        <div class="unit-toggle-wrap">
+          <div class="input-wrap" style="flex:1"><span class="input-icon">📏</span><input type="number" id="heightVal" class="form-input" placeholder="170" /></div>
+          <div class="unit-toggle"><button class="unit-btn active" onclick="selUnit('height','cm',this)">cm</button><button class="unit-btn" onclick="selUnit('height','ft',this)">ft</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="form-group"><label class="form-label">Blood Group</label>
+      <select id="bloodGroup" class="form-input" style="padding-left:14px">
+        <option value="">— Select —</option><option>A+</option><option>A−</option><option>B+</option><option>B−</option><option>O+</option><option>O−</option><option>AB+</option><option>AB−</option><option>Unknown</option>
+      </select>
+    </div>
+    <div class="form-group"><label class="form-label">Allergies</label>
+      <div class="chip-grid">
+        <button class="chip-opt" onclick="toggleChip(this)">🌾 Gluten</button>
+        <button class="chip-opt" onclick="toggleChip(this)">🥛 Dairy</button>
+        <button class="chip-opt" onclick="toggleChip(this)">🥜 Nuts</button>
+        <button class="chip-opt" onclick="toggleChip(this)">🦐 Shellfish</button>
+        <button class="chip-opt" onclick="toggleChip(this)">🫘 Soy</button>
+        <button class="chip-opt" onclick="toggleChip(this)">🥚 Eggs</button>
+        <button class="chip-opt" onclick="toggleChip(this)">✅ None</button>
+      </div>
+    </div>
+    <div class="form-group"><label class="form-label">Medical Conditions</label>
+      <div class="chip-grid">
+        <button class="chip-opt" onclick="toggleChip(this)">🩸 Diabetes</button>
+        <button class="chip-opt" onclick="toggleChip(this)">❤️ Hypertension</button>
+        <button class="chip-opt" onclick="toggleChip(this)">🦋 Thyroid</button>
+        <button class="chip-opt" onclick="toggleChip(this)">🫀 Heart Disease</button>
+        <button class="chip-opt" onclick="toggleChip(this)">✅ None</button>
+        <button class="chip-opt" onclick="toggleChip(this)">📝 Other</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="step-panel" id="step-3">
+    <div><h2 class="step-title">🚀 Your Fitness Journey</h2><p class="step-sub">What's your primary goal?</p></div>
+    <div class="form-group"><label class="form-label">Primary Goal</label>
+      <div class="goal-cards" id="goalCards">
+        <div class="goal-card" onclick="selGoal(this)" data-val="weight_loss"><span class="goal-icon">🔥</span><span class="goal-label">Weight Loss</span><span class="goal-desc">Burn fat, feel lighter</span></div>
+        <div class="goal-card" onclick="selGoal(this)" data-val="muscle_gain"><span class="goal-icon">💪</span><span class="goal-label">Muscle Gain</span><span class="goal-desc">Build strength &amp; mass</span></div>
+        <div class="goal-card" onclick="selGoal(this)" data-val="nutrient_balance"><span class="goal-icon">🥗</span><span class="goal-label">Nutrient Balance</span><span class="goal-desc">Eat well, feel great</span></div>
+        <div class="goal-card" onclick="selGoal(this)" data-val="heart_health"><span class="goal-icon">❤️</span><span class="goal-label">Heart Health</span><span class="goal-desc">Cardiovascular wellness</span></div>
+      </div>
+    </div>
+    <div class="form-group"><label class="form-label">Gym Member?</label>
+      <div class="btn-group" id="gymGroup">
+        <button class="btn-opt" onclick="selectOpt('gymGroup',this)">🏋️ Yes, regularly</button>
+        <button class="btn-opt" onclick="selectOpt('gymGroup',this)">🚶 Sometimes</button>
+        <button class="btn-opt" onclick="selectOpt('gymGroup',this)">🛋️ No gym</button>
+      </div>
+    </div>
+    <div class="form-group"><label class="form-label">Activity Level</label>
+      <div class="btn-group" id="activityGroup">
+        <button class="btn-opt" onclick="selectOpt('activityGroup',this)">😴 Sedentary</button>
+        <button class="btn-opt" onclick="selectOpt('activityGroup',this)">🚶 Light</button>
+        <button class="btn-opt" onclick="selectOpt('activityGroup',this)">🏃 Moderate</button>
+        <button class="btn-opt" onclick="selectOpt('activityGroup',this)">⚡ Very Active</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="step-panel" id="step-4">
+    <div><h2 class="step-title">🖼️ Choose Your Look</h2><p class="step-sub">Pick a photo, food emoji, or colour avatar.</p></div>
+    <div class="avatar-tabs">
+      <button class="avatar-tab active" id="avtab-photo" onclick="switchAvTab('photo')">📸 Photo</button>
+      <button class="avatar-tab" id="avtab-emoji" onclick="switchAvTab('emoji')">🍕 Food Emoji</button>
+      <button class="avatar-tab" id="avtab-initials" onclick="switchAvTab('initials')">🎨 Colour</button>
+    </div>
+    <div class="avatar-panel active" id="avpanel-photo">
+      <div class="photo-upload-area" onclick="document.getElementById('photoFile').click()">
+        <img id="photoPreview" src="" alt="Preview" />
+        <div class="upload-icon">📷</div>
+        <p class="upload-hint">Tap to upload from <span>gallery</span> or take a <span>photo</span></p>
+        <input type="file" id="photoFile" accept="image/*" capture="user" onchange="previewPhoto(this)" />
+      </div>
+    </div>
+    <div class="avatar-panel" id="avpanel-emoji"><div class="emoji-grid" id="emojiGrid"></div></div>
+    <div class="avatar-panel" id="avpanel-initials">
+      <div class="initials-avatar-wrap">
+        <div class="initials-preview" id="initialsPreview">AB</div>
+        <div class="form-group" style="width:100%"><label class="form-label">Display Initials</label><div class="input-wrap"><span class="input-icon">✏️</span><input type="text" id="initialsInput" class="form-input" maxlength="2" placeholder="e.g. AB" oninput="updateInitials()" /></div></div>
+        <div class="form-group" style="width:100%"><label class="form-label">Background</label>
+          <div class="color-swatches" id="colorSwatches">
+            <div class="swatch selected" data-color="linear-gradient(135deg,#00C896,#6C63FF)" style="background:linear-gradient(135deg,#00C896,#6C63FF)" onclick="pickColor(this)"></div>
+            <div class="swatch" data-color="linear-gradient(135deg,#FF6B6B,#F7A935)" style="background:linear-gradient(135deg,#FF6B6B,#F7A935)" onclick="pickColor(this)"></div>
+            <div class="swatch" data-color="linear-gradient(135deg,#3B82F6,#6C63FF)" style="background:linear-gradient(135deg,#3B82F6,#6C63FF)" onclick="pickColor(this)"></div>
+            <div class="swatch" data-color="linear-gradient(135deg,#F7A935,#00C896)" style="background:linear-gradient(135deg,#F7A935,#00C896)" onclick="pickColor(this)"></div>
+            <div class="swatch" data-color="linear-gradient(135deg,#FF6B6B,#6C63FF)" style="background:linear-gradient(135deg,#FF6B6B,#6C63FF)" onclick="pickColor(this)"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 5 -->
+  <div class="step-panel" id="step-5">
+    <div><h2 class="step-title">🔒 Secure Your Account</h2><p class="step-sub">Set your password and verify your contact.</p></div>
+    <div class="form-group"><label class="form-label">Password</label>
+      <div class="input-wrap"><span class="input-icon">🔒</span><input type="password" id="regPassword" class="form-input" placeholder="Create a strong password" oninput="checkPassStrength()" /><button type="button" class="password-toggle" onclick="togglePwd('regPassword',this)">👁️</button></div>
+      <div style="height:4px;border-radius:2px;margin-top:6px;background:rgba(0,0,0,.06)"><div id="pwdBar" style="height:100%;border-radius:2px;width:0%;transition:width .4s,background .3s"></div></div>
+      <span id="pwdLabel" style="font-size:.72rem;color:var(--muted);margin-top:3px;display:block"></span>
+    </div>
+    <div class="form-group"><label class="form-label">Confirm Password</label>
+      <div class="input-wrap"><span class="input-icon">🔑</span><input type="password" id="regConfirm" class="form-input" placeholder="Repeat password" /><button type="button" class="password-toggle" onclick="togglePwd('regConfirm',this)">👁️</button></div>
+    </div>
+    <div style="border:1.5px solid rgba(0,200,150,.3);border-radius:16px;padding:18px;background:rgba(0,200,150,.04)">
+      <p style="font-size:.85rem;font-weight:700;margin-bottom:10px">📲 Verify Your Contact</p>
+      <p style="font-size:.8rem;color:var(--muted);margin-bottom:12px">We'll send a 6-digit OTP to <strong id="otpTarget">your contact</strong>.</p>
+      <button class="btn-next" id="sendOtpBtn" onclick="sendOTP()" style="width:100%;padding:10px;font-size:.88rem">Send OTP</button>
+      <div class="otp-section" id="otpInputSection" style="margin-top:14px">
+        <div class="otp-boxes">
+          <input class="otp-box" maxlength="1" id="otp1" oninput="otpNext(this,null,'otp2')" />
+          <input class="otp-box" maxlength="1" id="otp2" oninput="otpNext(this,'otp1','otp3')" />
+          <input class="otp-box" maxlength="1" id="otp3" oninput="otpNext(this,'otp2','otp4')" />
+          <input class="otp-box" maxlength="1" id="otp4" oninput="otpNext(this,'otp3','otp5')" />
+          <input class="otp-box" maxlength="1" id="otp5" oninput="otpNext(this,'otp4','otp6')" />
+          <input class="otp-box" maxlength="1" id="otp6" oninput="otpNext(this,'otp5',null)" />
+        </div>
+        <p class="otp-status" id="otpStatus"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nav -->
+  <div class="step-nav">
+    <button class="btn-back" id="backBtn" onclick="goPrev()" style="display:none">← Back</button>
+    <button class="btn-next" id="nextBtn" onclick="goNext()">Continue →</button>
+  </div>
+  <p class="back-to-login">Already have an account? <a href="/">Sign in →</a></p>
+</div>
+</main>
+
+<div class="reg-toast" id="regToast"></div>
+
+<script>
+let currentStep = 1, otpVerified = false;
+const TOTAL = 5;
+const foodEmojis = ['🍣','🥗','🍜','🥩','🍱','🥑','🍲','🫙','🥐','🍵','🫐','🍋','🍛','🌮','🥞','🍤','🫕','🍙','🥙','🍝','🫒','🫑','🥦','🥕'];
+
+function updateProgress() {
+  document.getElementById('progressFill').style.width = (currentStep/TOTAL*100)+'%';
+  document.getElementById('stepCount').textContent = 'Step '+currentStep+' of '+TOTAL;
+  for(let i=1;i<=TOTAL;i++){
+    const el=document.getElementById('pl-'+i);
+    el.className='prog-label'+(i<currentStep?' done':i===currentStep?' active':'');
+  }
+  document.getElementById('backBtn').style.display = currentStep>1?'block':'none';
+  document.getElementById('nextBtn').textContent = currentStep===TOTAL?'🎉 Create Account':'Continue →';
+}
+
+function showStep(n){
+  document.querySelectorAll('.step-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('step-'+n).classList.add('active');
+  currentStep=n; updateProgress();
+}
+
+function validateStep(n){
+  if(n===1){
+    if(!document.getElementById('firstName').value.trim()){toast('⚠️ Please enter your first name.');return false;}
+    if(!document.getElementById('contactInfo').value.trim()){toast('⚠️ Please enter your email or phone.');return false;}
+  }
+  if(n===5){
+    const pwd=document.getElementById('regPassword').value;
+    if(pwd.length<6){toast('⚠️ Password must be at least 6 characters.');return false;}
+    if(pwd!==document.getElementById('regConfirm').value){toast('⚠️ Passwords do not match.');return false;}
+    if(!otpVerified){toast('⚠️ Please verify your contact with OTP first.');return false;}
+  }
+  return true;
+}
+
+function goNext(){if(!validateStep(currentStep))return;if(currentStep===TOTAL){createAccount();return;}showStep(currentStep+1);}
+function goPrev(){if(currentStep>1)showStep(currentStep-1);}
+function selectOpt(gid,el){document.querySelectorAll('#'+gid+' .btn-opt').forEach(b=>b.classList.remove('selected'));el.classList.add('selected');}
+function toggleChip(el){el.classList.toggle('selected');}
+function selGoal(el){document.querySelectorAll('#goalCards .goal-card').forEach(c=>c.classList.remove('selected'));el.classList.add('selected');}
+function selUnit(type,val,btn){
+  const tog=type==='weight'?'#weightUnitToggle':'#heightUnitToggle';
+  document.querySelectorAll(tog+' .unit-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function switchAvTab(id){
+  document.querySelectorAll('.avatar-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.avatar-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('avtab-'+id).classList.add('active');
+  document.getElementById('avpanel-'+id).classList.add('active');
+}
+function previewPhoto(input){
+  if(input.files&&input.files[0]){
+    const reader=new FileReader();
+    reader.onload=e=>{
+      const img=document.getElementById('photoPreview');
+      img.src=e.target.result;img.style.display='block';
+      document.querySelector('.upload-icon').style.display='none';
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+}
+function updateInitials(){document.getElementById('initialsPreview').textContent=document.getElementById('initialsInput').value.toUpperCase().slice(0,2)||'AB';}
+function pickColor(el){document.querySelectorAll('.swatch').forEach(s=>s.classList.remove('selected'));el.classList.add('selected');document.getElementById('initialsPreview').style.background=el.dataset.color;}
+
+// Build emoji grid
+const grid=document.getElementById('emojiGrid');
+foodEmojis.forEach(em=>{const d=document.createElement('div');d.className='emoji-opt';d.textContent=em;d.onclick=()=>{document.querySelectorAll('.emoji-opt').forEach(e=>e.classList.remove('selected'));d.classList.add('selected');};grid.appendChild(d);});
+
+function checkPassStrength(){
+  const pwd=document.getElementById('regPassword').value;
+  const bar=document.getElementById('pwdBar');const label=document.getElementById('pwdLabel');
+  let s=0;if(pwd.length>=6)s++;if(pwd.length>=10)s++;if(/[A-Z]/.test(pwd))s++;if(/[0-9]/.test(pwd))s++;if(/[^A-Za-z0-9]/.test(pwd))s++;
+  const lv=[{w:'0%',c:'transparent',l:''},{w:'25%',c:'#FF6B6B',l:'Weak'},{w:'50%',c:'#F7A935',l:'Fair'},{w:'75%',c:'#3B82F6',l:'Good'},{w:'90%',c:'#00C896',l:'Strong'},{w:'100%',c:'#00C896',l:'🔥 Excellent'}][Math.min(s,5)];
+  bar.style.width=lv.w;bar.style.background=lv.c;label.textContent=lv.l;label.style.color=lv.c;
+}
+function togglePwd(id,btn){const el=document.getElementById(id);if(el.type==='password'){el.type='text';btn.textContent='🙈';}else{el.type='password';btn.textContent='👁️';}}
+
+function sendOTP(){
+  const contact=document.getElementById('contactInfo').value.trim();
+  document.getElementById('otpTarget').textContent=contact||'your contact';
+  const btn=document.getElementById('sendOtpBtn');btn.disabled=true;btn.textContent='⏳ Sending…';
+  setTimeout(()=>{btn.textContent='✅ Sent — Resend';btn.disabled=false;document.getElementById('otpInputSection').classList.add('visible');toast('✅ OTP sent!');document.getElementById('otp1').focus();},1500);
+}
+function otpNext(el,prevId,nextId){
+  if(el.value&&nextId)document.getElementById(nextId).focus();
+  if(!el.value&&prevId)document.getElementById(prevId).focus();
+  const code=['otp1','otp2','otp3','otp4','otp5','otp6'].map(id=>document.getElementById(id).value).join('');
+  if(code.length===6){
+    setTimeout(()=>{const s=document.getElementById('otpStatus');otpVerified=true;s.textContent='✅ Contact verified!';s.className='otp-status success';toast('✅ Contact verified!');},800);
+  }
+}
+function createAccount(){
+  const btn=document.getElementById('nextBtn');btn.disabled=true;btn.textContent='⏳ Creating your account…';
+  
+  // Gather all data
+  const data = {
+    firstName: document.getElementById('firstName').value.trim(),
+    lastName: document.getElementById('lastName').value.trim(),
+    contact: document.getElementById('contactInfo').value.trim(),
+    dob: document.getElementById('dob').value,
+    gender: document.querySelector('#genderGroup .selected')?.dataset.val || '',
+    weight: document.getElementById('weightVal').value,
+    weightUnit: document.querySelector('#weightUnitToggle .active')?.textContent.trim() || 'kg',
+    height: document.getElementById('heightVal').value,
+    heightUnit: document.querySelector('#heightUnitToggle .active')?.textContent.trim() || 'cm',
+    bloodGroup: document.getElementById('bloodGroup').value,
+    allergies: Array.from(document.querySelectorAll('#allergyChips .selected')).map(el => el.textContent.trim()),
+    conditions: Array.from(document.querySelectorAll('#conditionChips .selected')).map(el => el.textContent.trim()),
+    goal: document.querySelector('#goalCards .goal-card.selected')?.dataset.val || 'nutrient_balance',
+    gym: document.querySelector('#gymGroup .selected')?.dataset.val || '',
+    activity: document.querySelector('#activityGroup .selected')?.dataset.val || ''
+  };
+
+  fetch('/api/register', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  })
+  .then(res => res.json())
+  .then(resData => {
+    if (resData.status === 'success') {
+      sessionStorage.setItem('fff_role','Trainee');
+      sessionStorage.setItem('fff_profile',JSON.stringify({firstName:data.firstName, contact:data.contact}));
+      toast('🎉 Welcome to Food for Fun, '+data.firstName+'!');
+      setTimeout(()=>{window.location.href='/dashboard';}, 900);
+    } else {
+      toast('⚠️ Error creating account.', 'var(--red)');
+      btn.disabled=false; btn.textContent='Continue →';
+    }
+  })
+  .catch(err => {
+    toast('⚠️ Network error.', 'var(--red)');
+    btn.disabled=false; btn.textContent='Continue →';
+  });
+}
+
+let toastTimer;
+function toast(msg,color){
+  const t=document.getElementById('regToast');t.textContent=msg;t.style.borderColor=color||'var(--green)';t.style.borderLeftColor=color||'var(--green)';
+  t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),3000);
+}
+document.getElementById('contactInfo').addEventListener('input',function(){document.getElementById('regContactIcon').textContent=/^\+?[\d\s\-(]{4,}/.test(this.value)?'📱':'📧';});
+updateProgress();
+</script>
+</body>
+</html>
