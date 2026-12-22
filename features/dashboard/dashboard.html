@@ -1,469 +1,548 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Food for Fun — Eat Smarter, Live Better</title>
-  <meta name="description" content="Food for Fun helps you discover healthy meal options, build daily habits, and connect with certified nutritionists for a healthier lifestyle." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="web_dashboard" name="shell-type"/>
+  <title>Food for Fun - Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+  <style>
+    @layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}
+    ::-webkit-scrollbar{display:none;}
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "primary-fixed-dim": "#4edea3",
+          "on-tertiary": "#ffffff",
+          "surface": "#f8f9ff",
+          "on-secondary-fixed": "#002117",
+          "surface-container": "#e5eeff",
+          "secondary": "#2b6954",
+          "on-background": "#0b1c30",
+          "forest-deep": "#064E3B",
+          "primary-container": "#10b981",
+          "energy-orange": "#F97316",
+          "secondary-container": "#adedd3",
+          "on-primary": "#ffffff",
+          "on-secondary": "#ffffff",
+          "tertiary-fixed": "#ffdbca",
+          "outline": "#6c7a71",
+          "error": "#ba1a1a",
+          "inverse-surface": "#213145",
+          "primary": "#006c49",
+          "secondary-fixed-dim": "#95d3ba",
+          "tertiary": "#9d4300",
+          "on-surface": "#0b1c30",
+          "on-tertiary-container": "#622700",
+          "on-primary-fixed": "#002113",
+          "error-container": "#ffdad6",
+          "on-tertiary-fixed-variant": "#783200",
+          "tertiary-container": "#ff7e2d",
+          "hydration-cyan": "#06B6D4",
+          "surface-container-low": "#eff4ff",
+          "surface-dim": "#cbdbf5",
+          "surface-card": "#FFFFFF",
+          "inverse-primary": "#4edea3",
+          "on-secondary-fixed-variant": "#0b513d",
+          "on-surface-variant": "#3c4a42",
+          "on-error-container": "#93000a",
+          "on-tertiary-fixed": "#341100",
+          "surface-canvas": "#F8FAFC",
+          "surface-bright": "#f8f9ff",
+          "on-secondary-container": "#306d58",
+          "outline-variant": "#bbcabf",
+          "surface-container-high": "#dce9ff",
+          "surface-container-lowest": "#ffffff",
+          "surface-container-highest": "#d3e4fe",
+          "tertiary-fixed-dim": "#ffb690",
+          "surface-variant": "#d3e4fe",
+          "on-primary-container": "#00422b",
+          "on-error": "#ffffff",
+          "recovery-purple": "#8B5CF6",
+          "surface-tint": "#006c49",
+          "secondary-fixed": "#b0f0d6",
+          "inverse-on-surface": "#eaf1ff",
+          "on-primary-fixed-variant": "#005236",
+          "surface-translucent": "rgba(255, 255, 255, 0.82)",
+          "background": "#f8f9ff",
+          "primary-fixed": "#6ffbbe"
+        },
+        "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+        "spacing": { "space-xl": "2.5rem", "space-lg": "1.5rem", "space-sm": "0.5rem", "space-md": "1rem", "gutter": "1.5rem", "margin": "1.5rem", "space-xs": "0.25rem" },
+        "fontFamily": {
+          "body-sm": ["Inter"], "body-md": ["Inter"], "headline-sm": ["Plus Jakarta Sans"], "display-lg": ["Plus Jakarta Sans"],
+          "body-lg": ["Inter"], "label-sm": ["Inter"], "metric-headline-mobile": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"],
+          "label-md": ["Inter"], "display-lg-mobile": ["Plus Jakarta Sans"], "metric-headline": ["Plus Jakarta Sans"]
+        },
+        "fontSize": {
+          "body-sm": ["12px", {"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"400"}],
+          "body-md": ["14px", {"lineHeight":"20px","letterSpacing":"0em","fontWeight":"400"}],
+          "headline-sm": ["18px", {"lineHeight":"24px","letterSpacing":"-0.01em","fontWeight":"600"}],
+          "display-lg": ["48px", {"lineHeight":"56px","letterSpacing":"-0.03em","fontWeight":"800"}],
+          "body-lg": ["16px", {"lineHeight":"24px","letterSpacing":"-0.005em","fontWeight":"400"}],
+          "label-sm": ["11px", {"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"600"}],
+          "metric-headline-mobile": ["28px", {"lineHeight":"32px","letterSpacing":"-0.02em","fontWeight":"700"}],
+          "headline-md": ["24px", {"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],
+          "label-md": ["13px", {"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"600"}],
+          "display-lg-mobile": ["36px", {"lineHeight":"44px","letterSpacing":"-0.025em","fontWeight":"800"}],
+          "metric-headline": ["36px", {"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}]
+        }
+      }
+    }
+  };</script>
 </head>
-<body>
-
-<!-- ── NAV ─────────────────────────────────────────────────────────────────── -->
-<nav class="navbar" id="navbar">
-  <div class="nav-inner">
-    <a href="/" class="nav-logo" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
-      <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Food for Fun Logo" style="width:32px;height:32px;border-radius:8px;object-fit:cover;" />
-      <span style="font-family:'Pacifico',cursive;font-size:1.1rem;color:var(--text);letter-spacing:-0.01em;">Food for <span style="color:var(--green);">Fun</span></span>
-    </a>
-    <ul class="nav-links">
-      <li><a href="#dashboard" class="nav-link">Dashboard</a></li>
-      <li><a href="#tracker" class="nav-link">Tracker</a></li>
-      <li><a href="#meals" class="nav-link">Meals</a></li>
-      <li><a href="/dashboard/timetable" class="nav-link">Timetable</a></li>
-      <li><a href="/dashboard/profile" class="nav-link">Profile</a></li>
-      <li><a href="#schedule" class="nav-link">Schedule</a></li>
-      <li><a href="#experts" class="nav-link">Experts</a></li>
-    </ul>
-    <div class="nav-clock" id="nav-clock">
-      <span class="clock-icon">🕐</span>
-      <span id="live-time">{{ now.strftime('%H:%M') }}</span>
-      <span class="clock-sep">·</span>
-      <span id="live-date">{{ now.strftime('%b %d, %Y') }}</span>
-    </div>
-    <button class="nav-menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
-  </div>
-</nav>
-
-<!-- ── MOBILE DRAWER ────────────────────────────────────────────────────────── -->
-<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
-<nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation">
-  <div class="drawer-header">
-    <a href="/" class="nav-logo" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
-      <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Food for Fun Logo" style="width:36px;height:36px;border-radius:10px;object-fit:cover;" />
-      <span style="font-family:'Pacifico',cursive;font-size:1.1rem;color:var(--text);">Food for <span style="color:var(--green);">Fun</span></span>
-    </a>
-    <button class="drawer-close" onclick="closeDrawer()" aria-label="Close menu">✕</button>
-  </div>
-  <ul class="drawer-links">
-    <li><a href="#dashboard" class="drawer-link" onclick="closeDrawer()">🏠 Dashboard</a></li>
-    <li><a href="#tracker" class="drawer-link" onclick="closeDrawer()">🔥 Calorie Tracker</a></li>
-    <li><a href="#meals" class="drawer-link" onclick="closeDrawer()">🍽️ Meals</a></li>
-    <li><a href="/dashboard/timetable" class="drawer-link" onclick="closeDrawer()">📅 Timetable</a></li>
-    <li><a href="/dashboard/profile" class="drawer-link" onclick="closeDrawer()">👤 Profile</a></li>
-    <li><a href="#experts" class="drawer-link" onclick="closeDrawer()">👩‍⚕️ Experts</a></li>
-  </ul>
-  <div class="drawer-footer">
-    <a href="/logout" class="drawer-signout-btn">🚪 Sign Out</a>
-  </div>
-</nav>
-
-<!-- ── HERO / DASHBOARD ──────────────────────────────────────────────────────── -->
-<section class="hero" id="dashboard">
-  <div class="hero-bg-blobs">
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="blob blob-3"></div>
-  </div>
-  <div class="container hero-content">
-    <div class="hero-role-badge" id="heroRoleBadge">💪 Signed in as Trainee</div>
-    <p class="hero-greeting" id="heroGreeting" style="font-size:2.5rem; font-weight:800; font-family:var(--font2); color:var(--text); margin-bottom: 24px;">Good morning, {{ user.first_name }}!</p>
-    
-    <div class="hero-date-pill">
-      <span>📅</span>
-      <span id="hero-date">{{ now.strftime('%A, %B %d, %Y') }}</span>
-      <span class="pill-sep">·</span>
-      <span>🕐</span>
-      <span id="hero-time">{{ now.strftime('%H:%M:%S') }}</span>
-    </div>
-  </div>
-    <div class="hero-scroll-hint">
-    <span>Scroll to explore</span>
-    <div class="scroll-arrow">↓</div>
-  </div>
-  <!-- ── FOOD DISH REEL ── -->
-  <div class="food-reel-wrap">
-    <div class="food-reel">
-      <div class="dish-card"><span class="dish-emoji">🍣</span><span class="dish-name">Sushi</span></div>
-      <div class="dish-card"><span class="dish-emoji">🥗</span><span class="dish-name">Salad</span></div>
-      <div class="dish-card"><span class="dish-emoji">🍜</span><span class="dish-name">Ramen</span></div>
-      <div class="dish-card"><span class="dish-emoji">🥩</span><span class="dish-name">Steak</span></div>
-      <div class="dish-card"><span class="dish-emoji">🍱</span><span class="dish-name">Bento</span></div>
-      <div class="dish-card"><span class="dish-emoji">🥑</span><span class="dish-name">Avocado</span></div>
-      <div class="dish-card"><span class="dish-emoji">🍲</span><span class="dish-name">Stew</span></div>
-      <div class="dish-card"><span class="dish-emoji">🫙</span><span class="dish-name">Yogurt</span></div>
-      <div class="dish-card"><span class="dish-emoji">🥐</span><span class="dish-name">Croissant</span></div>
-      <div class="dish-card"><span class="dish-emoji">🍵</span><span class="dish-name">Matcha</span></div>
-      <div class="dish-card"><span class="dish-emoji">🫐</span><span class="dish-name">Blueberry</span></div>
-      <div class="dish-card"><span class="dish-emoji">🍋</span><span class="dish-name">Lemon</span></div>
-      <!-- Duplicate for seamless loop -->
-      <div class="dish-card"><span class="dish-emoji">🍣</span><span class="dish-name">Sushi</span></div>
-      <div class="dish-card"><span class="dish-emoji">🥗</span><span class="dish-name">Salad</span></div>
-      <div class="dish-card"><span class="dish-emoji">🍜</span><span class="dish-name">Ramen</span></div>
-      <div class="dish-card"><span class="dish-emoji">🥩</span><span class="dish-name">Steak</span></div>
-      <div class="dish-card"><span class="dish-emoji">🍱</span><span class="dish-name">Bento</span></div>
-      <div class="dish-card"><span class="dish-emoji">🥑</span><span class="dish-name">Avocado</span></div>
-      <div class="dish-card"><span class="dish-emoji">🍲</span><span class="dish-name">Stew</span></div>
-      <div class="dish-card"><span class="dish-emoji">🫙</span><span class="dish-name">Yogurt</span></div>
-      <div class="dish-card"><span class="dish-emoji">🥐</span><span class="dish-name">Croissant</span></div>
-      <div class="dish-card"><span class="dish-emoji">🍵</span><span class="dish-name">Matcha</span></div>
-      <div class="dish-card"><span class="dish-emoji">🫐</span><span class="dish-name">Blueberry</span></div>
-      <div class="dish-card"><span class="dish-emoji">🍋</span><span class="dish-name">Lemon</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ── CALORIE TRACKER ───────────────────────────────────────────────────────── -->
-<section class="tracker-section" id="tracker">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-badge">🔥 Daily Tracker</div>
-      <h2 class="section-title">Track Your Calories</h2>
-      <p class="section-sub">Set your daily calorie goal and log meals from the explorer below to track your intake in real time.</p>
-    </div>
-    <div class="tracker-card">
-      <!-- Radial ring -->
-      <div class="tracker-ring-wrap">
-        <svg class="tracker-ring" viewBox="0 0 160 160" width="160" height="160" aria-hidden="true">
-          <circle class="ring-track" cx="80" cy="80" r="70" />
-          <circle class="ring-fill" id="ringFill" cx="80" cy="80" r="70" />
-        </svg>
-        <div class="tracker-ring-label">
-          <span class="tracker-consumed" id="trackerConsumed">0</span>
-          <span class="tracker-unit">kcal</span>
-          <span class="tracker-goal-label">of <span id="trackerGoalDisplay">2000</span></span>
+<body class="bg-surface font-body-md text-body-md text-on-surface">
+  <aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between py-6 px-4">
+    <div class="flex flex-col gap-6">
+      <div class="flex items-center gap-3 px-3">
+        <img alt="Food for Fun Logo" class="h-10 w-10 rounded-xl object-cover" src="{{ url_for('static', filename='images/logo.jpg') }}"/>
+        <div class="flex flex-col">
+          <span class="font-headline-sm text-headline-sm font-bold text-forest-deep tracking-tight">Food for Fun</span>
+          <span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Clinical Intelligence</span>
         </div>
       </div>
-      <!-- Details panel -->
-      <div class="tracker-details">
-        <div class="tracker-top-row">
-          <span class="tracker-title">Today's Intake</span>
-          <span class="tracker-remaining" id="trackerRemaining">2000 kcal remaining</span>
-        </div>
-        <div class="tracker-goal-row">
-          <label class="tracker-label" for="trackerGoal">Daily Goal</label>
-          <div class="tracker-goal-input-wrap">
-            <input type="number" id="trackerGoal" class="tracker-goal-input" value="2000" min="500" max="5000" step="100" aria-label="Daily calorie goal" />
-            <span class="tracker-kcal-badge">kcal</span>
-          </div>
-        </div>
-        <div class="tracker-macros-row">
-          <div class="tracker-macro"><span id="tProtein">0g</span><small>Protein</small></div>
-          <div class="tracker-macro"><span id="tCarbs">0g</span><small>Carbs</small></div>
-          <div class="tracker-macro"><span id="tFat">0g</span><small>Fat</small></div>
-        </div>
-        <div class="tracker-logged" id="trackerLogged">
-          <p class="tracker-empty">No meals logged yet — add from the Meal Explorer below ↓</p>
-        </div>
-        <button class="tracker-reset-btn" id="trackerResetBtn" onclick="resetTracker()">🗑️ Reset Day</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── MEAL SEARCH & FILTER ──────────────────────────────────────────────────── -->
-<section class="section" id="meals">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-badge">🍽️ Meal Explorer</div>
-      <h2 class="section-title">Find Your Perfect Meal</h2>
-      <p class="section-sub">Filter by category or health goal, or search by keyword to discover meals crafted for your body.</p>
-    </div>
-
-    <!-- Search & Filter Bar -->
-    <div class="filter-bar" id="filterBar">
-      <div class="search-wrap">
-        <span class="search-icon">🔍</span>
-        <input
-          type="text"
-          id="searchInput"
-          class="search-input"
-          placeholder="Search meals, tags, ingredients…"
-          autocomplete="off"
-        />
-        <button class="clear-btn" id="clearSearch" aria-label="Clear search">✕</button>
-      </div>
-      <div class="filter-groups">
-        <div class="filter-group">
-          <label class="filter-label">Quick Filters</label>
-          <div class="pill-group">
-            <button class="pill" id="filterSaved"><span style="color:var(--red);">❤️</span> Saved</button>
-          </div>
-        </div>
-        <div class="filter-group">
-          <label class="filter-label">Category</label>
-          <div class="pill-group" id="categoryFilter">
-            <button class="pill active" data-value="all" id="cat-all">All</button>
-            {% for cat in categories %}
-            <button class="pill" data-value="{{ cat }}" id="cat-{{ cat | lower | replace(' ', '-') }}">{{ cat }}</button>
-            {% endfor %}
-          </div>
-        </div>
-        <div class="filter-group">
-          <label class="filter-label">Health Goal</label>
-          <div class="pill-group" id="goalFilter">
-            <button class="pill active" data-value="all" id="goal-all">All Goals</button>
-            {% for key, label in health_goals.items() %}
-            <button class="pill" data-value="{{ key }}" id="goal-{{ key }}">{{ label }}</button>
-            {% endfor %}
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Results count -->
-    <div class="results-meta" id="resultsMeta">
-      <span id="resultsCount">Showing <strong>8</strong> meals</span>
-      <button class="reset-btn" id="resetFilters">Reset filters</button>
-    </div>
-
-    <!-- Meal Cards Grid -->
-    <div class="meals-grid" id="mealsGrid">
-      {% for meal in meals %}
-      <article class="meal-card" id="meal-{{ meal.id }}"
-        data-category="{{ meal.category }}"
-        data-goals="{{ meal.health_goals | join(',') }}"
-        data-title="{{ meal.title | lower }}"
-        data-desc="{{ meal.description | lower }}"
-        data-tags="{{ meal.tags | join(',') | lower }}"
-        data-ingredients="{{ meal.ingredients | join('|') }}"
-        data-instructions="{{ meal.instructions | join('|') }}"
-        data-calories="{{ meal.macros.calories }}"
-        data-protein="{{ meal.macros.protein }}"
-        data-carbs="{{ meal.macros.carbs }}"
-        data-fat="{{ meal.macros.fat }}">
-
-        <div class="meal-card-header">
-          <div class="meal-emoji">{{ meal.image_emoji }}</div>
-          <div class="meal-meta-top">
-            <span class="meal-category-badge cat-{{ meal.category | lower | replace(' ', '-') }}">{{ meal.category }}</span>
-            <span class="meal-difficulty diff-{{ meal.difficulty | lower }}">{{ meal.difficulty }}</span>
-          </div>
-        </div>
-
-        <div class="meal-card-body">
-          <h3 class="meal-title">{{ meal.title }}</h3>
-          <p class="meal-desc">{{ meal.description }}</p>
-
-          <!-- Macros -->
-          <div class="macros-grid">
-            <div class="macro-item">
-              <span class="macro-val">{{ meal.macros.calories }}</span>
-              <span class="macro-key">kcal</span>
-            </div>
-            <div class="macro-item">
-              <span class="macro-val">{{ meal.macros.protein }}g</span>
-              <span class="macro-key">Protein</span>
-            </div>
-            <div class="macro-item">
-              <span class="macro-val">{{ meal.macros.carbs }}g</span>
-              <span class="macro-key">Carbs</span>
-            </div>
-            <div class="macro-item">
-              <span class="macro-val">{{ meal.macros.fat }}g</span>
-              <span class="macro-key">Fat</span>
-            </div>
-            <div class="macro-item">
-              <span class="macro-val">{{ meal.macros.fiber }}g</span>
-              <span class="macro-key">Fiber</span>
-            </div>
-          </div>
-
-          <!-- Macro Progress Bars -->
-          <div class="macro-bars">
-            <div class="macro-bar-row">
-              <span>Protein</span>
-              <div class="bar-track"><div class="bar-fill bar-protein" style="width: {{ [(meal.macros.protein / 60 * 100), 100] | min }}%"></div></div>
-            </div>
-            <div class="macro-bar-row">
-              <span>Carbs</span>
-              <div class="bar-track"><div class="bar-fill bar-carbs" style="width: {{ [(meal.macros.carbs / 100 * 100), 100] | min }}%"></div></div>
-            </div>
-            <div class="macro-bar-row">
-              <span>Fat</span>
-              <div class="bar-track"><div class="bar-fill bar-fat" style="width: {{ [(meal.macros.fat / 40 * 100), 100] | min }}%"></div></div>
-            </div>
-          </div>
-
-          <!-- Tags -->
-          <div class="meal-tags">
-            {% for tag in meal.tags %}
-            <span class="tag">{{ tag }}</span>
-            {% endfor %}
-          </div>
-
-          <!-- Health Goals -->
-          <div class="meal-goals">
-            {% for goal in meal.health_goals %}
-            <span class="goal-chip">
-              {% if goal == 'weight_loss' %}⚖️{% elif goal == 'muscle_gain' %}💪{% elif goal == 'energy_boost' %}⚡{% elif goal == 'gut_health' %}🦠{% elif goal == 'heart_health' %}❤️{% else %}🌿{% endif %}
-              {{ health_goals[goal] }}
-            </span>
-            {% endfor %}
-          </div>
-        </div>
-
-        <div class="meal-card-footer">
-          <span class="prep-time">⏱ {{ meal.prep_time }}</span>
-          <div style="display:flex;gap:6px;">
-            <button class="btn-add" id="add-meal-{{ meal.id }}" data-meal-id="{{ meal.id }}"
-              onclick="addToTracker({{ meal.id }}, '{{ meal.title | replace("'", "\\'") }}', {{ meal.macros.calories }}, {{ meal.macros.protein }}, {{ meal.macros.carbs }}, {{ meal.macros.fat }}, '{{ meal.image_emoji }}')"
-              aria-label="Add {{ meal.title }} to calorie tracker">
-              <span>➕</span> Add
-            </button>
-            <button class="btn-save" id="save-meal-{{ meal.id }}" onclick="toggleSave(this, {{ meal.id }})">
-              <span class="save-icon">🤍</span> Save
-            </button>
-          </div>
-        </div>
-      </article>
-      {% endfor %}
-    </div>
-
-    <!-- No results -->
-    <div class="no-results" id="noResults" style="display:none;">
-      <div class="no-results-icon">🥦</div>
-      <h3>No meals found</h3>
-      <p>Try adjusting your search or filters.</p>
-      <button class="btn btn-primary" onclick="resetAll()">Clear All Filters</button>
-    </div>
-  </div>
-</section>
-
-<!-- ── DAILY SCHEDULE ─────────────────────────────────────────────────────────── -->
-<section class="section section-alt" id="schedule">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-badge">📅 Daily Routine</div>
-      <h2 class="section-title">Your Mindful Day Plan</h2>
-      <p class="section-sub">A science-backed daily schedule built around nutrient timing, hydration, and the all-important 60-minute mindful lunch.</p>
-    </div>
-
-    <div class="schedule-timeline">
-      {% for item in schedule %}
-      <div class="timeline-item {% if item.get('highlight') %}timeline-highlight{% endif %} type-{{ item.type }}" id="schedule-{{ loop.index }}">
-        <div class="timeline-time">
-          <span class="time-text">{{ item.time }}</span>
-        </div>
-        <div class="timeline-dot"></div>
-        <div class="timeline-card">
-          <div class="tl-icon">{{ item.icon }}</div>
-          <div class="tl-content">
-            <h4 class="tl-title">{{ item.activity }}</h4>
-            <p class="tl-desc">{{ item.description }}</p>
-          </div>
-          {% if item.get('highlight') %}
-          <div class="tl-badge">⭐ Featured</div>
-          {% endif %}
-          <div class="tl-type-tag">{{ item.type }}</div>
-        </div>
-      </div>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
-<!-- ── NUTRITIONISTS ──────────────────────────────────────────────────────────── -->
-<section class="section" id="experts">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-badge">👩‍⚕️ Knowledge Base</div>
-      <h2 class="section-title">Meet Our Expert Nutritionists</h2>
-      <p class="section-sub">Connect with certified nutrition professionals who can help you achieve your health goals through personalized guidance.</p>
-    </div>
-
-    <div class="experts-grid">
-      {% for n in nutritionists %}
-      <article class="expert-card" id="expert-{{ n.id }}">
-        <div class="expert-avatar" style="background: linear-gradient(135deg, {{ n.color }}33, {{ n.color }}66); border-color: {{ n.color }};">
-          <span class="avatar-initials" style="color: {{ n.color }};">{{ n.avatar_initials }}</span>
-        </div>
-        <div class="expert-info">
-          <h3 class="expert-name">{{ n.name }}</h3>
-          <p class="expert-title">{{ n.title }}</p>
-          <div class="expert-spec">
-            <span class="spec-icon">🎯</span>
-            <span>{{ n.specialization }}</span>
-          </div>
-          <p class="expert-bio">{{ n.bio }}</p>
-          <div class="expert-meta">
-            <span class="exp-badge">📆 {{ n.experience }}</span>
-            <div class="expert-rating">
-              <span class="stars">★★★★★</span>
-              <span class="rating-num">{{ n.rating }}</span>
-            </div>
-          </div>
-        </div>
-        <a href="{{ n.linkedin }}" target="_blank" rel="noopener" class="linkedin-btn" id="linkedin-{{ n.id }}">
-          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-          View on LinkedIn
+      <div class="px-2">
+        <a href="/meals" class="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-primary-container text-on-primary font-headline-sm text-headline-sm font-semibold shadow-[0_4px_14px_0_rgba(16,185,129,0.35)] hover:scale-[1.02] transition-transform">
+          <span class="material-symbols-outlined text-lg">add_circle</span>
+          <span class="font-label-md text-label-md">Log Quick Meal</span>
         </a>
-      </article>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
-<!-- ── FOOTER ─────────────────────────────────────────────────────────────────── -->
-<footer class="footer">
-  <div class="container footer-inner">
-    <div class="footer-brand">
-      <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Food for Fun Logo" style="width:40px;height:40px;border-radius:10px;object-fit:cover;" />
-      <p>Fun, science-backed nutrition for a healthier you.</p>
-    </div>
-    <div class="footer-links">
-      <a href="#dashboard">Dashboard</a>
-      <a href="#meals">Meals</a>
-      <a href="#schedule">Schedule</a>
-      <a href="#experts">Experts</a>
-    </div>
-    <p class="footer-copy">© 2026 Food for Fun. Built with Flask &amp; ❤️</p>
-  </div>
-</footer>
-
-<!-- ── TOAST ──────────────────────────────────────────────────────────────────── -->
-<div class="toast" id="toast"></div>
-
-<!-- ── MEAL DETAILS MODAL ─────────────────────────────────────────────────────── -->
-<div class="modal-overlay" id="mealModalOverlay" onclick="closeMealModal()"></div>
-<div class="meal-modal" id="mealModal" aria-modal="true" role="dialog">
-  <button class="modal-close" onclick="closeMealModal()" aria-label="Close modal">✕</button>
-  <div class="modal-header">
-    <div class="modal-emoji" id="modalEmoji">🥦</div>
-    <div class="modal-header-text">
-      <div style="display:flex;gap:8px;align-items:center;margin-bottom:4px;">
-        <span class="meal-category-badge" id="modalCategory">Category</span>
-        <span class="meal-difficulty" id="modalDifficulty">Difficulty</span>
       </div>
-      <h2 class="modal-title" id="modalTitle">Meal Title</h2>
+      <nav class="flex flex-col gap-1 px-1">
+        <a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 transition-colors bg-secondary-container text-on-secondary-container font-semibold rounded-xl" href="/dashboard">
+          <span class="material-symbols-outlined">dashboard</span><span>Dashboard</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-body-md text-body-md" href="/meals">
+          <span class="material-symbols-outlined">restaurant_menu</span><span>Meal Discovery</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-body-md text-body-md" href="/dashboard/timetable">
+          <span class="material-symbols-outlined">calendar_month</span><span>Daily Timetable</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-body-md text-body-md" href="#progress">
+          <span class="material-symbols-outlined">monitoring</span><span>Progress &amp; Analytics</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-body-md text-body-md" href="/dashboard/profile">
+          <span class="material-symbols-outlined">vital_signs</span><span>Profile &amp; Health</span>
+        </a>
+        {% if user.is_admin %}
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-body-md text-body-md" href="/admin">
+          <span class="material-symbols-outlined">admin_panel_settings</span><span>Admin</span>
+        </a>
+        {% endif %}
+      </nav>
     </div>
-  </div>
-  <div class="modal-body">
-    <p class="modal-desc" id="modalDesc">Meal description goes here.</p>
-    
-    <div class="macros-grid modal-macros" style="margin:20px 0;">
-      <div class="macro-item"><span class="macro-val" id="modalCal">0</span><span class="macro-key">kcal</span></div>
-      <div class="macro-item"><span class="macro-val" id="modalProt">0g</span><span class="macro-key">Protein</span></div>
-      <div class="macro-item"><span class="macro-val" id="modalCarbs">0g</span><span class="macro-key">Carbs</span></div>
-      <div class="macro-item"><span class="macro-val" id="modalFat">0g</span><span class="macro-key">Fat</span></div>
-    </div>
-
-    <div class="modal-split">
-      <div class="modal-section">
-        <h3 class="modal-section-title">🛒 Ingredients</h3>
-        <ul class="modal-list" id="modalIngredients"></ul>
-      </div>
-      <div class="modal-section">
-        <h3 class="modal-section-title">👩‍🍳 Instructions</h3>
-        <ol class="modal-list" id="modalInstructions"></ol>
+    <div class="flex flex-col gap-3 px-2 pt-4 bg-surface-container-low rounded-xl p-3">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container ring-2 ring-primary-fixed flex items-center justify-center font-bold text-sm">
+            {{ (user.first_name[:1] ~ (user.last_name[:1] if user.last_name else '')) | upper }}
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label-md text-label-md font-semibold text-on-surface truncate">{{ user.first_name }} {{ user.last_name or '' }}</span>
+            <span class="font-label-sm text-label-sm text-primary font-bold uppercase tracking-wider">{{ 'Admin' if user.is_admin else 'Member' }}</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-1">
+          <a class="p-1.5 rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" href="/dashboard/profile" title="Profile">
+            <span class="material-symbols-outlined text-base">settings</span>
+          </a>
+          <a class="p-1.5 rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" href="/logout" title="Logout">
+            <span class="material-symbols-outlined text-base">logout</span>
+          </a>
+        </div>
       </div>
     </div>
-  </div>
-</div>
+  </aside>
 
-<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  <div class="pl-72">
+    <header class="fixed top-0 left-72 right-0 h-16 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-8">
+      <div class="flex items-center gap-3">
+        <span class="font-label-md text-label-md text-on-surface-variant flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-base">home</span>
+          <span>Home</span>
+          <span class="material-symbols-outlined text-sm">chevron_right</span>
+          <span class="text-on-surface font-semibold">Overview</span>
+        </span>
+      </div>
+      <div class="flex items-center gap-5">
+        <form action="/meals" method="get" class="relative flex items-center">
+          <span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-lg pointer-events-none">search</span>
+          <input name="q" class="pl-9 pr-4 py-1.5 bg-surface-container-lowest rounded-full font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-primary-container transition-all w-64" placeholder="Search meals, recipes..." type="text"/>
+        </form>
+        <div class="flex items-center gap-2 px-3 py-1 bg-surface-container-lowest rounded-full shadow-[0_1px_4px_rgba(0,0,0,0.02)]">
+          <span class="font-label-md text-label-md font-bold text-energy-orange flex items-center gap-1">
+            <span class="material-symbols-outlined text-base">local_fire_department</span>{{ user.primary_goal or 'Healthy living' }}
+          </span>
+          <span class="font-label-sm text-label-sm text-on-surface-variant">• {{ now.strftime('%b %d, %Y') }}</span>
+        </div>
+        <a href="/dashboard/profile" class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container ring-2 ring-primary-fixed-dim flex items-center justify-center font-bold text-xs">
+          {{ (user.first_name[:1] ~ (user.last_name[:1] if user.last_name else '')) | upper }}
+        </a>
+      </div>
+    </header>
+    <main class="relative pt-16 bg-surface min-h-screen w-full px-8 pb-12">
+      <div class="flex flex-col w-full gap-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center gap-2">
+              <span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold bg-secondary-container/50 px-2.5 py-0.5 rounded-full">Daily Metabolic Sync</span>
+              <span class="text-on-surface-variant font-body-sm text-body-sm flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span> Live Telemetry
+              </span>
+            </div>
+            <h1 class="font-display-lg text-display-lg font-bold text-on-surface tracking-tight">{{ greeting }}, {{ user.first_name }} ✨</h1>
+            <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+              You are <span class="font-semibold text-primary">{{ remaining }} kcal</span> away from today's nutrition target. Metabolic cadence and micronutrients are tracking in optimal flow.
+            </p>
+          </div>
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <a href="/dashboard/profile" class="flex items-center gap-2 py-2 px-3.5 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-all shadow-sm">
+              <span class="material-symbols-outlined text-base">person</span><span>Profile</span>
+            </a>
+            <button class="flex items-center gap-1.5 py-2 px-4 rounded-full bg-surface-container hover:bg-secondary-container text-secondary font-label-md text-label-md transition-all" id="quickWaterBtn" type="button">
+              <span class="material-symbols-outlined text-base text-hydration-cyan" style="font-variation-settings: 'FILL' 1;">water_drop</span><span>Log Water</span>
+            </button>
+            <a href="/meals" class="flex items-center gap-2 py-2 px-5 rounded-full bg-primary-container hover:scale-[1.02] text-on-primary font-label-md text-label-md shadow-[0_4px_14px_0_rgba(16,185,129,0.3)] transition-all">
+              <span class="material-symbols-outlined text-lg">add</span><span>Log Meal</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+          <div class="relative overflow-hidden rounded-xl bg-surface-card p-space-lg shadow-sm flex flex-col justify-between group hover:shadow-md transition-shadow">
+            <div class="flex items-center justify-between">
+              <div class="flex flex-col">
+                <span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-bold">Energy Balance</span>
+                <span class="font-headline-sm text-headline-sm font-bold text-on-surface">Calorie Target</span>
+              </div>
+              <div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-lg">offline_bolt</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-center my-3 relative">
+              <div class="relative w-40 h-40 flex items-center justify-center">
+                <svg class="w-full h-full -rotate-90 transform" viewBox="0 0 120 120">
+                  <circle class="text-surface-container" cx="60" cy="60" fill="transparent" r="50" stroke="currentColor" stroke-width="10"></circle>
+                  <circle id="calorieRing" class="text-primary-container" cx="60" cy="60" fill="transparent" r="50" stroke="currentColor" stroke-dasharray="314.159" stroke-dashoffset="{{ 314.159 - (314.159 * calorie_pct / 100) }}" stroke-linecap="round" stroke-width="10" style="filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.4));"></circle>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                  <span class="font-metric-headline text-metric-headline font-bold text-on-surface tracking-tight">{{ totals.calories }}</span>
+                  <span class="font-label-sm text-label-sm text-on-surface-variant font-medium">/ {{ targets.calories }} kcal</span>
+                  <span class="font-label-sm text-label-sm font-bold text-primary mt-0.5">{{ calorie_pct }}% Goal</span>
+                </div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-3 bg-surface-container-low rounded-lg p-2.5">
+              <div class="flex flex-col">
+                <span class="font-label-sm text-label-sm text-on-surface-variant">Consumed</span>
+                <span class="font-label-md text-label-md font-bold text-on-surface">{{ totals.calories }} kcal</span>
+              </div>
+              <div class="flex flex-col text-right">
+                <span class="font-label-sm text-label-sm text-on-surface-variant">Remaining</span>
+                <span class="font-label-md text-label-md font-bold text-energy-orange">{{ remaining }} kcal</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-surface-card p-space-lg shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex flex-col">
+                <span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-bold">Macronutrients</span>
+                <span class="font-headline-sm text-headline-sm font-bold text-on-surface">Daily Breakdown</span>
+              </div>
+              <span class="font-label-sm text-label-sm font-bold bg-secondary-container px-2 py-0.5 rounded-full text-on-secondary-container">Optimal</span>
+            </div>
+            <div class="flex flex-col gap-3 my-auto">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex justify-between items-baseline font-body-sm text-body-sm">
+                  <span class="font-semibold text-on-surface flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-primary-container"></span> Protein</span>
+                  <span class="text-on-surface-variant"><strong class="text-on-surface">{{ totals.protein }}g</strong> / {{ targets.protein }}g <span class="text-primary font-medium">({{ macro_pct.protein }}%)</span></span>
+                </div>
+                <div class="h-2 w-full bg-surface-container rounded-full overflow-hidden"><div class="h-full bg-primary-container rounded-full" style="width: {{ macro_pct.protein }}%;"></div></div>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <div class="flex justify-between items-baseline font-body-sm text-body-sm">
+                  <span class="font-semibold text-on-surface flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-energy-orange"></span> Carbs</span>
+                  <span class="text-on-surface-variant"><strong class="text-on-surface">{{ totals.carbs }}g</strong> / {{ targets.carbs }}g <span class="text-energy-orange font-medium">({{ macro_pct.carbs }}%)</span></span>
+                </div>
+                <div class="h-2 w-full bg-surface-container rounded-full overflow-hidden"><div class="h-full bg-energy-orange rounded-full" style="width: {{ macro_pct.carbs }}%;"></div></div>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <div class="flex justify-between items-baseline font-body-sm text-body-sm">
+                  <span class="font-semibold text-on-surface flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-hydration-cyan"></span> Fats</span>
+                  <span class="text-on-surface-variant"><strong class="text-on-surface">{{ totals.fat }}g</strong> / {{ targets.fat }}g <span class="text-hydration-cyan font-medium">({{ macro_pct.fat }}%)</span></span>
+                </div>
+                <div class="h-2 w-full bg-surface-container rounded-full overflow-hidden"><div class="h-full bg-hydration-cyan rounded-full" style="width: {{ macro_pct.fat }}%;"></div></div>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <div class="flex justify-between items-baseline font-body-sm text-body-sm">
+                  <span class="font-semibold text-on-surface flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-recovery-purple"></span> Fiber</span>
+                  <span class="text-on-surface-variant"><strong class="text-on-surface">{{ totals.fiber }}g</strong> / {{ targets.fiber }}g <span class="text-recovery-purple font-medium">({{ macro_pct.fiber }}%)</span></span>
+                </div>
+                <div class="h-2 w-full bg-surface-container rounded-full overflow-hidden"><div class="h-full bg-recovery-purple rounded-full" style="width: {{ macro_pct.fiber }}%;"></div></div>
+              </div>
+            </div>
+            <div class="pt-2 text-right">
+              <span class="font-label-sm text-label-sm text-on-surface-variant">Calculated from today's logged meals</span>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-surface-card p-space-lg shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+            <div class="flex items-center justify-between">
+              <div class="flex flex-col">
+                <span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-bold">Fluid Dynamics</span>
+                <span class="font-headline-sm text-headline-sm font-bold text-on-surface">Hydration Tracker</span>
+              </div>
+              <div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-hydration-cyan">
+                <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">water_full</span>
+              </div>
+            </div>
+            <div class="my-3 flex flex-col gap-3">
+              <div class="flex items-baseline justify-between">
+                <div class="flex items-baseline gap-1">
+                  <span class="font-metric-headline text-metric-headline font-bold text-on-surface tracking-tight" id="waterAmount">2100</span>
+                  <span class="font-body-md text-body-md text-on-surface-variant">/ 2800 ml</span>
+                </div>
+                <span class="font-label-md text-label-md font-bold text-hydration-cyan" id="waterPct">75% Complete</span>
+              </div>
+              <div class="grid grid-cols-8 gap-1.5 py-1" id="glassPills">
+                <div class="h-9 rounded-md bg-hydration-cyan transition-all"></div>
+                <div class="h-9 rounded-md bg-hydration-cyan transition-all"></div>
+                <div class="h-9 rounded-md bg-hydration-cyan transition-all"></div>
+                <div class="h-9 rounded-md bg-hydration-cyan transition-all"></div>
+                <div class="h-9 rounded-md bg-hydration-cyan transition-all"></div>
+                <div class="h-9 rounded-md bg-hydration-cyan transition-all"></div>
+                <div class="h-9 rounded-md bg-surface-container transition-all"></div>
+                <div class="h-9 rounded-md bg-surface-container transition-all"></div>
+              </div>
+              <div class="flex items-center gap-2 p-2 rounded-lg bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">
+                <span class="material-symbols-outlined text-sm text-hydration-cyan">alarm</span>
+                <span>Next hydration window: in 25 mins</span>
+              </div>
+            </div>
+            <button class="w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors" id="addCupBtn" type="button">
+              <span class="material-symbols-outlined text-base text-hydration-cyan">add</span>
+              <span>Quick Add +250ml Glass</span>
+            </button>
+          </div>
+
+          <div class="rounded-xl bg-surface-card p-space-lg shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+            <div class="flex items-center justify-between">
+              <div class="flex flex-col">
+                <span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-bold">Biometrics</span>
+                <span class="font-headline-sm text-headline-sm font-bold text-on-surface">Health &amp; Vitals</span>
+              </div>
+              <div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-recovery-purple">
+                <span class="material-symbols-outlined text-lg">ecg_heart</span>
+              </div>
+            </div>
+            <div class="flex flex-col gap-3 my-2">
+              <div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low">
+                <div class="flex flex-col">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant">Weight</span>
+                  <span class="font-headline-md text-headline-md font-bold text-on-surface">{{ user.weight or '—' }}</span>
+                </div>
+                <span class="font-label-sm text-label-sm font-bold text-forest-deep bg-secondary-container px-2 py-0.5 rounded-full">Profile</span>
+              </div>
+              <div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low">
+                <div class="flex flex-col">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant">BMI Index</span>
+                  <span class="font-headline-md text-headline-md font-bold text-on-surface">{{ bmi if bmi else '—' }}</span>
+                </div>
+                <span class="font-label-sm text-label-sm font-semibold text-primary bg-primary-fixed-dim/20 px-2 py-0.5 rounded-full">{{ bmi_label or 'Add height/weight' }}</span>
+              </div>
+              <div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low">
+                <div class="flex flex-col">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant">Primary Goal</span>
+                  <span class="font-headline-md text-headline-md font-bold text-on-surface" style="font-size:18px;line-height:24px;">{{ user.primary_goal or 'Not set' }}</span>
+                </div>
+                <a href="/dashboard/profile" class="font-label-sm text-label-sm font-bold text-on-secondary bg-recovery-purple px-2 py-0.5 rounded-full">Update</a>
+              </div>
+            </div>
+            <span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1 justify-end">
+              <span class="material-symbols-outlined text-xs text-primary">person</span> From your profile
+            </span>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start" id="progress">
+          <div class="lg:col-span-8 flex flex-col gap-5">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="font-headline-md text-headline-md font-bold text-on-surface">Today's Meal Timetable</h2>
+                <p class="font-body-md text-body-md text-on-surface-variant">Calculated against metabolic expenditure and insulin curve pacing.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <a href="/dashboard/timetable" class="p-1.5 rounded-full bg-surface-card hover:bg-surface-container shadow-sm text-on-surface-variant" title="Open timetable">
+                  <span class="material-symbols-outlined text-lg">tune</span>
+                </a>
+                <span class="font-label-sm text-label-sm font-bold px-3 py-1 bg-surface-container rounded-full text-on-surface">
+                  {{ meal_plan|selectattr('status','equalto','logged')|list|length }} / {{ meal_plan|length }} Logged
+                </span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-3.5">
+              {% for item in meal_plan %}
+              <div class="bg-surface-card rounded-xl p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:shadow-md transition-shadow">
+                <div class="flex items-center gap-4 min-w-0">
+                  <div class="w-16 h-16 rounded-xl overflow-hidden flex-shrink-0 relative bg-surface-container flex items-center justify-center text-3xl">
+                    {{ item.meal.image_emoji }}
+                  </div>
+                  <div class="flex flex-col min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span class="font-label-sm text-label-sm font-bold {% if item.status == 'planned' %}text-energy-orange{% else %}text-on-surface-variant{% endif %}">{{ item.slot.activity }} • {{ item.slot.time }}</span>
+                      <span class="w-1.5 h-1.5 rounded-full {% if item.status == 'logged' %}bg-primary-container{% elif item.status == 'planned' %}bg-energy-orange{% else %}bg-outline-variant{% endif %}"></span>
+                      <span class="font-label-sm text-label-sm {% if item.status == 'logged' %}font-semibold text-primary{% else %}text-on-surface-variant{% endif %}">{{ item.status|capitalize }}</span>
+                    </div>
+                    <h3 class="font-headline-sm text-headline-sm font-bold text-on-surface truncate">{{ item.meal.title }}</h3>
+                    <div class="flex items-center gap-3 mt-1 font-body-sm text-body-sm text-on-surface-variant">
+                      <span><strong>{{ item.meal.macros.calories }}</strong> kcal</span>
+                      <span>•</span>
+                      <span>{{ item.meal.macros.protein }}g P</span>
+                      <span>•</span>
+                      <span>{{ item.meal.macros.carbs }}g C</span>
+                      <span>•</span>
+                      <span>{{ item.meal.macros.fat }}g F</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 self-end sm:self-center">
+                  {% if item.status == 'logged' %}
+                  <span class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
+                    <span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">check</span>
+                  </span>
+                  {% else %}
+                  <a href="/meals" class="py-1.5 px-3 rounded-full bg-surface-container hover:bg-primary-container hover:text-on-primary font-label-md text-label-md text-on-surface transition-colors">View</a>
+                  <a href="/meals" class="flex items-center gap-1 py-1.5 px-3 rounded-full bg-secondary-container hover:bg-secondary-fixed text-on-secondary-container font-label-md text-label-md transition-colors">
+                    <span class="material-symbols-outlined text-sm">menu_book</span><span>Recipe</span>
+                  </a>
+                  {% endif %}
+                </div>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 flex flex-col gap-5">
+            <div class="bg-surface-card rounded-xl p-space-lg shadow-sm flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <div class="flex flex-col">
+                  <span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-bold">Nutrition Snapshot</span>
+                  <span class="font-headline-sm text-headline-sm font-bold text-on-surface">Today's Progress</span>
+                </div>
+                <span class="font-label-sm text-label-sm font-bold text-primary bg-secondary-container px-2 py-0.5 rounded-full">{{ calorie_pct }}%</span>
+              </div>
+              <div class="flex flex-col gap-3">
+                <div class="flex items-center justify-between font-body-sm text-body-sm">
+                  <span class="text-on-surface-variant">Calories consumed</span>
+                  <span class="font-semibold text-on-surface">{{ totals.calories }} / {{ targets.calories }} kcal</span>
+                </div>
+                <div class="h-2.5 w-full bg-surface-container rounded-full overflow-hidden">
+                  <div class="h-full bg-primary-container rounded-full" style="width: {{ calorie_pct }}%;"></div>
+                </div>
+                <div class="flex items-center justify-between font-body-sm text-body-sm">
+                  <span class="text-on-surface-variant">Meals logged</span>
+                  <span class="font-semibold text-on-surface">{{ meal_plan|selectattr('status','equalto','logged')|list|length }} of {{ meal_plan|length }}</span>
+                </div>
+                <div class="flex items-center justify-between font-body-sm text-body-sm">
+                  <span class="text-on-surface-variant">Protein target</span>
+                  <span class="font-semibold text-on-surface">{{ macro_pct.protein }}%</span>
+                </div>
+              </div>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">Progress is calculated from meals scheduled so far today.</p>
+            </div>
+
+            <div class="bg-gradient-to-br from-tertiary-fixed to-secondary-fixed/40 rounded-xl p-space-lg shadow-sm flex flex-col gap-3 relative overflow-hidden">
+              <div class="flex items-start justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="text-2xl">🔥</span>
+                  <div class="flex flex-col">
+                    <span class="font-headline-sm text-headline-sm font-bold text-forest-deep">Keep your streak going</span>
+                    <span class="font-label-sm text-label-sm text-on-secondary-fixed-variant">Daily consistency matters</span>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-energy-orange">military_tech</span>
+              </div>
+              <p class="font-body-sm text-body-sm text-forest-deep">
+                Log your next meal and hit your hydration goal to keep your nutrition momentum strong today.
+              </p>
+            </div>
+
+            <div class="bg-surface-card rounded-xl p-space-lg shadow-sm flex flex-col gap-3">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-full bg-energy-orange/10 flex items-center justify-center text-energy-orange">
+                  <span class="material-symbols-outlined text-lg">psychology</span>
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-headline-sm text-headline-sm font-bold text-on-surface">NutriAI Advisor</span>
+                  <span class="font-label-sm text-label-sm text-on-surface-variant">Personalized tip</span>
+                </div>
+              </div>
+              <div class="bg-surface-container-low p-3 rounded-lg flex flex-col gap-1.5">
+                <span class="font-label-md text-label-md font-bold text-energy-orange flex items-center gap-1">
+                  <span class="material-symbols-outlined text-sm">lightbulb</span> Goal focus: {{ user.primary_goal or 'balanced nutrition' }}
+                </span>
+                <p class="font-body-sm text-body-sm text-on-surface-variant">
+                  {% if remaining > 0 %}
+                  You still have <strong>{{ remaining }} kcal</strong> available. Pick a meal from discovery that fits your goal and keeps protein steady.
+                  {% else %}
+                  You've reached today's calorie target. Choose a light, hydrating option if you need another snack.
+                  {% endif %}
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-surface-card rounded-xl p-4 shadow-sm flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full bg-secondary-container flex items-center justify-center text-primary">
+                  <span class="material-symbols-outlined text-lg">shield_with_heart</span>
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-label-md text-label-md font-bold text-on-surface">Allergy Shield</span>
+                  <span class="font-body-sm text-body-sm text-on-surface-variant">{{ user.allergies if user.allergies else 'No allergies saved' }}</span>
+                </div>
+              </div>
+              <a href="/dashboard/profile" class="material-symbols-outlined text-primary text-xl" style="font-variation-settings: 'FILL' 1;" title="Update profile">verified</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function initDashboard() {
+          const quickWaterBtn = document.getElementById('quickWaterBtn');
+          const addCupBtn = document.getElementById('addCupBtn');
+          const waterDisplay = document.getElementById('waterAmount');
+          const waterPct = document.getElementById('waterPct');
+          const glassPills = document.getElementById('glassPills');
+
+          let currentWater = 2100;
+          const maxWater = 2800;
+
+          function updateWater(addition) {
+            currentWater = Math.min(currentWater + addition, 3500);
+            waterDisplay.textContent = currentWater.toLocaleString();
+            const pct = Math.round((currentWater / maxWater) * 100);
+            waterPct.textContent = pct + '% Complete';
+
+            const filledGlasses = Math.min(Math.floor((currentWater / maxWater) * 8), 8);
+            const pills = glassPills.children;
+            for (let i = 0; i < pills.length; i++) {
+              pills[i].className = i < filledGlasses
+                ? 'h-9 rounded-md bg-hydration-cyan transition-all scale-100'
+                : 'h-9 rounded-md bg-surface-container transition-all scale-100';
+            }
+          }
+
+          if (quickWaterBtn) quickWaterBtn.addEventListener('click', () => updateWater(250));
+          if (addCupBtn) addCupBtn.addEventListener('click', () => updateWater(250));
+        })();
+      </script>
+    </main>
+  </div>
 </body>
 </html>

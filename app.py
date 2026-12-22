@@ -1,4 +1,5 @@
 from flask import Flask, redirect, url_for
+from dotenv import load_dotenv
 from models import db
 from features.auth.routes import auth_bp
 from features.admin.routes import admin_bp
@@ -8,12 +9,13 @@ import os
 
 from flask_cors import CORS
 
+load_dotenv()
+
 app = Flask(__name__)
 CORS(app) # Allow cross-origin requests from Next.js
 
-# In a real app, use a strong secret key from env variables
-app.config['SECRET_KEY'] = 'super-secret-key-for-foodforfun'
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///database.db'
+app.config['SECRET_KEY'] = os.getenv('SECRET_KEY', 'super-secret-key-for-foodforfun')
+app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv('DATABASE_URL') or 'sqlite:///database.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 db.init_app(app)
