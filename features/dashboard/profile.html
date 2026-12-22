@@ -1,106 +1,612 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Food for Fun — Profile Edit</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-  <style>
-    body { background: var(--bg2); }
-    .profile-container {
-      max-width: 800px;
-      margin: 100px auto 40px;
-      padding: 0 24px;
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="web_dashboard" name="shell-type"/>
+  <title>Food for Fun - Profile &amp; Health</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "primary-fixed-dim": "#4edea3","on-tertiary": "#ffffff","surface": "#f8f9ff","on-secondary-fixed": "#002117",
+          "surface-container": "#e5eeff","secondary": "#2b6954","on-background": "#0b1c30","forest-deep": "#064E3B",
+          "primary-container": "#10b981","energy-orange": "#F97316","secondary-container": "#adedd3","on-primary": "#ffffff",
+          "on-secondary": "#ffffff","tertiary-fixed": "#ffdbca","outline": "#6c7a71","error": "#ba1a1a","inverse-surface": "#213145",
+          "primary": "#006c49","secondary-fixed-dim": "#95d3ba","tertiary": "#9d4300","on-surface": "#0b1c30",
+          "on-tertiary-container": "#622700","on-primary-fixed": "#002113","error-container": "#ffdad6","on-tertiary-fixed-variant": "#783200",
+          "tertiary-container": "#ff7e2d","hydration-cyan": "#06B6D4","surface-container-low": "#eff4ff","surface-dim": "#cbdbf5",
+          "surface-card": "#FFFFFF","inverse-primary": "#4edea3","on-secondary-fixed-variant": "#0b513d","on-surface-variant": "#3c4a42",
+          "on-error-container": "#93000a","on-tertiary-fixed": "#341100","surface-canvas": "#F8FAFC","surface-bright": "#f8f9ff",
+          "on-secondary-container": "#306d58","outline-variant": "#bbcabf","surface-container-high": "#dce9ff","surface-container-lowest": "#ffffff",
+          "surface-container-highest": "#d3e4fe","tertiary-fixed-dim": "#ffb690","surface-variant": "#d3e4fe","on-primary-container": "#00422b",
+          "on-error": "#ffffff","recovery-purple": "#8B5CF6","surface-tint": "#006c49","secondary-fixed": "#b0f0d6",
+          "inverse-on-surface": "#eaf1ff","on-primary-fixed-variant": "#005236","surface-translucent": "rgba(255, 255, 255, 0.82)",
+          "background": "#f8f9ff","primary-fixed": "#6ffbbe"
+        },
+        "borderRadius": {"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},
+        "spacing": {"space-xl":"2.5rem","space-lg":"1.5rem","space-sm":"0.5rem","space-md":"1rem","gutter":"1.5rem","margin":"1.5rem","space-xs":"0.25rem"},
+        "fontFamily": {
+          "body-sm":["Inter"],"body-md":["Inter"],"headline-sm":["Plus Jakarta Sans"],"display-lg":["Plus Jakarta Sans"],
+          "body-lg":["Inter"],"label-sm":["Inter"],"metric-headline-mobile":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],
+          "label-md":["Inter"],"display-lg-mobile":["Plus Jakarta Sans"],"metric-headline":["Plus Jakarta Sans"]
+        },
+        "fontSize": {
+          "body-sm":["12px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"400"}],
+          "body-md":["14px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"400"}],
+          "headline-sm":["18px",{"lineHeight":"24px","letterSpacing":"-0.01em","fontWeight":"600"}],
+          "display-lg":["48px",{"lineHeight":"56px","letterSpacing":"-0.03em","fontWeight":"800"}],
+          "body-lg":["16px",{"lineHeight":"24px","letterSpacing":"-0.005em","fontWeight":"400"}],
+          "label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"600"}],
+          "metric-headline-mobile":["28px",{"lineHeight":"32px","letterSpacing":"-0.02em","fontWeight":"700"}],
+          "headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],
+          "label-md":["13px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"600"}],
+          "display-lg-mobile":["36px",{"lineHeight":"44px","letterSpacing":"-0.025em","fontWeight":"800"}],
+          "metric-headline":["36px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}]
+        }
+      }
     }
-    .profile-card {
-      background: var(--card);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 32px;
-    }
-    .profile-title {
-      font-family: var(--font2);
-      font-size: 2rem;
-      font-weight: 800;
-      color: var(--text);
-      margin-bottom: 24px;
-    }
-    .form-group {
-      margin-bottom: 24px;
-    }
-    .form-label {
-      display: block;
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-    .form-input {
-      width: 100%;
-      padding: 12px 16px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 1rem;
-    }
-  </style>
+  };</script>
 </head>
-<body>
-
-  <!-- Navbar -->
-  <nav class="navbar">
-    <div class="nav-inner">
-      <a href="/dashboard" class="nav-logo" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
-        <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Food for Fun Logo" style="width:36px;height:36px;border-radius:10px;object-fit:cover;" />
-        <span style="font-family:'Pacifico',cursive;font-size:1.1rem;color:var(--text);">Food for <span style="color:var(--green);">Fun</span></span>
-      </a>
-      <ul class="nav-links">
-        <li><a href="/dashboard" class="nav-link">Dashboard</a></li>
-        <li><a href="/logout" class="nav-link">Log Out</a></li>
-      </ul>
+<body class="bg-surface font-body-md text-body-md text-on-surface">
+  {% set full_name = (user.first_name ~ ' ' ~ (user.last_name or ''))|trim %}
+  {% set initials = (user.first_name[:1] ~ (user.last_name[:1] if user.last_name else ''))|upper %}
+  {% set goal_label = health_goals.get(user.primary_goal, 'Personalized Nutrition') if health_goals else 'Personalized Nutrition' %}
+  <aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between py-6 px-4">
+    <div class="flex flex-col gap-6">
+      <div class="flex items-center gap-3 px-3">
+        <img alt="Food for Fun Logo" class="h-10 w-10 rounded-xl object-cover" src="{{ url_for('static', filename='images/logo.jpg') }}"/>
+        <div class="flex flex-col">
+          <span class="font-headline-sm text-headline-sm font-bold text-forest-deep tracking-tight">Food for Fun</span>
+          <span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Clinical Intelligence</span>
+        </div>
+      </div>
+      <div class="px-2">
+        <a href="/meals" class="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-primary-container text-on-primary font-headline-sm text-headline-sm font-semibold shadow-[0_4px_14px_0_rgba(16,185,129,0.35)] hover:scale-[1.02] transition-transform">
+          <span class="material-symbols-outlined text-lg">add_circle</span>
+          <span class="font-label-md text-label-md">Log Quick Meal</span>
+        </a>
+      </div>
+      <nav class="flex flex-col gap-1 px-1" data-active-classes="bg-secondary-container text-on-secondary-container font-semibold rounded-xl">
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-body-md text-body-md" href="/dashboard"><span class="material-symbols-outlined">dashboard</span><span>Dashboard</span></a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-body-md text-body-md" href="/meals"><span class="material-symbols-outlined">restaurant_menu</span><span>Meal Discovery</span></a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-body-md text-body-md" href="/dashboard/timetable"><span class="material-symbols-outlined">calendar_month</span><span>Weekly Planner</span></a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-body-md text-body-md" href="/dashboard"><span class="material-symbols-outlined">monitoring</span><span>Progress &amp; Analytics</span></a>
+        <a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 transition-colors bg-secondary-container text-on-secondary-container font-semibold rounded-xl" href="/dashboard/profile"><span class="material-symbols-outlined">vital_signs</span><span>Profile &amp; Health</span></a>
+        {% if user.is_admin %}
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-body-md text-body-md" href="/admin"><span class="material-symbols-outlined">admin_panel_settings</span><span>Admin</span></a>
+        {% endif %}
+      </nav>
     </div>
-  </nav>
-
-  <div class="profile-container">
-    <div class="profile-card">
-      <h1 class="profile-title">Edit Profile</h1>
-      
-      <form action="/dashboard/profile" method="POST">
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
-          <div class="form-group">
-            <label class="form-label">First Name</label>
-            <input type="text" name="first_name" class="form-input" value="{{ user.first_name }}">
-          </div>
-          <div class="form-group">
-            <label class="form-label">Last Name</label>
-            <input type="text" name="last_name" class="form-input" value="{{ user.last_name }}">
+    <div class="flex flex-col gap-3 px-2 pt-4 bg-surface-container-low rounded-xl p-3">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container ring-2 ring-primary-fixed flex items-center justify-center font-bold text-sm">{{ initials }}</div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label-md text-label-md font-semibold text-on-surface truncate">{{ full_name }}</span>
+            <span class="font-label-sm text-label-sm text-primary font-bold uppercase tracking-wider">{{ 'Admin' if user.is_admin else 'Member' }}</span>
           </div>
         </div>
+        <div class="flex items-center gap-1">
+          <a class="p-1.5 rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" href="/dashboard/profile" title="Settings"><span class="material-symbols-outlined text-base">settings</span></a>
+          <a class="p-1.5 rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" href="/logout" title="Logout"><span class="material-symbols-outlined text-base">logout</span></a>
+        </div>
+      </div>
+    </div>
+  </aside>
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
-          <div class="form-group">
-            <label class="form-label">Weight</label>
-            <input type="text" name="weight" class="form-input" value="{{ user.weight }}">
+  <div class="pl-72">
+    <header class="fixed top-0 left-72 right-0 h-16 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-8">
+      <div class="flex items-center gap-3">
+        <span class="font-label-md text-label-md text-on-surface-variant flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-base">home</span><span>Home</span><span class="material-symbols-outlined text-sm">chevron_right</span><span class="text-on-surface font-semibold">Overview</span>
+        </span>
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="/meals" class="relative flex items-center">
+          <span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-lg pointer-events-none">search</span>
+          <input class="pl-9 pr-4 py-1.5 bg-surface-container-lowest rounded-full font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-primary-container transition-all w-64" placeholder="Search nutrition, biomarkers, recipes..." type="text"/>
+        </a>
+        <div class="flex items-center gap-2 px-3 py-1 bg-surface-container-lowest rounded-full shadow-[0_1px_4px_rgba(0,0,0,0.02)]">
+          <span class="font-label-md text-label-md font-bold text-energy-orange flex items-center gap-1"><span class="material-symbols-outlined text-base">local_fire_department</span>14-day streak</span>
+          <span class="font-label-sm text-label-sm text-on-surface-variant">• Active</span>
+        </div>
+        <a href="/dashboard/profile" class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container ring-2 ring-primary-fixed-dim flex items-center justify-center font-bold text-xs">{{ initials }}</a>
+      </div>
+    </header>
+
+    <main class="relative pt-16 bg-surface min-h-screen w-full px-8 pb-12">
+      <div class="flex flex-col w-full gap-8">
+        <!-- Top Profile Hero Banner -->
+        <section class="relative overflow-hidden rounded-3xl bg-surface-container-lowest p-8 shadow-[0_4px_24px_-4px_rgba(11,28,48,0.06)]">
+          <div class="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-secondary-container/40 blur-3xl"></div>
+          <div class="pointer-events-none absolute right-1/3 -bottom-20 h-64 w-64 rounded-full bg-primary-fixed-dim/20 blur-3xl"></div>
+          <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6">
+              <div class="relative group">
+                <div class="relative h-28 w-28 overflow-hidden rounded-3xl shadow-[0_8px_20px_rgba(0,108,73,0.15)] bg-secondary-container flex items-center justify-center font-bold text-4xl text-forest-deep">{{ initials }}</div>
+                <div class="absolute -bottom-2 -right-2 flex h-8 w-8 items-center justify-center rounded-full bg-primary text-on-primary shadow-md">
+                  <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">verified</span>
+                </div>
+              </div>
+              <div class="flex flex-col gap-2">
+                <div class="flex flex-wrap items-center gap-3">
+                  <span class="font-metric-headline text-metric-headline font-bold text-on-surface tracking-tight">{{ full_name }}</span>
+                  <span class="inline-flex items-center gap-1.5 rounded-full bg-secondary-container/60 px-3 py-1 font-label-sm text-label-sm font-bold text-on-secondary-container tracking-wider uppercase">
+                    <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+                    {{ 'Food for Fun Pro (Annual)' if user.is_admin else 'Food for Fun Member' }}
+                  </span>
+                </div>
+                <p class="font-body-lg text-body-lg text-on-surface-variant font-medium">{{ goal_label }}</p>
+                <div class="flex flex-wrap items-center gap-4 text-on-surface-variant font-body-sm text-body-sm pt-1">
+                  <span class="flex items-center gap-1">
+                    <span class="material-symbols-outlined text-base text-primary">location_on</span>
+                    {{ user.gym_member if user.gym_member else 'Personalized Nutrition Plan' }}
+                  </span>
+                  <span class="h-1 w-1 rounded-full bg-outline-variant"></span>
+                  <span class="flex items-center gap-1">
+                    <span class="material-symbols-outlined text-base text-energy-orange">bolt</span>
+                    {{ goal_label }}
+                  </span>
+                  <span class="h-1 w-1 rounded-full bg-outline-variant"></span>
+                  <span class="flex items-center gap-1 text-primary font-semibold">
+                    <span class="material-symbols-outlined text-base">cloud_sync</span>
+                    {{ user.activity_level if user.activity_level else 'Activity Baseline Active' }}
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 lg:self-center">
+              <button class="group flex items-center gap-2 rounded-full bg-surface-container-low px-5 py-2.5 font-label-md text-label-md font-semibold text-on-surface transition-all hover:bg-surface-container-high hover:scale-[1.02]" onclick="openEditModal()" type="button">
+                <span class="material-symbols-outlined text-lg text-on-surface-variant transition-transform group-hover:rotate-45">edit</span>
+                <span>Edit Profile</span>
+              </button>
+              <button class="group flex items-center gap-2 rounded-full bg-surface-container-low px-5 py-2.5 font-label-md text-label-md font-semibold text-on-surface transition-all hover:bg-surface-container-high hover:scale-[1.02]" onclick="showToast('Health report ready to share')" type="button">
+                <span class="material-symbols-outlined text-lg text-secondary">share</span>
+                <span>Share Health Report</span>
+              </button>
+              <a href="/dashboard/timetable" class="flex items-center gap-2.5 rounded-full bg-primary-container px-6 py-2.5 font-label-md text-label-md font-semibold text-on-primary shadow-[0_4px_16px_0_rgba(16,185,129,0.35)] transition-all hover:scale-[1.02] hover:bg-primary">
+                <span class="material-symbols-outlined text-lg">sync_saved_locally</span>
+                <span>My Meal Plan</span>
+              </a>
+            </div>
           </div>
-          <div class="form-group">
-            <label class="form-label">Height</label>
-            <input type="text" name="height" class="form-input" value="{{ user.height }}">
+        </section>
+
+        <!-- Main Asymmetric Bento Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Left Column: Core Biometrics & Nutrition (7 Cols) -->
+          <div class="lg:col-span-7 flex flex-col gap-8">
+            <!-- Panel 1: Core Biometrics & Calculated Indices -->
+            <section class="rounded-3xl bg-surface-container-lowest p-7 shadow-[0_4px_20px_-2px_rgba(15,23,42,0.04)] flex flex-col gap-6">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-secondary-container text-on-secondary-container">
+                    <span class="material-symbols-outlined text-xl">vital_signs</span>
+                  </div>
+                  <div class="flex flex-col">
+                    <h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">Core Biometrics &amp; Indices</h2>
+                    <span class="font-label-sm text-label-sm text-on-surface-variant">Profile measurements &amp; calculated indices</span>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-1 rounded-full bg-surface-container px-3 py-1 font-label-sm text-label-sm font-semibold text-secondary">
+                  <span class="material-symbols-outlined text-sm">schedule</span> Real-Time Recalculated
+                </span>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                <div class="flex flex-col gap-1 rounded-2xl bg-surface-container-low p-4">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Height</span>
+                  <div class="flex items-baseline gap-1">
+                    <span class="font-headline-md text-headline-md font-bold text-on-surface">{{ user.height or '—' }}</span>
+                    {% if user.height and (user.height|replace('.','')|replace(',','')|trim).isdigit() %}<span class="font-body-sm text-body-sm text-on-surface-variant">cm</span>{% endif %}
+                  </div>
+                  <span class="font-label-sm text-label-sm text-secondary font-semibold">{{ 'Saved in profile' if user.height else 'Add in profile' }}</span>
+                </div>
+                <div class="flex flex-col gap-1 rounded-2xl bg-surface-container-low p-4">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Current Weight</span>
+                  <div class="flex items-baseline gap-1">
+                    <span class="font-headline-md text-headline-md font-bold text-on-surface">{{ user.weight or '—' }}</span>
+                    {% if user.weight and (user.weight|replace('.','')|replace(',','')|trim).isdigit() %}<span class="font-body-sm text-body-sm text-on-surface-variant">kg</span>{% endif %}
+                  </div>
+                  <div class="flex items-center gap-1 font-label-sm text-label-sm text-primary font-bold">
+                    <span class="material-symbols-outlined text-sm">monitor_weight</span>
+                    <span>{{ 'Tracked' if user.weight else 'Not set' }}</span>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-1 rounded-2xl bg-surface-container-low p-4">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Calculated BMI</span>
+                  <div class="flex items-baseline gap-1">
+                    <span class="font-headline-md text-headline-md font-bold text-on-surface">{{ bmi if bmi else '—' }}</span>
+                  </div>
+                  <span class="inline-flex items-center w-fit rounded-full bg-secondary-container px-2 py-0.5 font-label-sm text-label-sm font-bold text-on-secondary-container">
+                    {{ bmi_label or 'Add height &amp; weight' }}
+                  </span>
+                </div>
+                <div class="flex flex-col gap-1 rounded-2xl bg-surface-container-low p-4">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Blood Group</span>
+                  <div class="flex items-baseline gap-1">
+                    <span class="font-headline-md text-headline-md font-bold text-on-surface">{{ user.blood_group or '—' }}</span>
+                  </div>
+                  <span class="font-label-sm text-label-sm text-primary font-semibold">{{ 'On file' if user.blood_group else 'Not saved' }}</span>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="relative overflow-hidden rounded-2xl bg-surface-container p-5 flex items-center justify-between">
+                  <div class="flex flex-col gap-1">
+                    <span class="font-label-md text-label-md font-bold text-on-surface">Basal Metabolic Rate (BMR)</span>
+                    <span class="font-body-sm text-body-sm text-on-surface-variant">Resting thermodynamic burn</span>
+                    <div class="flex items-baseline gap-1.5 pt-2">
+                      <span class="font-metric-headline text-metric-headline font-bold text-forest-deep">1,480</span>
+                      <span class="font-label-md text-label-md font-semibold text-on-surface-variant">kcal / day</span>
+                    </div>
+                  </div>
+                  <div class="h-16 w-16 rounded-full bg-surface-container-lowest flex items-center justify-center text-forest-deep shadow-sm">
+                    <span class="material-symbols-outlined text-2xl">bedtime</span>
+                  </div>
+                </div>
+                <div class="relative overflow-hidden rounded-2xl bg-secondary-container/40 p-5 flex items-center justify-between">
+                  <div class="flex flex-col gap-1">
+                    <span class="font-label-md text-label-md font-bold text-forest-deep">Total Daily Energy (TDEE)</span>
+                    <span class="font-body-sm text-body-sm text-on-secondary-container">Active training &amp; running load</span>
+                    <div class="flex items-baseline gap-1.5 pt-2">
+                      <span class="font-metric-headline text-metric-headline font-bold text-primary">2,250</span>
+                      <span class="font-label-md text-label-md font-semibold text-secondary">kcal / day</span>
+                    </div>
+                  </div>
+                  <div class="h-16 w-16 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary shadow-sm">
+                    <span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+                  </div>
+                </div>
+              </div>
+              <div class="rounded-2xl bg-surface-container-low p-4 flex flex-col gap-2">
+                <div class="flex items-center justify-between font-label-md text-label-md font-semibold">
+                  <span class="text-on-surface">Primary Goal</span>
+                  <span class="text-primary">{{ goal_label }}</span>
+                </div>
+                <div class="relative h-3 w-full rounded-full bg-surface-container-high overflow-hidden">
+                  <div class="h-full rounded-full bg-primary-container" style="width: 72%;"></div>
+                </div>
+                <div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+                  <span>Current Focus: {{ goal_label }}</span>
+                  <a href="/dashboard" class="text-primary font-semibold hover:underline">View Dashboard</a>
+                </div>
+              </div>
+            </section>
+
+            <!-- Panel 2: Nutritional Targets & Macro Ratio -->
+            <section class="rounded-3xl bg-surface-container-lowest p-7 shadow-[0_4px_20px_-2px_rgba(15,23,42,0.04)] flex flex-col gap-6">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-tertiary-fixed text-tertiary">
+                    <span class="material-symbols-outlined text-xl">pie_chart</span>
+                  </div>
+                  <div class="flex flex-col">
+                    <h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">Nutritional Targets &amp; Macro Split</h2>
+                    <span class="font-label-sm text-label-sm text-on-surface-variant">Calibrated for endurance preservation &amp; lean mass</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 self-start sm:self-auto rounded-full bg-surface-container px-3 py-1 font-label-sm text-label-sm font-bold text-on-surface">
+                  <span class="material-symbols-outlined text-base text-energy-orange" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+                  <span>2,200 kcal/day Goal</span>
+                </div>
+              </div>
+              <div class="flex flex-col gap-3">
+                <div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant font-medium">
+                  <span>Macro Distribution Ratio</span>
+                  <span>100% Target Met</span>
+                </div>
+                <div class="flex h-5 w-full overflow-hidden rounded-full p-1 bg-surface-container-low shadow-inner gap-1">
+                  <div class="h-full rounded-full bg-primary-container transition-all" style="width: 30%;" title="Protein 30%"></div>
+                  <div class="h-full rounded-full bg-energy-orange transition-all" style="width: 45%;" title="Carbohydrates 45%"></div>
+                  <div class="h-full rounded-full bg-hydration-cyan transition-all" style="width: 25%;" title="Fats 25%"></div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                  <div class="flex flex-col gap-1 rounded-2xl bg-surface-container-low p-4">
+                    <div class="flex items-center justify-between">
+                      <span class="flex items-center gap-1.5 font-label-md text-label-md font-bold text-on-surface">
+                        <span class="h-2.5 w-2.5 rounded-full bg-primary-container"></span> Protein
+                      </span>
+                      <span class="font-label-sm text-label-sm font-bold text-primary">30%</span>
+                    </div>
+                    <div class="flex items-baseline gap-1 pt-1">
+                      <span class="font-headline-md text-headline-md font-bold text-forest-deep">165</span>
+                      <span class="font-label-sm text-label-sm text-on-surface-variant">g / day</span>
+                    </div>
+                    <input class="accent-primary cursor-pointer w-full mt-2 h-1.5 bg-surface-container rounded-lg appearance-none" max="45" min="15" type="range" value="30"/>
+                  </div>
+                  <div class="flex flex-col gap-1 rounded-2xl bg-surface-container-low p-4">
+                    <div class="flex items-center justify-between">
+                      <span class="flex items-center gap-1.5 font-label-md text-label-md font-bold text-on-surface">
+                        <span class="h-2.5 w-2.5 rounded-full bg-energy-orange"></span> Carbohydrates
+                      </span>
+                      <span class="font-label-sm text-label-sm font-bold text-energy-orange">45%</span>
+                    </div>
+                    <div class="flex items-baseline gap-1 pt-1">
+                      <span class="font-headline-md text-headline-md font-bold text-on-surface">248</span>
+                      <span class="font-label-sm text-label-sm text-on-surface-variant">g / day</span>
+                    </div>
+                    <input class="accent-energy-orange cursor-pointer w-full mt-2 h-1.5 bg-surface-container rounded-lg appearance-none" max="65" min="20" type="range" value="45"/>
+                  </div>
+                  <div class="flex flex-col gap-1 rounded-2xl bg-surface-container-low p-4">
+                    <div class="flex items-center justify-between">
+                      <span class="flex items-center gap-1.5 font-label-md text-label-md font-bold text-on-surface">
+                        <span class="h-2.5 w-2.5 rounded-full bg-hydration-cyan"></span> Fats
+                      </span>
+                      <span class="font-label-sm text-label-sm font-bold text-hydration-cyan">25%</span>
+                    </div>
+                    <div class="flex items-baseline gap-1 pt-1">
+                      <span class="font-headline-md text-headline-md font-bold text-on-surface">61</span>
+                      <span class="font-label-sm text-label-sm text-on-surface-variant">g / day</span>
+                    </div>
+                    <input class="accent-hydration-cyan cursor-pointer w-full mt-2 h-1.5 bg-surface-container rounded-lg appearance-none" max="40" min="10" type="range" value="25"/>
+                  </div>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+                <div class="flex items-center justify-between rounded-2xl bg-surface-container-low p-4">
+                  <div class="flex items-center gap-3">
+                    <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-hydration-cyan/15 text-hydration-cyan">
+                      <span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+                    </div>
+                    <div class="flex flex-col">
+                      <span class="font-label-md text-label-md font-bold text-on-surface">Water Goal</span>
+                      <span class="font-headline-sm text-headline-sm font-bold text-on-surface">2.8 <span class="font-label-md text-label-md font-normal text-on-surface-variant">Liters / day</span></span>
+                    </div>
+                  </div>
+                  <span class="rounded-full bg-secondary-container px-3 py-1 font-label-sm text-label-sm font-bold text-on-secondary-container">Optimal</span>
+                </div>
+                <div class="flex items-center justify-between rounded-2xl bg-surface-container-low p-4">
+                  <div class="flex items-center gap-3">
+                    <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary-container/15 text-primary">
+                      <span class="material-symbols-outlined text-2xl">grain</span>
+                    </div>
+                    <div class="flex flex-col">
+                      <span class="font-label-md text-label-md font-bold text-on-surface">Fiber Minimum</span>
+                      <span class="font-headline-sm text-headline-sm font-bold text-on-surface">32 <span class="font-label-md text-label-md font-normal text-on-surface-variant">g / day</span></span>
+                    </div>
+                  </div>
+                  <span class="rounded-full bg-surface-container px-3 py-1 font-label-sm text-label-sm font-bold text-forest-deep">Met 94%</span>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Right Column: Dietary Specs, Wearables & Badges (5 Cols) -->
+          <div class="lg:col-span-5 flex flex-col gap-8">
+            <!-- Panel 3: Allergies, Sensitivities & Dietary Preferences -->
+            <section class="rounded-3xl bg-surface-container-lowest p-7 shadow-[0_4px_20px_-2px_rgba(15,23,42,0.04)] flex flex-col gap-6">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-error-container text-error">
+                    <span class="material-symbols-outlined text-xl">shield_with_heart</span>
+                  </div>
+                  <div class="flex flex-col">
+                    <h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">Dietary Guardrails</h2>
+                    <span class="font-label-sm text-label-sm text-on-surface-variant">Active clinical exclusions &amp; preferences</span>
+                  </div>
+                </div>
+                <button class="group flex items-center gap-1 rounded-full bg-surface-container-low px-3 py-1.5 font-label-sm text-label-sm font-bold text-primary transition-all hover:bg-secondary-container" onclick="openEditModal()" type="button">
+                  <span class="material-symbols-outlined text-base transition-transform group-hover:rotate-90">add</span>
+                  <span>Add Tag</span>
+                </button>
+              </div>
+              <div class="flex flex-col gap-2.5">
+                <span class="font-label-sm text-label-sm font-bold uppercase tracking-wider text-on-surface-variant">Allergens &amp; Sensitivities</span>
+                <div class="flex flex-wrap gap-2.5">
+                  {% set allergens = (user.allergies or '').split(',') | map('trim') | reject('equalto', '') | list %}
+                  {% if allergens %}
+                    {% for allergen in allergens %}
+                    <div class="flex items-center gap-2 rounded-full bg-error-container/70 px-3.5 py-1.5 text-on-error-container">
+                      <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">dangerous</span>
+                      <span class="font-label-md text-label-md font-semibold">{{ allergen }}</span>
+                    </div>
+                    {% endfor %}
+                  {% else %}
+                    <span class="font-body-md text-body-md text-on-surface-variant">No allergies saved on your profile.</span>
+                  {% endif %}
+                </div>
+              </div>
+              <div class="flex flex-col gap-2.5">
+                <span class="font-label-sm text-label-sm font-bold uppercase tracking-wider text-on-surface-variant">Dietary Preference Profile</span>
+                <div class="flex flex-wrap gap-2">
+                  <span class="flex items-center gap-2 rounded-full bg-forest-deep px-4 py-2 font-label-md text-label-md font-semibold text-on-primary shadow-sm">
+                    <span class="material-symbols-outlined text-base">phishing</span>
+                    <span>{{ goal_label }}</span>
+                  </span>
+                </div>
+              </div>
+              <div class="flex flex-col gap-2.5">
+                <span class="font-label-sm text-label-sm font-bold uppercase tracking-wider text-on-surface-variant">Medical Conditions &amp; Avoidances</span>
+                <div class="flex flex-wrap gap-2">
+                  {% set conditions = (user.medical_conditions or '').split(',') | map('trim') | reject('equalto', '') | list %}
+                  {% for condition in conditions %}
+                  <span class="flex items-center gap-1.5 rounded-full bg-surface-container-high px-3.5 py-1.5 font-label-md text-label-md text-on-surface">
+                    <span class="material-symbols-outlined text-base text-on-surface-variant">do_not_disturb_on</span>{{ condition }}
+                  </span>
+                  {% endfor %}
+                  <button class="flex items-center gap-1 rounded-full border-dashed bg-surface-container-low px-3 py-1.5 font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" onclick="openEditModal()" type="button">
+                    <span class="material-symbols-outlined text-base">add_circle</span> Add Exclusion
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Panel 4: Connected Devices & Wearables -->
+            <section class="rounded-3xl bg-surface-container-lowest p-7 shadow-[0_4px_20px_-2px_rgba(15,23,42,0.04)] flex flex-col gap-6">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-secondary-container text-on-secondary-container">
+                    <span class="material-symbols-outlined text-xl">devices_other</span>
+                  </div>
+                  <div class="flex flex-col">
+                    <h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">Synchronized Wearables</h2>
+                    <span class="font-label-sm text-label-sm text-on-surface-variant">Continuous telemetry feed</span>
+                  </div>
+                </div>
+                <span class="flex h-2.5 w-2.5 rounded-full bg-primary-container animate-pulse" title="Live sync online"></span>
+              </div>
+              <div class="flex flex-col gap-3">
+                <div class="flex items-center justify-between rounded-2xl bg-surface-container-low p-4 transition-all hover:bg-surface-container">
+                  <div class="flex items-center gap-3.5">
+                    <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-surface-container-lowest text-on-surface shadow-sm">
+                      <span class="material-symbols-outlined text-2xl">watch</span>
+                    </div>
+                    <div class="flex flex-col">
+                      <div class="flex items-center gap-2">
+                        <span class="font-label-md text-label-md font-bold text-on-surface">Apple Watch Ultra 2</span>
+                        <span class="h-2 w-2 rounded-full bg-primary-container"></span>
+                      </div>
+                      <span class="font-body-sm text-body-sm text-on-surface-variant">Heart Rate, Active Cals, 14,210 Steps</span>
+                    </div>
+                  </div>
+                  <span class="font-label-sm text-label-sm text-primary font-semibold">4m ago</span>
+                </div>
+                <div class="flex items-center justify-between rounded-2xl bg-surface-container-low p-4 transition-all hover:bg-surface-container">
+                  <div class="flex items-center gap-3.5">
+                    <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-surface-container-lowest text-recovery-purple shadow-sm">
+                      <span class="material-symbols-outlined text-2xl">ring_volume</span>
+                    </div>
+                    <div class="flex flex-col">
+                      <div class="flex items-center gap-2">
+                        <span class="font-label-md text-label-md font-bold text-on-surface">Oura Ring Gen 3</span>
+                        <span class="h-2 w-2 rounded-full bg-primary-container"></span>
+                      </div>
+                      <span class="font-body-sm text-body-sm text-on-surface-variant">Sleep Score: 88 • HRV: 62 ms</span>
+                    </div>
+                  </div>
+                  <span class="font-label-sm text-label-sm text-on-surface-variant font-medium">18m ago</span>
+                </div>
+                <div class="flex items-center justify-between rounded-2xl bg-surface-container-low p-4 transition-all hover:bg-surface-container">
+                  <div class="flex items-center gap-3.5">
+                    <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-surface-container-lowest text-hydration-cyan shadow-sm">
+                      <span class="material-symbols-outlined text-2xl">scale</span>
+                    </div>
+                    <div class="flex flex-col">
+                      <div class="flex items-center gap-2">
+                        <span class="font-label-md text-label-md font-bold text-on-surface">Withings Body Comp</span>
+                        <span class="h-2 w-2 rounded-full bg-primary-container"></span>
+                      </div>
+                      <span class="font-body-sm text-body-sm text-on-surface-variant">Weight, Lean Mass &amp; Vascular Age</span>
+                    </div>
+                  </div>
+                  <span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Today 06:45</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Panel 5: Milestones & Achievement Badges -->
+            <section class="rounded-3xl bg-surface-container-lowest p-7 shadow-[0_4px_20px_-2px_rgba(15,23,42,0.04)] flex flex-col gap-6">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-tertiary-fixed text-on-tertiary-fixed">
+                    <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+                  </div>
+                  <div class="flex flex-col">
+                    <h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">Milestones &amp; Mastery</h2>
+                    <span class="font-label-sm text-label-sm text-on-surface-variant">Adherence &amp; biometric goals achieved</span>
+                  </div>
+                </div>
+                <span class="font-label-sm text-label-sm font-bold text-primary">3 Active Badges</span>
+              </div>
+              <div class="grid grid-cols-1 gap-3">
+                <div class="flex items-center gap-4 rounded-2xl bg-surface-container-low p-4 transition-all hover:bg-surface-container">
+                  <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-energy-orange/15 text-energy-orange">
+                    <span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+                  </div>
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-label-md text-label-md font-bold text-on-surface truncate">14-Day Consistency Master</span>
+                    <span class="font-body-sm text-body-sm text-on-surface-variant truncate">Logged 100% of daily nutritional inputs consecutively</span>
+                  </div>
+                  <span class="material-symbols-outlined text-lg text-primary ml-auto" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                </div>
+                <div class="flex items-center gap-4 rounded-2xl bg-surface-container-low p-4 transition-all hover:bg-surface-container">
+                  <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-hydration-cyan/15 text-hydration-cyan">
+                    <span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+                  </div>
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-label-md text-label-md font-bold text-on-surface truncate">Hydration Hero (30 Days 100%)</span>
+                    <span class="font-body-sm text-body-sm text-on-surface-variant truncate">Maintained &gt;2.8L hydration quota every single day</span>
+                  </div>
+                  <span class="material-symbols-outlined text-lg text-primary ml-auto" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                </div>
+                <div class="flex items-center gap-4 rounded-2xl bg-surface-container-low p-4 transition-all hover:bg-surface-container">
+                  <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-secondary-container text-forest-deep">
+                    <span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">balance</span>
+                  </div>
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-label-md text-label-md font-bold text-on-surface truncate">Macro Balance Champion</span>
+                    <span class="font-body-sm text-body-sm text-on-surface-variant truncate">Met 30/45/25 protein ratio within 3% tolerance band</span>
+                  </div>
+                  <span class="material-symbols-outlined text-lg text-primary ml-auto" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                </div>
+              </div>
+            </section>
           </div>
         </div>
-        
-        <div class="form-group">
-          <label class="form-label">Primary Goal</label>
-          <select name="primary_goal" class="form-input">
+      </div>
+    </main>
+  </div>
+
+  <!-- Edit Profile Modal -->
+  <div id="editOverlay" class="fixed inset-0 bg-black/30 z-[60] hidden" onclick="closeEditModal()"></div>
+  <div id="editModal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4">
+    <div class="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-surface-container-lowest p-7 shadow-2xl">
+      <div class="flex items-center justify-between mb-5">
+        <h2 class="font-headline-md text-headline-md font-bold text-on-surface">Edit Profile &amp; Health</h2>
+        <button onclick="closeEditModal()" class="p-2 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface-variant" type="button"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <form action="/dashboard/profile" method="POST" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <label class="flex flex-col gap-1"><span class="font-label-sm text-label-sm font-bold text-on-surface-variant">First Name</span><input name="first_name" value="{{ user.first_name or '' }}" class="rounded-xl bg-surface-container-low px-3 py-2 font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container"/></label>
+        <label class="flex flex-col gap-1"><span class="font-label-sm text-label-sm font-bold text-on-surface-variant">Last Name</span><input name="last_name" value="{{ user.last_name or '' }}" class="rounded-xl bg-surface-container-low px-3 py-2 font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container"/></label>
+        <label class="flex flex-col gap-1"><span class="font-label-sm text-label-sm font-bold text-on-surface-variant">Weight (kg)</span><input name="weight" value="{{ user.weight or '' }}" class="rounded-xl bg-surface-container-low px-3 py-2 font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container"/></label>
+        <label class="flex flex-col gap-1"><span class="font-label-sm text-label-sm font-bold text-on-surface-variant">Height (cm)</span><input name="height" value="{{ user.height or '' }}" class="rounded-xl bg-surface-container-low px-3 py-2 font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container"/></label>
+        <label class="flex flex-col gap-1"><span class="font-label-sm text-label-sm font-bold text-on-surface-variant">Blood Group</span><input name="blood_group" value="{{ user.blood_group or '' }}" class="rounded-xl bg-surface-container-low px-3 py-2 font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container"/></label>
+        <label class="flex flex-col gap-1"><span class="font-label-sm text-label-sm font-bold text-on-surface-variant">Date of Birth</span><input name="dob" value="{{ user.dob or '' }}" class="rounded-xl bg-surface-container-low px-3 py-2 font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container"/></label>
+        <label class="flex flex-col gap-1"><span class="font-label-sm text-label-sm font-bold text-on-surface-variant">Gender</span><input name="gender" value="{{ user.gender or '' }}" class="rounded-xl bg-surface-container-low px-3 py-2 font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container"/></label>
+        <label class="flex flex-col gap-1"><span class="font-label-sm text-label-sm font-bold text-on-surface-variant">Gym Member</span><input name="gym_member" value="{{ user.gym_member or '' }}" class="rounded-xl bg-surface-container-low px-3 py-2 font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container"/></label>
+        <label class="flex flex-col gap-1"><span class="font-label-sm text-label-sm font-bold text-on-surface-variant">Activity Level</span><input name="activity_level" value="{{ user.activity_level or '' }}" class="rounded-xl bg-surface-container-low px-3 py-2 font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container"/></label>
+        <label class="flex flex-col gap-1"><span class="font-label-sm text-label-sm font-bold text-on-surface-variant">Primary Goal</span>
+          <select name="primary_goal" class="rounded-xl bg-surface-container-low px-3 py-2 font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container">
             {% for goal_key, goal_val in health_goals.items() %}
-              <option value="{{ goal_key }}" {% if user.primary_goal == goal_key %}selected{% endif %}>{{ goal_val }}</option>
+            <option value="{{ goal_key }}" {% if user.primary_goal == goal_key %}selected{% endif %}>{{ goal_val }}</option>
             {% endfor %}
           </select>
+        </label>
+        <label class="flex flex-col gap-1 sm:col-span-2"><span class="font-label-sm text-label-sm font-bold text-on-surface-variant">Allergies (comma separated)</span><input name="allergies" value="{{ user.allergies or '' }}" class="rounded-xl bg-surface-container-low px-3 py-2 font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container"/></label>
+        <label class="flex flex-col gap-1 sm:col-span-2"><span class="font-label-sm text-label-sm font-bold text-on-surface-variant">Medical Conditions (comma separated)</span><input name="medical_conditions" value="{{ user.medical_conditions or '' }}" class="rounded-xl bg-surface-container-low px-3 py-2 font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container"/></label>
+        <div class="sm:col-span-2 flex justify-end gap-3 pt-2">
+          <button type="button" onclick="closeEditModal()" class="rounded-full bg-surface-container-low px-5 py-2.5 font-label-md font-semibold text-on-surface">Cancel</button>
+          <button type="submit" class="rounded-full bg-primary-container px-6 py-2.5 font-label-md font-bold text-on-primary shadow-sm hover:scale-[1.02] transition">Save Changes</button>
         </div>
-
-        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Save Changes</button>
       </form>
     </div>
   </div>
 
+  <div id="toast" class="fixed bottom-6 right-6 z-[80] hidden rounded-xl bg-forest-deep text-white px-4 py-3 shadow-lg font-label-md"></div>
+  <script>
+    function openEditModal() {
+      document.getElementById('editModal').classList.remove('hidden');
+      document.getElementById('editModal').classList.add('flex');
+      document.getElementById('editOverlay').classList.remove('hidden');
+    }
+    function closeEditModal() {
+      document.getElementById('editModal').classList.add('hidden');
+      document.getElementById('editModal').classList.remove('flex');
+      document.getElementById('editOverlay').classList.add('hidden');
+    }
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.add('hidden'), 1800);
+    }
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeEditModal(); });
+  </script>
 </body>
 </html>

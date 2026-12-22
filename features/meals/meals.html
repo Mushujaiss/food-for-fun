@@ -1,226 +1,456 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Food for Fun — Explore Meals</title>
-  
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-  <link rel="stylesheet" href="{{ url_for('meals.static', filename='meals.css') }}">
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Food for Fun - Meal Discovery</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+  <style>
+    @layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}
+    ::-webkit-scrollbar{display:none;}
+    .no-scrollbar::-webkit-scrollbar{display:none;}
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "primary-fixed-dim":"#4edea3","on-tertiary":"#ffffff","surface":"#f8f9ff","on-secondary-fixed":"#002117",
+          "surface-container":"#e5eeff","secondary":"#2b6954","on-background":"#0b1c30","forest-deep":"#064E3B",
+          "primary-container":"#10b981","energy-orange":"#F97316","secondary-container":"#adedd3","on-primary":"#ffffff",
+          "on-secondary":"#ffffff","tertiary-fixed":"#ffdbca","outline":"#6c7a71","error":"#ba1a1a","inverse-surface":"#213145",
+          "primary":"#006c49","secondary-fixed-dim":"#95d3ba","tertiary":"#9d4300","on-surface":"#0b1c30",
+          "on-tertiary-container":"#622700","on-primary-fixed":"#002113","error-container":"#ffdad6","on-tertiary-fixed-variant":"#783200",
+          "tertiary-container":"#ff7e2d","hydration-cyan":"#06B6D4","surface-container-low":"#eff4ff","surface-dim":"#cbdbf5",
+          "surface-card":"#FFFFFF","inverse-primary":"#4edea3","on-secondary-fixed-variant":"#0b513d","on-surface-variant":"#3c4a42",
+          "on-error-container":"#93000a","on-tertiary-fixed":"#341100","surface-canvas":"#F8FAFC","surface-bright":"#f8f9ff",
+          "on-secondary-container":"#306d58","outline-variant":"#bbcabf","surface-container-high":"#dce9ff","surface-container-lowest":"#ffffff",
+          "surface-container-highest":"#d3e4fe","tertiary-fixed-dim":"#ffb690","surface-variant":"#d3e4fe","on-primary-container":"#00422b",
+          "on-error":"#ffffff","recovery-purple":"#8B5CF6","surface-tint":"#006c49","secondary-fixed":"#b0f0d6",
+          "inverse-on-surface":"#eaf1ff","on-primary-fixed-variant":"#005236","background":"#f8f9ff","primary-fixed":"#6ffbbe"
+        },
+        borderRadius: {"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},
+        fontFamily: {
+          "body-sm":["Inter"],"body-md":["Inter"],"headline-sm":["Plus Jakarta Sans"],"display-lg":["Plus Jakarta Sans"],
+          "body-lg":["Inter"],"label-sm":["Inter"],"metric-headline-mobile":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],
+          "label-md":["Inter"],"display-lg-mobile":["Plus Jakarta Sans"],"metric-headline":["Plus Jakarta Sans"]
+        },
+        fontSize: {
+          "body-sm":["12px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"400"}],
+          "body-md":["14px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"400"}],
+          "headline-sm":["18px",{"lineHeight":"24px","letterSpacing":"-0.01em","fontWeight":"600"}],
+          "display-lg":["48px",{"lineHeight":"56px","letterSpacing":"-0.03em","fontWeight":"800"}],
+          "body-lg":["16px",{"lineHeight":"24px","letterSpacing":"-0.005em","fontWeight":"400"}],
+          "label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"600"}],
+          "metric-headline-mobile":["28px",{"lineHeight":"32px","letterSpacing":"-0.02em","fontWeight":"700"}],
+          "headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],
+          "label-md":["13px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"600"}],
+          "display-lg-mobile":["36px",{"lineHeight":"44px","letterSpacing":"-0.025em","fontWeight":"800"}],
+          "metric-headline":["36px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}]
+        }
+      }
+    }
+  };</script>
 </head>
-<body class="light-mode">
-
-  <!-- Navbar -->
-  <nav class="navbar">
-    <div class="nav-inner">
-      <a href="/dashboard" class="nav-logo" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
-        <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Food for Fun Logo" style="width:32px;height:32px;border-radius:8px;object-fit:cover;" />
-        <span style="font-family:'Pacifico',cursive;font-size:1.1rem;color:var(--text);letter-spacing:-0.01em;">Food for <span style="color:var(--green);">Fun</span></span>
-      </a>
-      <ul class="nav-links">
-        <li><a href="/dashboard" class="nav-link">Dashboard</a></li>
-        <li><a href="/meals" class="nav-link active">Explore Meals</a></li>
-        <li><a href="/dashboard#schedule" class="nav-link">Schedule</a></li>
-        <li><a href="/dashboard#profile" class="nav-link">Profile</a></li>
-      </ul>
-      <div class="nav-actions">
-        <span class="user-greeting">Hi, <span class="accent">{{ user.first_name }}</span></span>
-        <a href="/logout" class="btn btn-outline btn-sm">Log Out</a>
+<body class="bg-surface font-body-md text-body-md text-on-surface">
+  <aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between py-6 px-4">
+    <div class="flex flex-col gap-6">
+      <div class="flex items-center gap-3 px-3">
+        <img alt="Food for Fun Logo" class="h-10 w-10 rounded-xl object-cover" src="{{ url_for('static', filename='images/logo.jpg') }}"/>
+        <div class="flex flex-col">
+          <span class="font-headline-sm text-headline-sm font-bold text-forest-deep tracking-tight">Food for Fun</span>
+          <span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Clinical Intelligence</span>
+        </div>
+      </div>
+      <div class="px-2">
+        <a href="#meals-container" class="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-primary-container text-on-primary font-headline-sm text-headline-sm font-semibold shadow-[0_4px_14px_0_rgba(16,185,129,0.35)] hover:scale-[1.02] transition-transform">
+          <span class="material-symbols-outlined text-lg">add_circle</span>
+          <span class="font-label-md text-label-md">Explore Meals</span>
+        </a>
+      </div>
+      <nav class="flex flex-col gap-1 px-1">
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-body-md text-body-md" href="/dashboard"><span class="material-symbols-outlined">dashboard</span><span>Dashboard</span></a>
+        <a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 transition-colors bg-secondary-container text-on-secondary-container font-semibold rounded-xl" href="/meals"><span class="material-symbols-outlined">restaurant_menu</span><span>Meal Discovery</span></a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-body-md text-body-md" href="/dashboard/timetable"><span class="material-symbols-outlined">calendar_month</span><span>Daily Timetable</span></a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-body-md text-body-md" href="/dashboard"><span class="material-symbols-outlined">monitoring</span><span>Progress &amp; Analytics</span></a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-body-md text-body-md" href="/dashboard/profile"><span class="material-symbols-outlined">vital_signs</span><span>Profile &amp; Health</span></a>
+        {% if user.is_admin %}
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-body-md text-body-md" href="/admin"><span class="material-symbols-outlined">admin_panel_settings</span><span>Admin</span></a>
+        {% endif %}
+      </nav>
+    </div>
+    <div class="flex flex-col gap-3 px-2 pt-4 bg-surface-container-low rounded-xl p-3">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container ring-2 ring-primary-fixed flex items-center justify-center font-bold text-sm">{{ (user.first_name[:1] ~ (user.last_name[:1] if user.last_name else '')) | upper }}</div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label-md text-label-md font-semibold text-on-surface truncate">{{ user.first_name }} {{ user.last_name or '' }}</span>
+            <span class="font-label-sm text-label-sm text-primary font-bold uppercase tracking-wider">{{ 'Admin' if user.is_admin else 'Member' }}</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-1">
+          <a class="p-1.5 rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" href="/dashboard/profile"><span class="material-symbols-outlined text-base">settings</span></a>
+          <a class="p-1.5 rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" href="/logout"><span class="material-symbols-outlined text-base">logout</span></a>
+        </div>
       </div>
     </div>
-  </nav>
+  </aside>
 
-  <!-- Hero Section -->
-  <section class="meals-hero">
-    <div class="container">
-      <div class="meals-hero-tag">NUTRITION DATABASE</div>
-      <h1>Explore Indian Meals</h1>
-      <p>Discover healthy, macro-friendly dishes from every corner of India. Filter by your dietary preferences and goals.</p>
-    </div>
-  </section>
-
-  <!-- Filters -->
-  <div class="filter-bar">
-    <div class="filter-inner">
-      <div class="search-box">
-        <span>🔍</span>
-        <input type="text" id="searchInput" placeholder="Search for paneer, chicken, dosa..." />
+  <div class="pl-72">
+    <header class="fixed top-0 left-72 right-0 h-16 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-8">
+      <div class="flex items-center gap-3">
+        <span class="font-label-md text-label-md text-on-surface-variant flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-base">home</span><span>Home</span><span class="material-symbols-outlined text-sm">chevron_right</span><span class="text-on-surface font-semibold">Meal Discovery</span>
+        </span>
       </div>
-      
-      <div class="type-filters">
-        <button class="type-btn all active" onclick="filterType('')">All</button>
-        <button class="type-btn veg" onclick="filterType('veg')">🥬 Veg</button>
-        <button class="type-btn nonveg" onclick="filterType('non-veg')">🍗 Non-Veg</button>
+      <div class="flex items-center gap-5">
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-lg pointer-events-none">search</span>
+          <input id="globalSearch" value="{{ q }}" class="pl-9 pr-4 py-1.5 bg-surface-container-lowest rounded-full font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-primary-container transition-all w-64" placeholder="Search meals, recipes..." type="text"/>
+        </div>
+        <div class="flex items-center gap-2 px-3 py-1 bg-surface-container-lowest rounded-full shadow-[0_1px_4px_rgba(0,0,0,0.02)]">
+          <span class="font-label-md text-label-md font-bold text-energy-orange flex items-center gap-1"><span class="material-symbols-outlined text-base">restaurant</span><span id="resultCountBadge">{{ meals|length }}</span> meals</span>
+        </div>
+        <a href="/dashboard/profile" class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container ring-2 ring-primary-fixed-dim flex items-center justify-center font-bold text-xs">{{ (user.first_name[:1] ~ (user.last_name[:1] if user.last_name else '')) | upper }}</a>
       </div>
-
-      <select id="regionSelect" class="region-select" onchange="filterRegion()">
-        <option value="">🌍 All Regions</option>
-        {% for region in regions %}
-        <option value="{{ region }}">{{ region }}</option>
-        {% endfor %}
-      </select>
-    </div>
-  </div>
-
-  <!-- Meals Grid -->
-  <section class="meals-section">
-    <div class="section-header">
-      <h2 class="section-title">All Dishes</h2>
-      <span class="count-badge" id="resultsCount">{{ meals|length }} Results</span>
-    </div>
-    
-    <div class="meals-grid" id="mealsGrid">
-      <!-- Meals will be injected here via JS -->
-    </div>
-  </section>
-
-  <!-- Meal Modal -->
-  <div class="meal-modal-overlay" id="mealModal" onclick="closeModal(event)">
-    <div class="meal-modal">
-      <div class="modal-emoji-header" id="modalEmojiHeader">
-        <button class="modal-close" onclick="document.getElementById('mealModal').classList.remove('open')">✕</button>
-        <span id="modalEmoji">🍽️</span>
-      </div>
-      <div class="modal-body">
-        <div class="modal-region" id="modalRegion">Region</div>
-        <h3 class="modal-title" id="modalTitle">Meal Name</h3>
-        <p class="modal-desc" id="modalDesc">Description</p>
-        
-        <div class="modal-macro-row">
-          <div class="modal-macro"><span class="val" id="modCal">0</span><span class="lbl">KCAL</span></div>
-          <div class="modal-macro"><span class="val" id="modPro">0g</span><span class="lbl">PROTEIN</span></div>
-          <div class="modal-macro"><span class="val" id="modCarb">0g</span><span class="lbl">CARBS</span></div>
-          <div class="modal-macro"><span class="val" id="modFat">0g</span><span class="lbl">FATS</span></div>
+    </header>
+    <main class="relative pt-16 bg-surface min-h-screen w-full px-8 pb-12">
+      <div class="flex flex-col w-full gap-6">
+        <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-forest-deep via-primary to-secondary p-6 text-on-primary shadow-xl">
+          <div class="absolute -right-12 -top-12 h-64 w-64 rounded-full bg-primary-fixed/15 blur-3xl pointer-events-none"></div>
+          <div class="absolute right-1/3 -bottom-16 h-48 w-48 rounded-full bg-hydration-cyan/20 blur-2xl pointer-events-none"></div>
+          <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="flex items-start gap-4">
+              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-surface-container-lowest/15 backdrop-blur-md text-primary-fixed">
+                <span class="material-symbols-outlined text-2xl">auto_awesome</span>
+              </div>
+              <div class="flex flex-col gap-1 max-w-2xl">
+                <div class="flex items-center gap-2">
+                  <span class="font-label-sm text-label-sm uppercase tracking-wider text-primary-fixed font-bold">Smart Meal Match</span>
+                  <span class="h-1.5 w-1.5 rounded-full bg-primary-fixed-dim animate-pulse"></span>
+                  <span class="font-label-sm text-label-sm text-primary-fixed-dim/90 font-medium">Personalized for {{ user.first_name }}</span>
+                </div>
+                <p class="font-headline-sm text-headline-sm font-semibold tracking-tight text-on-primary">Discover meals that fit your nutrition goals</p>
+                <p class="font-body-md text-body-md text-on-primary/80">Filter by diet type, region, calories, and prep time. Tap any meal to view full macros and ingredients.</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 shrink-0 self-start lg:self-center">
+              <a href="/dashboard" class="flex items-center gap-2 rounded-full bg-surface-container-lowest px-5 py-2.5 font-label-md text-label-md font-bold text-forest-deep shadow-md hover:bg-surface-bright hover:scale-[1.02] transition-all">
+                <span class="material-symbols-outlined text-base text-primary">insights</span>
+                <span>Back to Dashboard</span>
+              </a>
+            </div>
+          </div>
         </div>
 
-        <h4 class="modal-section-title">Main Ingredients</h4>
-        <div class="modal-ingredients" id="modalIngredients"></div>
+        <div class="rounded-2xl bg-surface-container-lowest p-6 shadow-sm flex flex-col gap-5">
+          <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+            <div class="relative flex-1 group">
+              <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline text-xl transition-colors group-focus-within:text-primary">search</span>
+              <input class="w-full rounded-2xl bg-surface-container-low py-3.5 pl-12 pr-10 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary-container transition-all" id="meal-search-input" placeholder="Search meals, recipes, or ingredients..." type="text" value="{{ q }}"/>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <div class="relative">
+                <select class="appearance-none rounded-2xl bg-surface-container-low py-3 pl-4 pr-10 font-label-md text-label-md font-semibold text-on-surface cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary-container transition-all" id="sort-select">
+                  <option value="recommended">Recommended</option>
+                  <option value="protein">Highest Protein</option>
+                  <option value="calories_low">Lowest Calories</option>
+                  <option value="calories_high">Highest Calories</option>
+                  <option value="prep">Fastest Prep</option>
+                </select>
+                <span class="material-symbols-outlined pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-outline text-lg">expand_more</span>
+              </div>
+              <div class="flex items-center rounded-2xl bg-surface-container-low p-1">
+                <button class="rounded-xl bg-surface-container-lowest p-2 text-primary shadow-sm transition-all" id="view-grid-btn" onclick="setViewMode('grid')" title="Grid View" type="button"><span class="material-symbols-outlined text-xl">grid_view</span></button>
+                <button class="rounded-xl p-2 text-outline hover:text-on-surface transition-all" id="view-compact-btn" onclick="setViewMode('compact')" title="Compact View" type="button"><span class="material-symbols-outlined text-xl">view_agenda</span></button>
+              </div>
+            </div>
+          </div>
 
-        <h4 class="modal-section-title">Tags</h4>
-        <div class="modal-tags" id="modalTags"></div>
+          <div class="flex flex-col gap-3.5 pt-1">
+            <div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+              <span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-bold shrink-0 mr-1">Type:</span>
+              <button class="diet-chip active flex items-center gap-1.5 rounded-full bg-forest-deep px-4 py-1.5 font-label-md text-label-md font-semibold text-on-primary transition-all shadow-sm" data-type="" type="button"><span>All Meals</span><span class="rounded-full bg-white/20 px-1.5 font-label-sm text-label-sm">{{ meals|length }}</span></button>
+              <button class="diet-chip flex items-center gap-1.5 rounded-full bg-surface-container-low px-4 py-1.5 font-label-md text-label-md font-medium text-on-surface-variant hover:bg-surface-container transition-all" data-type="veg" type="button">Veg</button>
+              <button class="diet-chip flex items-center gap-1.5 rounded-full bg-surface-container-low px-4 py-1.5 font-label-md text-label-md font-medium text-on-surface-variant hover:bg-surface-container transition-all" data-type="non-veg" type="button">Non-Veg</button>
+              <button class="diet-chip flex items-center gap-1.5 rounded-full bg-surface-container-low px-4 py-1.5 font-label-md text-label-md font-medium text-on-surface-variant hover:bg-surface-container transition-all" data-tag="high-protein" type="button">High Protein</button>
+              <button class="diet-chip flex items-center gap-1.5 rounded-full bg-surface-container-low px-4 py-1.5 font-label-md text-label-md font-medium text-on-surface-variant hover:bg-surface-container transition-all" data-tag="gluten-free" type="button">Gluten-Free</button>
+              <button class="diet-chip flex items-center gap-1.5 rounded-full bg-surface-container-low px-4 py-1.5 font-label-md text-label-md font-medium text-on-surface-variant hover:bg-surface-container transition-all" data-tag="low-calorie" type="button">Low Calorie</button>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-bold mr-1">Region:</span>
+                <select id="regionSelect" class="rounded-2xl bg-surface-container-low py-2 pl-3 pr-8 font-label-sm text-label-sm font-medium text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container">
+                  <option value="">All Regions</option>
+                  {% for region in regions %}
+                  <option value="{{ region }}">{{ region }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+              <div class="flex flex-wrap items-center gap-3">
+                <div class="flex items-center gap-2 rounded-2xl bg-surface-container-low px-3.5 py-1.5">
+                  <span class="material-symbols-outlined text-base text-energy-orange">local_fire_department</span>
+                  <span class="font-label-sm text-label-sm text-on-surface-variant font-semibold">Max Calories:</span>
+                  <span class="font-label-sm text-label-sm font-bold text-on-surface" id="calorie-range-label">800 kcal</span>
+                  <input class="w-24 accent-primary cursor-pointer h-1.5 bg-surface-container rounded-lg" id="calorie-slider" max="800" min="150" step="10" type="range" value="800"/>
+                </div>
+                <button id="clearFilters" class="font-label-sm text-label-sm font-semibold text-primary hover:underline">Clear filters</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between px-1">
+          <div class="flex items-center gap-3">
+            <span class="font-headline-sm text-headline-sm font-bold text-on-surface">Curated Meals</span>
+            <span class="rounded-full bg-secondary-container px-2.5 py-0.5 font-label-sm text-label-sm font-bold text-on-secondary-container"><span id="resultCount">{{ meals|length }}</span> matches</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="font-label-sm text-label-sm text-on-surface-variant">Based on your Food for Fun library</span>
+            <span class="material-symbols-outlined text-sm text-primary">restaurant</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 transition-all" id="meals-container">
+          {% for meal in meals %}
+          <div class="meal-card group flex flex-col rounded-3xl bg-surface-container-lowest p-4 shadow-sm hover:shadow-xl transition-all duration-300"
+               data-id="{{ meal.id }}" data-type="{{ meal.type }}" data-region="{{ meal.region }}"
+               data-calories="{{ meal.macros.calories }}" data-protein="{{ meal.macros.protein }}"
+               data-prep="{{ meal.prep_time }}" data-tags="{{ meal.tags|join(',')|lower }}"
+               data-title="{{ meal.title|lower }}" data-desc="{{ meal.description|lower }}">
+            <div class="relative w-full h-52 rounded-2xl overflow-hidden bg-gradient-to-br {% if meal.type == 'veg' %}from-secondary-container to-primary-fixed/40{% else %}from-tertiary-fixed to-surface-container-high{% endif %} flex items-center justify-center cursor-pointer" onclick="openDrawerById({{ meal.id }})">
+              <span class="text-7xl drop-shadow-sm group-hover:scale-110 transition-transform duration-300">{{ meal.emoji }}</span>
+              <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                <span class="rounded-full bg-surface-container-lowest/90 backdrop-blur-md px-3 py-1 font-label-sm text-label-sm font-bold text-forest-deep shadow-sm flex items-center gap-1">
+                  <span class="material-symbols-outlined text-xs text-primary">location_on</span>{{ meal.region }}
+                </span>
+              </div>
+              <button class="fav-btn absolute top-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-outline shadow-sm hover:scale-110 active:scale-95 transition-transform" onclick="toggleFavorite(this, event)" title="Save" type="button">
+                <span class="material-symbols-outlined text-lg">favorite</span>
+              </button>
+              <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-xl bg-surface-container-lowest/80 backdrop-blur-md px-3 py-1.5 text-on-surface">
+                <div class="flex items-center gap-3">
+                  <span class="flex items-center gap-1 font-label-sm text-label-sm font-semibold"><span class="material-symbols-outlined text-sm text-outline">timer</span> {{ meal.prep_time }}</span>
+                  <span class="flex items-center gap-1 font-label-sm text-label-sm text-outline">{{ meal.difficulty }}</span>
+                </div>
+                <span class="font-label-sm text-label-sm font-bold {% if meal.type == 'veg' %}text-primary{% else %}text-tertiary{% endif %}">{{ 'Veg' if meal.type == 'veg' else 'Non-Veg' }}</span>
+              </div>
+            </div>
+            <div class="flex flex-col flex-1 justify-between gap-4 pt-4 px-1">
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center gap-2 flex-wrap">
+                  {% for tag in meal.tags[:2] %}
+                  <span class="rounded-full bg-secondary-container/60 px-2.5 py-0.5 font-label-sm text-label-sm font-semibold text-secondary">{{ tag }}</span>
+                  {% endfor %}
+                </div>
+                <h3 class="font-headline-sm text-headline-sm font-bold text-on-surface group-hover:text-primary transition-colors cursor-pointer" onclick="openDrawerById({{ meal.id }})">{{ meal.title }}</h3>
+                <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">{{ meal.description }}</p>
+              </div>
+              <div class="flex flex-col gap-2 pt-2">
+                <div class="flex items-baseline justify-between">
+                  <div class="flex items-baseline gap-1">
+                    <span class="font-headline-md text-headline-md font-bold text-on-surface">{{ meal.macros.calories }}</span>
+                    <span class="font-label-sm text-label-sm text-outline font-semibold">kcal</span>
+                  </div>
+                  <div class="flex items-center gap-3 font-label-sm text-label-sm font-semibold">
+                    <span class="text-primary font-bold">{{ meal.macros.protein }}g <span class="text-outline font-normal">P</span></span>
+                    <span class="text-energy-orange font-bold">{{ meal.macros.carbs }}g <span class="text-outline font-normal">C</span></span>
+                    <span class="text-hydration-cyan font-bold">{{ meal.macros.fat }}g <span class="text-outline font-normal">F</span></span>
+                  </div>
+                </div>
+                {% set p = (meal.macros.protein * 4) %}{% set c = (meal.macros.carbs * 4) %}{% set f = (meal.macros.fat * 9) %}{% set total = p + c + f if (p+c+f) > 0 else 1 %}
+                <div class="flex h-2 w-full overflow-hidden rounded-full bg-surface-container">
+                  <div class="h-full bg-primary" style="width: {{ (p / total * 100)|round }}%"></div>
+                  <div class="h-full bg-energy-orange" style="width: {{ (c / total * 100)|round }}%"></div>
+                  <div class="h-full bg-hydration-cyan" style="width: {{ (f / total * 100)|round }}%"></div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 pt-2">
+                <button class="flex-1 flex items-center justify-center gap-2 rounded-full bg-primary-container py-2.5 px-4 font-label-md text-label-md font-bold text-on-primary shadow-sm hover:scale-[1.02] active:scale-95 transition-all" onclick="addToPlanner(this, '{{ meal.title|replace("'", "\\'") }}')" type="button">
+                  <span class="material-symbols-outlined text-lg">calendar_add_on</span><span>+ Add to Plan</span>
+                </button>
+                <button class="flex h-10 w-10 items-center justify-center rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" onclick="openDrawerById({{ meal.id }})" type="button">
+                  <span class="material-symbols-outlined text-lg">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+
+        <div id="noResults" class="hidden rounded-2xl bg-surface-container-lowest p-10 text-center shadow-sm">
+          <span class="material-symbols-outlined text-5xl text-outline">search_off</span>
+          <p class="font-headline-sm text-headline-sm font-bold text-on-surface mt-3">No meals found</p>
+          <p class="font-body-md text-body-md text-on-surface-variant mt-1">Try clearing filters or searching a different term.</p>
+        </div>
+      </div>
+
+</main>
+  </div>
+
+  <!-- Meal Detail Drawer -->
+  <div id="drawerOverlay" class="fixed inset-0 bg-black/30 z-[60] hidden" onclick="closeDrawer()"></div>
+  <aside id="mealDrawer" class="fixed top-0 right-0 h-full w-full max-w-xl bg-surface-container-lowest shadow-2xl z-[70] translate-x-full transition-transform duration-300 overflow-y-auto">
+    <div class="p-6 flex flex-col gap-5">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <p class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold">Meal Details</p>
+          <h2 id="drawerTitle" class="font-display-lg-mobile text-display-lg-mobile font-bold text-on-surface mt-1">Meal</h2>
+          <p id="drawerMeta" class="font-body-md text-body-md text-on-surface-variant mt-1"></p>
+        </div>
+        <button onclick="closeDrawer()" class="p-2 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface-variant" type="button"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <div id="drawerHero" class="h-48 rounded-2xl bg-secondary-container/30 flex items-center justify-center text-7xl"></div>
+      <p id="drawerDesc" class="font-body-lg text-body-lg text-on-surface-variant"></p>
+      <div class="grid grid-cols-4 gap-3">
+        <div class="rounded-xl bg-surface-container-low p-3 text-center"><p class="font-label-sm text-label-sm text-outline">Calories</p><p id="dCal" class="font-headline-sm font-bold text-on-surface"></p></div>
+        <div class="rounded-xl bg-surface-container-low p-3 text-center"><p class="font-label-sm text-label-sm text-outline">Protein</p><p id="dPro" class="font-headline-sm font-bold text-primary"></p></div>
+        <div class="rounded-xl bg-surface-container-low p-3 text-center"><p class="font-label-sm text-label-sm text-outline">Carbs</p><p id="dCarb" class="font-headline-sm font-bold text-energy-orange"></p></div>
+        <div class="rounded-xl bg-surface-container-low p-3 text-center"><p class="font-label-sm text-label-sm text-outline">Fat</p><p id="dFat" class="font-headline-sm font-bold text-hydration-cyan"></p></div>
+      </div>
+      <div>
+        <h3 class="font-headline-sm text-headline-sm font-bold text-on-surface mb-2">Ingredients</h3>
+        <ul id="drawerIngredients" class="list-disc pl-5 space-y-1 font-body-md text-body-md text-on-surface-variant"></ul>
+      </div>
+      <div class="flex gap-3 pt-2">
+        <button id="drawerAddBtn" class="flex-1 rounded-full bg-primary-container py-3 font-label-md font-bold text-on-primary shadow-sm hover:scale-[1.01] transition" type="button">+ Add to Plan</button>
+        <a href="/dashboard/timetable" class="rounded-full bg-surface-container-low px-5 py-3 font-label-md font-semibold text-on-surface hover:bg-surface-container transition">View Timetable</a>
       </div>
     </div>
-  </div>
+  </aside>
+
+  <div id="toast" class="fixed bottom-6 right-6 z-[80] hidden rounded-xl bg-forest-deep text-white px-4 py-3 shadow-lg font-label-md"></div>
 
   <script>
-    let currentType = '';
-    let currentRegion = '';
-    let currentQuery = '';
+    const MEALS = {{ meals | tojson }};
+    const state = { type: '', tag: '', region: '', maxCalories: 800, q: {{ q|tojson }} || '' };
 
-    // Debounce for search
-    let searchTimeout;
-    document.getElementById('searchInput').addEventListener('input', (e) => {
-      clearTimeout(searchTimeout);
-      currentQuery = e.target.value;
-      searchTimeout = setTimeout(fetchMeals, 300);
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.add('hidden'), 1800);
+    }
+
+    function normalize(s){ return (s||'').toString().toLowerCase(); }
+
+    function applyFilters() {
+      const q = normalize(document.getElementById('globalSearch').value || state.q);
+      const cards = Array.from(document.querySelectorAll('.meal-card'));
+      let visible = 0;
+      cards.forEach(card => {
+        const type = card.dataset.type || '';
+        const region = card.dataset.region || '';
+        const calories = parseInt(card.dataset.calories || '0', 10);
+        const tags = normalize(card.dataset.tags);
+        const hay = (card.dataset.title || '') + ' ' + (card.dataset.desc || '') + ' ' + tags;
+        const matchType = !state.type || type === state.type;
+        const matchTag = !state.tag || tags.includes(state.tag);
+        const matchRegion = !state.region || region === state.region;
+        const matchCal = calories <= state.maxCalories;
+        const matchQ = !q || hay.includes(q);
+        const show = matchType && matchTag && matchRegion && matchCal && matchQ;
+        card.classList.toggle('hidden', !show);
+        if (show) visible++;
+      });
+      document.getElementById('resultCount').textContent = visible;
+      document.getElementById('resultCountBadge').textContent = visible;
+      document.getElementById('noResults').classList.toggle('hidden', visible !== 0);
+    }
+
+    function setActiveChips() {
+      document.querySelectorAll('.diet-chip').forEach(btn => {
+        const isType = (btn.dataset.type || '') === state.type && !btn.dataset.tag;
+        const isTag = (btn.dataset.tag || '') === state.tag && !!btn.dataset.tag;
+        const active = isType || isTag || (!state.type && !state.tag && btn.dataset.type === '' && !btn.dataset.tag);
+        btn.className = 'diet-chip flex items-center gap-1.5 rounded-full px-4 py-1.5 font-label-md text-label-md transition-all ' +
+          (active ? 'bg-forest-deep text-on-primary font-semibold shadow-sm' : 'bg-surface-container-low text-on-surface-variant font-medium hover:bg-surface-container');
+        if (btn.dataset.type === '' && !btn.dataset.tag) {
+          btn.innerHTML = '<span>All Meals</span><span class="rounded-full ' + (active ? 'bg-white/20' : 'bg-surface-container') + ' px-1.5 font-label-sm text-label-sm">' + MEALS.length + '</span>';
+        }
+      });
+    }
+
+    document.querySelectorAll('.diet-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.tag) {
+          state.tag = state.tag === btn.dataset.tag ? '' : btn.dataset.tag;
+        } else {
+          state.type = btn.dataset.type || '';
+          state.tag = '';
+        }
+        setActiveChips();
+        applyFilters();
+      });
     });
 
-    function filterType(type) {
-      currentType = type;
-      document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
-      if (type === '') document.querySelector('.type-btn.all').classList.add('active');
-      if (type === 'veg') document.querySelector('.type-btn.veg').classList.add('active');
-      if (type === 'non-veg') document.querySelector('.type-btn.nonveg').classList.add('active');
-      fetchMeals();
+    document.getElementById('regionSelect').addEventListener('change', (e) => { state.region = e.target.value; applyFilters(); });
+    document.getElementById('calorie-slider').addEventListener('input', (e) => {
+      state.maxCalories = parseInt(e.target.value, 10);
+      document.getElementById('calorie-range-label').textContent = state.maxCalories + ' kcal';
+      applyFilters();
+    });
+    document.getElementById('globalSearch').addEventListener('input', (e) => { state.q = e.target.value; applyFilters(); });
+    document.getElementById('clearFilters').addEventListener('click', () => {
+      state.type=''; state.tag=''; state.region=''; state.maxCalories=800; state.q='';
+      document.getElementById('regionSelect').value='';
+      document.getElementById('calorie-slider').value=800;
+      document.getElementById('calorie-range-label').textContent='800 kcal';
+      document.getElementById('globalSearch').value='';
+      setActiveChips(); applyFilters();
+    });
+
+    function toggleFavorite(btn, e) {
+      e.stopPropagation();
+      const icon = btn.querySelector('.material-symbols-outlined');
+      const active = icon.style.fontVariationSettings.includes('"FILL" 1');
+      icon.style.fontVariationSettings = active ? '"FILL" 0' : '"FILL" 1';
+      icon.style.color = active ? '' : '#ef4444';
+      showToast(active ? 'Removed from favorites' : 'Saved to favorites');
     }
 
-    function filterRegion() {
-      currentRegion = document.getElementById('regionSelect').value;
-      fetchMeals();
-    }
-
-    async function fetchMeals() {
-      try {
-        const res = await fetch(`/api/indian-meals?type=${currentType}&region=${currentRegion}&q=${currentQuery}`);
-        const data = await res.json();
-        renderMeals(data.meals, data.count);
-      } catch (err) {
-        console.error("Error fetching meals:", err);
+    function addToPlanner(btn, title) {
+      if (btn) {
+        btn.innerHTML = '<span class="material-symbols-outlined text-lg">check</span><span>Added</span>';
+        btn.classList.add('bg-secondary');
+        setTimeout(() => {
+          btn.innerHTML = '<span class="material-symbols-outlined text-lg">calendar_add_on</span><span>+ Add to Plan</span>';
+          btn.classList.remove('bg-secondary');
+        }, 1200);
       }
+      showToast((title || 'Meal') + ' added to your plan');
     }
 
-    function renderMeals(meals, count) {
-      document.getElementById('resultsCount').innerText = `${count} Results`;
-      const grid = document.getElementById('mealsGrid');
-      
-      if (meals.length === 0) {
-        grid.innerHTML = `
-          <div class="no-results">
-            <div class="emoji">🔍</div>
-            <h3>No meals found</h3>
-            <p>Try adjusting your search or filters.</p>
-          </div>
-        `;
-        return;
-      }
-
-      grid.innerHTML = meals.map(meal => `
-        <div class="meal-card" onclick='openModal(${JSON.stringify(meal).replace(/'/g, "&#39;")})'>
-          <div class="meal-emoji-wrap ${meal.type}">
-            <div class="meal-type-dot ${meal.type}"></div>
-            ${meal.emoji}
-          </div>
-          <div class="meal-body">
-            <div class="meal-region">${meal.region}</div>
-            <h3 class="meal-name">${meal.title}</h3>
-            <p class="meal-desc">${meal.description}</p>
-            <div class="meal-macros">
-              <span class="macro-pill cal">🔥 ${meal.macros.calories} kcal</span>
-              <span class="macro-pill prot">💪 ${meal.macros.protein}g pro</span>
-            </div>
-            <div class="meal-footer">
-              <div class="meal-meta">
-                <span>⏱️ ${meal.prep_time}</span>
-                <span>⭐ ${meal.difficulty}</span>
-              </div>
-              <button class="view-btn">View Details</button>
-            </div>
-          </div>
-        </div>
-      `).join('');
+    function openDrawerById(id) {
+      const meal = MEALS.find(m => m.id === id);
+      if (!meal) return;
+      document.getElementById('drawerTitle').textContent = meal.title;
+      document.getElementById('drawerMeta').textContent = meal.region + ' • ' + (meal.type === 'veg' ? 'Veg' : 'Non-Veg') + ' • ' + meal.prep_time + ' • ' + meal.difficulty;
+      document.getElementById('drawerHero').textContent = meal.emoji || '🍽️';
+      document.getElementById('drawerDesc').textContent = meal.description || '';
+      document.getElementById('dCal').textContent = (meal.macros?.calories ?? '-') + ' kcal';
+      document.getElementById('dPro').textContent = (meal.macros?.protein ?? '-') + 'g';
+      document.getElementById('dCarb').textContent = (meal.macros?.carbs ?? '-') + 'g';
+      document.getElementById('dFat').textContent = (meal.macros?.fat ?? '-') + 'g';
+      const ul = document.getElementById('drawerIngredients');
+      ul.innerHTML = '';
+      (meal.ingredients || []).forEach(ing => { const li = document.createElement('li'); li.textContent = ing; ul.appendChild(li); });
+      document.getElementById('drawerAddBtn').onclick = () => addToPlanner(null, meal.title);
+      document.getElementById('drawerOverlay').classList.remove('hidden');
+      document.getElementById('mealDrawer').classList.remove('translate-x-full');
     }
-
-    function openModal(meal) {
-      const modal = document.getElementById('mealModal');
-      
-      const header = document.getElementById('modalEmojiHeader');
-      header.className = `modal-emoji-header ${meal.type}`;
-      document.getElementById('modalEmoji').innerText = meal.emoji;
-      
-      document.getElementById('modalRegion').innerText = meal.region;
-      document.getElementById('modalTitle').innerText = meal.title;
-      document.getElementById('modalDesc').innerText = meal.description;
-      
-      document.getElementById('modCal').innerText = meal.macros.calories;
-      document.getElementById('modPro').innerText = meal.macros.protein + 'g';
-      document.getElementById('modCarb').innerText = meal.macros.carbs + 'g';
-      document.getElementById('modFat').innerText = meal.macros.fat + 'g';
-      
-      document.getElementById('modalIngredients').innerHTML = meal.ingredients.map(i => `<span class="ingr-chip">${i}</span>`).join('');
-      
-      const typeTag = meal.type === 'veg' 
-        ? `<span class="modal-tag veg-tag">🟩 Vegetarian</span>` 
-        : `<span class="modal-tag non-veg-tag">🟥 Non-Vegetarian</span>`;
-      
-      document.getElementById('modalTags').innerHTML = typeTag + meal.tags.map(t => `<span class="modal-tag">#${t}</span>`).join('');
-      
-      modal.classList.add('open');
-      document.body.style.overflow = 'hidden';
+    function closeDrawer() {
+      document.getElementById('drawerOverlay').classList.add('hidden');
+      document.getElementById('mealDrawer').classList.add('translate-x-full');
     }
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrawer(); });
 
-    function closeModal(e) {
-      if (e.target.id === 'mealModal') {
-        document.getElementById('mealModal').classList.remove('open');
-        document.body.style.overflow = 'auto';
-      }
-    }
-
-    // Initial load
-    fetchMeals();
+    // init
+    setActiveChips();
+    if (state.q) { document.getElementById('globalSearch').value = state.q; }
+    applyFilters();
   </script>
 </body>
 </html>

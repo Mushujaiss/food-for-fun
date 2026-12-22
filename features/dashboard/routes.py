@@ -114,17 +114,35 @@ def profile():
     user = User.query.get(session['user_id'])
 
     if request.method == "POST":
-        # Handle profile update
         user.first_name = request.form.get("first_name", user.first_name)
         user.last_name = request.form.get("last_name", user.last_name)
         user.weight = request.form.get("weight", user.weight)
         user.height = request.form.get("height", user.height)
         user.primary_goal = request.form.get("primary_goal", user.primary_goal)
+        user.blood_group = request.form.get("blood_group", user.blood_group)
+        user.allergies = request.form.get("allergies", user.allergies)
+        user.medical_conditions = request.form.get("medical_conditions", user.medical_conditions)
+        user.dob = request.form.get("dob", user.dob)
+        user.gender = request.form.get("gender", user.gender)
+        user.gym_member = request.form.get("gym_member", user.gym_member)
+        user.activity_level = request.form.get("activity_level", user.activity_level)
 
         db.session.commit()
         return redirect(url_for('dashboard.profile'))
 
-    return render_template("profile.html", user=user, health_goals=HEALTH_GOALS)
+    bmi = _bmi(user.weight, user.height)
+    bmi_label = None
+    if bmi:
+        if bmi < 18.5:
+            bmi_label = "Underweight"
+        elif bmi < 25:
+            bmi_label = "Optimal / Normal"
+        elif bmi < 30:
+            bmi_label = "Overweight"
+        else:
+            bmi_label = "Obese"
+
+    return render_template("profile.html", user=user, health_goals=HEALTH_GOALS, bmi=bmi, bmi_label=bmi_label)
 
 @dashboard_bp.route("/dashboard/timetable")
 def timetable():

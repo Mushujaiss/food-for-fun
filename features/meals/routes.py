@@ -9,7 +9,8 @@ def meals():
     if 'user_id' not in session:
         return redirect(url_for('auth.login'))
     user = User.query.get(session['user_id'])
-    return render_template("meals.html", meals=INDIAN_MEALS, regions=MEAL_REGIONS, user=user)
+    q = request.args.get('q', '').strip()
+    return render_template("meals.html", meals=INDIAN_MEALS, regions=MEAL_REGIONS, user=user, q=q)
 
 @meals_bp.route("/api/indian-meals")
 def api_meals():
@@ -25,14 +26,14 @@ def api_meals():
             mongo_query["type"] = meal_type
         if region:
             mongo_query["region"] = region
-            
+
         # MongoDB text search (requires index) or regex. For simplicity without index:
         if query:
             mongo_query["$or"] = [
                 {"title": {"$regex": query, "$options": "i"}},
                 {"description": {"$regex": query, "$options": "i"}}
             ]
-            
+
         cursor = meals_collection.find(mongo_query, {"_id": 0})
         results = list(cursor)
     else:
@@ -44,5 +45,5 @@ def api_meals():
             results = [m for m in results if m["region"] == region]
         if query:
             results = [m for m in results if query in m["title"].lower() or query in m["description"].lower()]
-            
+
     return jsonify({"meals": results, "count": len(results)})
